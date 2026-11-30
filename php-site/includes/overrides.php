@@ -1,0 +1,381 @@
+<?php
+/**
+ * Shared rebranding & text/media override engine for De-iDEA Labs.
+ */
+function get_site_defaults(): array
+{
+    return [
+        'site_title' => 'De-iDEA Labs | [B.E.A.D] — Architecture & Design Practice',
+        'logo_url' => '/media-deidea/logo.svg',
+        'hero_line_1' => 'Creation',
+        'hero_line_2' => 'Design',
+        'hero_line_3' => 'Excellence',
+        'intro_heading' => 'Emergent architecture and design between London & Haifa',
+        'intro_description' => 'De-iDEA Labs Ltd | [B.E.A.D] is an emergent architectural and design practice based between London and Haifa. Established by Dr. Abed Badran in 2012, our team of architects, urban designers, structural engineers, industrial designers, and software engineers collaborates globally.',
+        'news_heading' => 'Latest from De-iDEA Labs',
+        'news_description' => 'Recognised for projects across architecture, urban design, structural engineering, industrial design, and research — explore our latest news, awards, conferences, and publications.',
+        'expertise_heading' => 'Explore our disciplines',
+        'about_heading' => 'About De-iDEA Labs',
+        'research_heading' => 'Research & Computation',
+        'sustainability_heading' => 'Designing for longevity',
+        'footer_copyright' => '©2026 De-iDEA Labs Ltd | [B.E.A.D] · Haifa: +972 (0) 4851 6001 · London: +44 (0) 2081 4440 90',
+        'about_title' => 'Creation and Excellence',
+        'about_hero_image' => '/media-deidea/projects/kufr-manda/f527f4cb77.jpg',
+        'about_profile_heading' => 'De-iDEA Labs Ltd | [B.E.A.D]',
+        'about_profile_p1' => 'De-iDEA Labs Ltd | [B.E.A.D] is an emergent architectural and design practice based between London and Haifa. Established by Dr. Abed E. Badran in 2012, the practice operates in the post-geographical era as a cloud-based studio of architects, designers, and engineers collaborating globally.',
+        'about_profile_p2' => 'Recognised for projects in architecture, urban design, structural engineering, industrial design, and research — spanning housing, commerce, fair yards, industrial parks, workspace, education, preservation, culture, and furniture design.',
+        'about_profile_p3' => 'De-iDEA Labs is also the home developer of Octomus, a platform for collaboration intelligence, and Evolvectonic, an agent for morphogenesis processing.',
+        'about_img_1' => '/media-deidea/projects/3766910fd9.jpg',
+        'about_img_2' => '/media-deidea/projects/1fe5667ae4.jpg',
+        'about_img_3' => '/media-deidea/projects/a905fa9f64.jpg',
+        'about_vision_heading' => 'Sensation in Motion',
+        'about_vision_p1' => '"Architecture is something that you can see, you can touch, you can hear and you can smell." Architecture is also a lifeform that breathes, evolves, and transforms — because nature and design tempt, follow, and transcend one another.',
+        'about_vision_p2' => 'Guided by interdisciplinary and experimental design, our team approaches every commission with parametric modeling and digital fabrication, crafting post-typological tectonics where structure and culture are woven together.',
+        'about_founder_name' => 'Dr. Abed E. Badran',
+        'about_founder_bio' => 'Founder, Principal Architect & Structural Designer [PhD, MSc ID Hons., B.Arch Dist., BSc SE]. Dr. Badran holds a PhD in Architecture from the Welsh School of Architecture, Cardiff University, an M.Sc. in Industrial Design from the Technion, Haifa, a Diploma in Parametric Design from ControlMad, Madrid, and a B.Sc. in Civil & Structural Engineering from the Technion.',
+        'about_founder_image' => '/media-deidea/people/51551fd23c.jpg',
+        'contact_title' => 'London & Haifa Studios',
+        'contact_hero_image' => '/media-deidea/projects/a905fa9f64.jpg',
+        'contact_london_phone' => '+44 (0) 2081 4440 90',
+        'contact_london_email' => 'London@deidea.net',
+        'contact_london_location' => 'United Kingdom',
+        'contact_haifa_phone' => '+972 (0) 4851 6001',
+        'contact_haifa_email' => 'Haifa@deidea.net',
+        'contact_haifa_location' => 'Haifa',
+        'media_hub_heading' => 'The latest news from De-iDEA Labs',
+        'media_hub_description' => 'With projects spanning architecture, urban design, structural engineering, and computational research across London and Haifa, explore our latest news, conferences, and dispatches.',
+        'media_hub_events_description' => 'Explore De-iDEA Labs exhibitions, international conferences, and studio dispatches.',
+        'media_hub_hero_image' => '/media-deidea/projects/a905fa9f64.jpg',
+        'custom_replacements' => [],
+    ];
+}
+
+function get_site_content(): array
+{
+    $defaults = get_site_defaults();
+    $file = __DIR__ . '/../data/content.json';
+    if (is_file($file)) {
+        $loaded = json_decode((string)file_get_contents($file), true);
+        if (is_array($loaded)) {
+            return array_merge($defaults, $loaded);
+        }
+    }
+    return $defaults;
+}
+
+function apply_site_overrides(string $html): string
+{
+    $c = get_site_content();
+
+    $orig = [
+        'hero_line_1' => 'Forever',
+        'hero_line_2' => 'Advancing',
+        'hero_line_3' => 'Architecture',
+        'intro_heading' => 'Over 40 years designing, building, innovating',
+        'intro_description' => 'From London to Beijing, Rome to Rabat, Miami to the Metaverse, ZHA is building a better world. At every scale and in every sector, we work with our clients to create spaces of greater meaning and purpose. We imagine, we research, we innovate. We design a brighter future, together.',
+        'news_heading' => 'Latest news from ZHA',
+        'news_description' => 'With 36 projects under construction around the world and 22 more in design development, our insatiable appetite for research, and myriad collaborations both physical and virtual, there is always something exciting happening at ZHA. See the latest.',
+        'expertise_heading' => 'Explore our wide range of expertise',
+        'about_heading' => 'About the practice',
+        'research_heading' => 'Always ahead of the curve',
+        'sustainability_heading' => 'Designing for longevity',
+    ];
+
+    $search = [];
+    $replace = [];
+
+    $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.png'));
+    if ($logoUrl !== '') {
+        $html = preg_replace(
+            '#/media-prod/zhweb-prod-media/media/3ouf2l0n/zha_logo_white\.svg[^"\'\s\\\\]*#',
+            $logoUrl,
+            $html
+        );
+        $html = str_replace('/media/3ouf2l0n/zha_logo_white.svg?rmode=crop', $logoUrl, $html);
+        $html = str_replace('alt="ZHA Logo"', 'alt="De-iDEA Labs"', $html);
+    }
+
+    $siteTitle = trim((string)($c['site_title'] ?? ''));
+    if ($siteTitle !== '') {
+        $safeTitle = htmlspecialchars($siteTitle, ENT_QUOTES, 'UTF-8');
+        $safeDesc = htmlspecialchars((string)($c['intro_description'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $html = preg_replace('/<title>[^<]*<\/title>/', '<title>' . $safeTitle . '</title>', $html, 1);
+        $html = preg_replace('/(<meta\s+(?:property|name)="(?:og:title|twitter:title)"\s+content=")[^"]*(")/i', '${1}' . $safeTitle . '${2}', $html);
+        if ($safeDesc !== '') {
+            $html = preg_replace('/(<meta\s+(?:property|name)="(?:description|og:description|twitter:description)"\s+content=")[^"]*(?:ZHA|Zaha Hadid)[^"]*(")/i', '${1}' . $safeDesc . '${2}', $html);
+        }
+        $jsonTitle = trim((string)json_encode($siteTitle), '"');
+        $html = preg_replace('/"((?:og:|twitter:)?title)":"([^"]*?(?:ZHA|Zaha Hadid)[^"]*?)"/i', '"$1":"' . str_replace('"', '\\"', $jsonTitle) . '"', $html);
+        if (!empty($c['intro_description'])) {
+            $jsonDesc = trim((string)json_encode((string)$c['intro_description']), '"');
+            $html = preg_replace('/"((?:og:|twitter:)?description)":"([^"]*?(?:ZHA|Zaha Hadid)[^"]*?)"/i', '"$1":"' . str_replace('"', '\\"', $jsonDesc) . '"', $html);
+        }
+    }
+    $search[] = '©2026 ZHA';
+    $replace[] = htmlspecialchars((string)($c['footer_copyright'] ?? '©2026 De-iDEA Labs Ltd'), ENT_QUOTES, 'UTF-8');
+    $search[] = '“ZHA®” and “ZHA Architects™” are trade marks of ZHA Architects Limited, a company based in London, UK and owned by its employees. ZHA Architects Group previously traded under a trade mark licence from the Zaha Hadid Foundation. Following the termination of the licence in 2025 the ZHA Architects Group ceased all use of that trade mark and disclaims any connection with the Foundation.';
+    $replace[] = 'De-iDEA Labs Ltd | [B.E.A.D] is an emergent architectural and design practice based between London and Haifa, established by Dr. Abed Badran in 2012.';
+    $search[] = 'https://zha.jobs.personio.com/?language=en';
+    $replace[] = '/media-hub/news/now-hiring';
+    $search[] = 'https://zha.jobs.personio.com';
+    $replace[] = '/media-hub/news/now-hiring';
+    $search[] = 'https://www.instagram.com/zha.world/';
+    $replace[] = 'https://www.deidea.net/';
+    $search[] = 'The Legacy of Dame Zaha';
+    $replace[] = 'De-iDEA Labs Story';
+    $search[] = 'Zaha Hadid Architects';
+    $replace[] = 'De-iDEA Labs';
+    $search[] = 'Zaha Hadid Foundation';
+    $replace[] = 'De-iDEA Labs';
+    $search[] = 'ZHA Architects';
+    $replace[] = 'De-iDEA Labs';
+    $search[] = 'Inside ZHA';
+    $replace[] = 'Inside De-iDEA';
+    $search[] = 'ZHA Gallery';
+    $replace[] = 'De-iDEA Gallery';
+    $search[] = "ZHA's";
+    $replace[] = "De-iDEA Labs'";
+    $search[] = 'ZHA’s';
+    $replace[] = 'De-iDEA Labs’';
+    $search[] = 'at ZHA';
+    $replace[] = 'at De-iDEA Labs';
+    $search[] = 'with ZHA';
+    $replace[] = 'with De-iDEA Labs';
+    $search[] = 'by ZHA';
+    $replace[] = 'by De-iDEA Labs';
+    $search[] = 'of ZHA';
+    $replace[] = 'of De-iDEA Labs';
+
+    $h1 = trim((string)($c['hero_line_1'] ?? $orig['hero_line_1']));
+    $h2 = trim((string)($c['hero_line_2'] ?? $orig['hero_line_2']));
+    $h3 = trim((string)($c['hero_line_3'] ?? $orig['hero_line_3']));
+    if ($h1 !== $orig['hero_line_1']) {
+        $search[] = '>' . $orig['hero_line_1'] . '</p>';
+        $replace[] = '>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
+    if ($h2 !== $orig['hero_line_2']) {
+        $search[] = '>' . $orig['hero_line_2'] . '</p>';
+        $replace[] = '>' . htmlspecialchars($h2, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
+    if ($h3 !== $orig['hero_line_3']) {
+        $search[] = '>' . $orig['hero_line_3'] . '</p>';
+        $replace[] = '>' . htmlspecialchars($h3, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
+    if ($h1 !== $orig['hero_line_1'] || $h2 !== $orig['hero_line_2'] || $h3 !== $orig['hero_line_3']) {
+        $search[] = '\\u003cp\\u003eForever Advancing Architecture\\u003c/p\\u003e';
+        $combined = trim((string)json_encode($h1 . ' ' . $h2 . ' ' . $h3), '"');
+        $replace[] = '\\u003cp\\u003e' . str_replace('"', '\\"', $combined) . '\\u003c/p\\u003e';
+    }
+
+    foreach (['intro_heading', 'intro_description', 'news_heading', 'news_description', 'expertise_heading', 'about_heading', 'research_heading', 'sustainability_heading'] as $key) {
+        $val = (string)($c[$key] ?? $orig[$key]);
+        if ($val !== '' && $val !== $orig[$key]) {
+            $search[] = $orig[$key];
+            $replace[] = htmlspecialchars($val, ENT_QUOTES, 'UTF-8');
+        }
+    }
+
+    $search[] = 'We are architects, designers, coders. Thinkers, creators, innovators. We are a diverse community of 500 people from 55 nations working across 5 global offices. We are ZHA.';
+    $replace[] = 'Founded by Dr. Abed Badran in 2012, our cloud-based practice brings together architects, urban designers, structural engineers, industrial designers, and software engineers across London and Haifa.';
+    $search[] = 'Led by a culture of research, ZHA is always ahead of the curve because we never stop learning: experimenting, testing, refining, seeking. Anticipating challenges and developing solutions. Envisioning new possibilities, and finding ways to build them.';
+    $replace[] = 'Driven by computational design, parametric systems, and digital fabrication, De-iDEA Labs explores new possibilities across architecture, urbanism, structural engineering, and software.';
+    $search[] = 'ZHA creates buildings of unparalleled quality and longevity. From our industry-leading Low Carbon Strategy Handbook to AI-assisted climate modelling, our commitment to sustainability is infused into every aspect of our practice.';
+    $replace[] = 'De-iDEA Labs designs resilient, context-aware environments—from civic complexes and cultural centres to adaptive reuse and green urban masterplans.';
+    $search[] = 'ZHA was founded by Dame Zaha. Since day one, the practice has been committed to advancing multidisciplinary research to address the challenges impacting communities around the world. For almost 50 years, we have been redefining architecture to build a better future.';
+    $replace[] = 'De-iDEA Labs | [B.E.A.D] was founded by Dr. Abed E. Badran in 2012. Since day one, the practice has been committed to advancing multidisciplinary research across architecture, urbanism, engineering, and computation to address challenges impacting communities around the world.';
+    $search[] = 'ZHA has been driven by research and experimentation since the practice was founded almost fifty years ago. Our research propels us to redefine the possible, forging innovative pathways that expand the frontiers of design and construction.';
+    $replace[] = 'De-iDEA Labs | [B.E.A.D] has been driven by computational research and architectural experimentation since Dr. Abed E. Badran founded the practice in 2012. Our research—spanning Evolvectonic morphogenesis, parametric geometry, and digital fabrication—expands the frontiers of design and construction.';
+    $search[] = 'ZHA uses digitisation to extend and update traditional architectural knowledge by promoting circular and sustainable design of buildings and cities.';
+    $replace[] = 'De-iDEA Labs | [B.E.A.D] uses computational design and digital fabrication to extend traditional architectural knowledge by promoting resilient, circular, and sustainable buildings and cities.';
+    $search[] = 'For almost half a century, ZHA has been revolutionising architecture. The rigour of our thinking and evolution of our practice is continuous. Our commitment to good design is unwavering.';
+    $replace[] = 'For over a decade, De-iDEA Labs has been redefining what architecture can be. The rigour of our thinking and the evolution of our practice is continuous. Our commitment to meaningful, context-driven design is unwavering.';
+    $search[] = 'ZHA is committed to pursuing more sustainable forms of design and construction to reduce our impact on the environment and play our part in the Race to Net Zero. Holistic design approaches, seamless project management, and full life-cycle planning are critical components of our efforts to create buildings that stand the test of time.';
+    $replace[] = 'De-iDEA Labs is committed to pursuing resilient, sustainable forms of design and construction that reduce environmental impact and contribute to a low-carbon future. Holistic design thinking, rigorous project management, and full life-cycle planning are core to our efforts to create buildings and urban environments that stand the test of time.';
+    $search[] = 'ZHA are revolutionizing office design using big data';
+    $replace[] = 'De-iDEA Labs is transforming workplace design through computational analysis and data-driven spatial intelligence';
+    $search[] = 'ArchDaily';
+    $replace[] = '';
+    $search[] = 'We are architects, designers, innovators. We’re creators, strategists, connectors. We’re a diverse community of 500 people from 55 nations working across five global offices. We are ZHA.';
+    $replace[] = 'We are architects, urban designers, structural engineers, industrial designers, and software engineers. Founded by Dr. Abed E. Badran in 2012, our cloud-based practice operates between London and Haifa, collaborating globally.';
+    $search[] = "We are architects, designers, innovators. We're creators, strategists, connectors. We're a diverse community of 500 people from 55 nations working across five global offices. We are ZHA.";
+    $replace[] = 'We are architects, urban designers, structural engineers, industrial designers, and software engineers. Founded by Dr. Abed E. Badran in 2012, our cloud-based practice operates between London and Haifa, collaborating globally.';
+    $search[] = 'ZHA has always been at the forefront of our discipline, developing technologies that allow for faster iteration. Our pioneering research and development into the world of virtual spaces is rapidly expanding the horizons of our practice.';
+    $replace[] = 'De-iDEA Labs has always been at the forefront of computational design, developing tools such as Evolvectonic and Octomus that accelerate design iteration. Our ongoing research into parametric morphogenesis and virtual environments continues to expand the horizons of our practice.';
+    $search[] = '“The firm’s myriad forays into analog and digital realms, provide new insights about the architectural possibilities in both spheres and how they interrelate.”';
+    $replace[] = '';
+    $search[] = "The firm's myriad forays into analog and digital realms, provide new insights about the architectural possibilities in both spheres and how they interrelate.";
+    $replace[] = '';
+    $search[] = 'The firm’s myriad forays into analog and digital realms, provide new insights about the architectural possibilities in both spheres and how they interrelate.';
+    $replace[] = '';
+    $search[] = 'Architect Magazine';
+    $replace[] = '';
+
+    $deideaFile = __DIR__ . '/../data/deidea.json';
+    if (is_file($deideaFile)) {
+        $deidea = json_decode((string)file_get_contents($deideaFile), true);
+        $deideaItems = array_merge($deidea['news'] ?? [], $deidea['projects'] ?? []);
+        $zhaNews = [
+            ['Théâtre Royal de Rabat photography by Hufton &amp; Crow', 'Théâtre Royal de Rabat photography by Hufton & Crow', '/media-prod/zhweb-prod-media/media/ikjdhlzl/01615_cp_hc_nov26_n325907.jpg'],
+            ['ISHKAR Rugs 10th Anniversary Collection', 'ISHKAR Rugs 10th Anniversary Collection', '/media-prod/zhweb-prod-media/media/ezwd3rtr/01_zha_ishkar_10th-anniversary_code-to-craft-narrative-patterns_photograph-by-noah-russell.jpg'],
+            ['ZHA announces Baku Expo City masterplan', 'ZHA announces Baku Expo City masterplan', '/media-prod/zhweb-prod-media/media/fphlfg2u/c0200100_edit2123340.jpg'],
+            ['Z8 Tower construction to begin', 'Z8 Tower construction to begin', '/media-prod/zhweb-prod-media/media/fleh1x10/04201_cr_n323852.jpg'],
+            ['New ECHO Chair collection by ZHA for Nagami', 'New ECHO Chair collection by ZHA for Nagami', '/media-prod/zhweb-prod-media/media/2hnfbvi5/04490_cp_mdc_jul26_n323327.jpg'],
+            ['The new National Bank of the Republic of Kazakhstan headquarters now fully operational', 'The new National Bank of the Republic of Kazakhstan headquarters now fully operational', '/media-prod/zhweb-prod-media/media/kg0khmsb/03170_cp_hc_jun26_n323119.jpg'],
+            ['New Terminal 3B (T3B) at Chongqing Jiangbei International Airport photography by Hufton+Crow', 'New Terminal 3B (T3B) at Chongqing Jiangbei International Airport photography by Hufton+Crow', '/media-prod/zhweb-prod-media/media/hffotpjq/03222_cp_hc_apr26_n322904.jpg'],
+            ['Songshan Lake Exhibition and Performance Centre hosts inaugural programme of events', 'Songshan Lake Exhibition and Performance Centre hosts inaugural programme of events', '/media-prod/zhweb-prod-media/media/p1zm1p0l/03654_cp_vsb_jun26_n322761.jpg'],
+            ['ZHA announces the Nest and Cascades', 'ZHA announces the Nest and Cascades', '/media-prod/zhweb-prod-media/media/awub3yk2/01_zha_the-cascades_tirana_render-by-nightnurse.jpg'],
+            ['Aeris Collection by ZHA for Citco', 'Aeris Collection by ZHA for Citco', '/media-prod/zhweb-prod-media/media/zvwfnaes/citco-cover.jpg'],
+            ['Two new stadiums by ZHA nominated for Stadium of the Year 2026', 'Two new stadiums by ZHA nominated for Stadium of the Year 2026', '/media-prod/zhweb-prod-media/media/0iqdfk5z/03312_cp_hc_sep25_n317199.jpg'],
+            ['ZHA &amp; CY Lee to design NICFC in Taipei', 'ZHA & CY Lee to design NICFC in Taipei', '/media-prod/zhweb-prod-media/media/c3ld3fxm/01_zha_nicfc_render-by-x-universe-visual-design.jpg'],
+            ['ZHA to design Qiantang Bay Cultural District', 'ZHA to design Qiantang Bay Cultural District', '/media-prod/zhweb-prod-media/media/0gjplwpy/01_zha_library_qiantang-bay-cultural-district_render-by-atchain.jpg'],
+            ['Bishoftu International Airport construction begins', 'Bishoftu International Airport construction begins', '/media-prod/zhweb-prod-media/media/kg3hwiza/04128_cr_n320014.jpg'],
+            ['ZHA to design the first vertex hotel', 'ZHA to design the first vertex hotel', '/media-prod/zhweb-prod-media/media/ecpnl5vk/04383_cr_n318357.jpg'],
+            ['ZHA and partners to design Malpensa Hospital', 'ZHA and partners to design Malpensa Hospital', '/media-prod/zhweb-prod-media/media/n4cebqlb/04378_cr_n318329.jpg'],
+        ];
+        foreach ($zhaNews as $idx => $zn) {
+            if (isset($deideaItems[$idx])) {
+                $item = $deideaItems[$idx];
+                $newTitleHtml = htmlspecialchars((string)$item['title'], ENT_QUOTES, 'UTF-8');
+                $newTitleJson = trim((string)json_encode((string)$item['title']), '"');
+                $search[] = $zn[0];
+                $replace[] = $newTitleHtml;
+                if ($zn[1] !== $zn[0]) {
+                    $search[] = $zn[1];
+                    $replace[] = $newTitleJson;
+                }
+                if (!empty($item['image'])) {
+                    $search[] = $zn[2];
+                    $replace[] = $item['image'];
+                }
+            }
+        }
+
+        $zhaProjects = [
+            ['NatPowerH Hydrogen Refuelling Stations', '/media-prod/zhweb-prod-media/media/wn0jd34x/04071_cr_n303960.jpg', '/projects/architecture/natpower-h-refuelling-stations'],
+            ['The Nest', '/media-prod/zhweb-prod-media/media/0r2hzedf/04_zha_the-nest_tirana_render-by-engram.jpg', '/projects/architecture/the-nest'],
+            ['MAXXI: Museum of XXI Century Arts', '/media-prod/zhweb-prod-media/media/udihov15/00965_cp_hb_n6.jpg', '/projects/architecture/maxxi-museum-of-xxi-century-arts'],
+            ['National Innovation, Creativity and Finance Center', '/media-prod/zhweb-prod-media/media/zprmtwoi/04424_cr_n317047.jpg', '/projects/architecture/national-innovation-creativity-and-finance-center'],
+            ['Napoli Porta Est', '/media-prod/zhweb-prod-media/media/rt3lyalr/2_zha_naples-porta-est_render-by-brickvisual-2.jpg', '/projects/architecture/napoli-porta-est'],
+            ["'The New World' at Guardian Art Centre", '/media-prod/zhweb-prod-media/media/gelfikla/03761_cp_vsb_jul23_n299632.jpg', '/projects/architecture/the-new-world-at-guardian-art-centre'],
+            ['Stuart Weitzman Flagship Store', '/media-prod/zhweb-prod-media/media/j1abg5jt/02904_cp_zha_mar18_n249039.jpg', '/projects/interior-architecture/stuart-weitzman-flagship-store'],
+            ['Sheikh Zayed Bridge', '/media-prod/zhweb-prod-media/media/ql4p5xrd/01818_cp_js_sep13_n85428.jpg', '/projects/architecture/sheikh-zayed-bridge'],
+            ['Aer Low Chair', '/media-prod/zhweb-prod-media/media/ulnpsmef/00944_cp_hc_oct15_n215171.jpg', '/projects/product-design/aer-low-chair'],
+            ['Rise Chair', '/media-prod/zhweb-prod-media/media/gutfr0fw/04109b_cp_js_apr26_n321885.jpg', '/projects/product-design/rise-chair'],
+        ];
+        $deideaProjects = $deidea['projects'] ?? [];
+        foreach ($zhaProjects as $idx => $zp) {
+            if (isset($deideaProjects[$idx])) {
+                $dp = $deideaProjects[$idx];
+                $search[] = $zp[0];
+                $replace[] = htmlspecialchars((string)$dp['title'], ENT_QUOTES, 'UTF-8');
+                if (!empty($dp['image'])) {
+                    $search[] = $zp[1];
+                    $replace[] = $dp['image'];
+                }
+                if (!empty($zp[2])) {
+                    $slug = trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower((string)$dp['title'])), '-');
+                    $search[] = $zp[2];
+                    $replace[] = '/projects/' . $slug;
+                }
+            }
+        }
+
+        // Media Hub page replacements (keeps original ZHA layout, swaps media & titles)
+        $mhHeading = trim((string)($c['media_hub_heading'] ?? 'The latest news from De-iDEA Labs'));
+        $mhDesc = trim((string)($c['media_hub_description'] ?? 'With projects spanning architecture, urban design, structural engineering, and computational research across London and Haifa, explore our latest news, conferences, and dispatches.'));
+        $mhEventsDesc = trim((string)($c['media_hub_events_description'] ?? 'Explore De-iDEA Labs exhibitions, international conferences, and studio dispatches.'));
+        $mhHero = trim((string)($c['media_hub_hero_image'] ?? '/media-deidea/projects/a905fa9f64.jpg'));
+
+        $search[] = 'The latest news from ZHA';
+        $replace[] = htmlspecialchars($mhHeading, ENT_QUOTES, 'UTF-8');
+        $search[] = 'With projects under construction and in design phase around the world, our insatiable appetite for research, and myriad collaborations both physical and virtual, there is always something exciting happening at ZHA. See the latest.';
+        $replace[] = htmlspecialchars($mhDesc, ENT_QUOTES, 'UTF-8');
+        $search[] = 'With projects under construction and in design phase around the world, our insatiable appetite for research, and myriad collaborations both physical and virtual, there is always something exciting happening at ZHA.';
+        $replace[] = htmlspecialchars($mhDesc, ENT_QUOTES, 'UTF-8');
+        $search[] = 'Join our global programme of exhibitions, talks, and events, in person or online.';
+        $replace[] = htmlspecialchars($mhEventsDesc, ENT_QUOTES, 'UTF-8');
+        $search[] = '/media/lcej4iia/01825_cp_hc_jan25_n313292.jpg';
+        $replace[] = $mhHero;
+        $search[] = '/media/xw3noymh/beeah-headquarters-by-zaha-hadid-architects-09.jpg';
+        $replace[] = '/media-deidea/projects/3766910fd9.jpg';
+        $search[] = '/media/chjl5mmd/01187_cp_lg_jun21_n284713.jpg';
+        $replace[] = '/media-deidea/projects/3766910fd9.jpg';
+        $search[] = '/media/2sylbfis/01889_cp_lh_nov22_n299032.jpg';
+        $replace[] = '/media-deidea/projects/1fe5667ae4.jpg';
+        $search[] = '/media/lucf4vdb/03015_cp_mp_n278241.jpg';
+        $replace[] = '/media-deidea/projects/a905fa9f64.jpg';
+
+        $mediaFile = __DIR__ . '/../data/deidea_media.json';
+        $mediaItems = [];
+        if (is_file($mediaFile)) {
+            $md = json_decode((string)file_get_contents($mediaFile), true);
+            if (is_array($md['items'] ?? null)) {
+                $mediaItems = $md['items'];
+            }
+        }
+        $mediaPool = array_merge($mediaItems, $deideaProjects);
+
+        $zhaMediaCards = [
+            ['Business Stadium Central', '/media/ibblv1rh/03704_cp_nt_jan26_n320222.jpg', '/media-hub/news/2026-11-25-business-stadium-central'],
+            ['ECHO Chair Limited Edition for M+', '/media/i31exp20/01_zha_echo-chair-mplus-edition_photography-courtesy-nagami.png', '/media-hub/news/2026-11-23-echo-chair-limited-edition-for-mplus'],
+            ['Théâtre Royal de Rabat photography by Hufton &amp; Crow', '/media/ikjdhlzl/01615_cp_hc_nov26_n325907.jpg', '/media-hub/news/2026-11-20-theatre-royal-de-rabat-photography-by-hufton-crow'],
+            ['ISHKAR Rugs 10th Anniversary Collection', '/media/ezwd3rtr/01_zha_ishkar_10th-anniversary_code-to-craft-narrative-patterns_photograph-by-noah-russell.jpg', '/media-hub/news/2026-11-05-ishkar-rugs-10th-anniversary-collection'],
+            ['Four ZHA projects named finalists in Archello Awards 2026&nbsp; - Voting NOW OPEN', '/media/ejxdn3o3/archello-awards.jpg', '/media-hub/news/2026-11-02-four-zha-projects-named-finalists-in-archello-awards-2026-voting-now-open'],
+            ['Four ZHA projects shortlisted for THE PLAN Award 2026', '/media/4wtgt5zg/the-plan.jpg', '/media-hub/news/2026-10-22-four-zha-projects-shortlisted-for-the-plan-award-2026'],
+            ['Benghazi 2050: Vision and Digital Planning Hub', '/media/abilpwsv/14_scenario_central-souk_corner-entry_-zha.jpg', '/media-hub/news/2026-09-16-benghazi-2050-vision-and-digital-planning-hub'],
+            ['ZHA announces Baku Expo City masterplan', '/media/fphlfg2u/c0200100_edit2123340.jpg', '/media-hub/news/2026-08-19-zha-announces-baku-expo-city-masterplan'],
+            ['The Grand Canal Gateway Bridge wins 2026 ‘Rethinking the Future’ Awards', '/media/zbole5ba/03154_cp_xl_oct25_n317550.jpg', '/media-hub/news/2026-08-05-the-grand-canal-gateway-bridge-wins-2026-rethinking-the-future-awards'],
+            ['London Creates', '/media/dx4ffped/londonpluscreatesplus2026_all-logos.jpg', '/media-hub/events/london-creates'],
+            ['Constructing Home: A Creative Collage &amp; 3D‑Making Workshop', '/media/beglrmmw/2026-06-30_constructing-home.png', '/media-hub/events/constructing-home-a-creative-collage-3d-making-workshop'],
+            ['What Endures: From Local Knowledge to Global Futures', '/media/lfflfe5a/2026-06-24_what-endures.jpg', '/media-hub/events/what-endures-from-local-knowledge-to-global-futures'],
+            ['AADRL: Work in Progress Exhibition at ZHA Gallery', '/media/ne5o4bum/002-schumacher_emergence03.jpg', '/media-hub/events/aadrl-work-in-progress-exhibition-at-zha-gallery'],
+            ["'Architecture of Possibility’ exhibition at MOCAUP", '/media/cnzbatjy/04359_cp_moc_dec25_n319973.jpg', '/media-hub/events/architecture-of-possibility-exhibition-at-mocaup'],
+            ["'How can the built environment sector authentically integrate co-design with young people?' conversation session", '/media/1riebz2r/people-s-pavilion-2023-luke-o-donovan-low-res-19-of-25.jpg', '/media-hub/events/how-can-the-built-environment-sector-authentically-integrate-co-design-with-young-people'],
+            ["'Designing in Hybrid Realms' panel discussion", '/media/u3tnwphu/5-combine-1920x1497.jpg', '/media-hub/events/designing-in-hybrid-realms'],
+            ['LFA Studio Lates 2025', '/media/qzlgajge/03461-cp-gp-aug23-n301142-screen-1.jpg', '/media-hub/events/lfa-studio-lates-2025'],
+            ["'Function Through Form’ exhibition at ZHA Gallery", '/media/lgansoxm/01_zha_function-through-form-exhibition_luke-hayesjpg.jpg', '/media-hub/events/function-through-form-exhibition-at-zha-gallery'],
+            ['Inside ZHA: A Guided London Office Tour', '/media/xgqa51zt/17052024-zha-studio188-lukehayes.jpg', '/media-hub/events/inside-zha-a-guided-london-office-tour'],
+            ['ZHA', '/media/gy2bpjvq/1-zha-by-frederic-aranda.jpg', '/media-hub/news/behind-the-lens-frederic-aranda-on-photographing-the-people-of-zha'],
+        ];
+        foreach ($zhaMediaCards as $idx => $zm) {
+            if (isset($mediaPool[$idx])) {
+                $mp = $mediaPool[$idx];
+                $newTitle = trim((string)($mp['title'] ?? ''));
+                if ($newTitle !== '' && $zm[0] !== 'ZHA') {
+                    $search[] = $zm[0];
+                    $replace[] = htmlspecialchars($newTitle, ENT_QUOTES, 'UTF-8');
+                }
+                $newImg = trim((string)($mp['image'] ?? ''));
+                if ($newImg === '') {
+                    $newImg = '/media-deidea/projects/943383347b.jpg';
+                }
+                $search[] = $zm[1];
+                $replace[] = $newImg;
+                if (!empty($zm[2]) && !empty($mp['slug'])) {
+                    $isNewsItem = isset($mp['categories']) || isset($mp['date']);
+                    $targetHref = $isNewsItem ? ('/media-hub/news/' . $mp['slug']) : ('/projects/' . $mp['slug']);
+                    $search[] = $zm[2];
+                    $replace[] = $targetHref;
+                }
+            }
+        }
+    }
+
+    if (!empty($c['custom_replacements']) && is_array($c['custom_replacements'])) {
+        foreach ($c['custom_replacements'] as $rule) {
+            $from = (string)($rule['from'] ?? '');
+            $to = (string)($rule['to'] ?? '');
+            if ($from !== '' && $from !== $to) {
+                $search[] = $from;
+                $replace[] = $to;
+            }
+        }
+    }
+
+    $html = str_replace($search, $replace, $html);
+
+    $logoCss = '<style>section:has(.card-focus),.quote-container,section:has(.quote-container){display:none!important;}header.show-nav .header-logo{display:flex;align-items:center;}header.show-nav .header-logo img{height:34px;width:auto!important;max-width:none;object-fit:contain;background-image:none!important;}.card-generic-wrapper{position:relative;cursor:pointer;}.card-generic .card-content .heading-title{padding-right:0!important;padding-left:2rem!important;}.card-generic .card-content .button-group{right:auto!important;left:0!important;justify-content:flex-start!important;}.card-generic .card-content .button-primary:after{right:auto!important;left:-.3rem!important;}.listing-grid-content{display:grid!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}@media(min-width:768px){.listing-grid-content{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}@media(min-width:1024px){.listing-grid-content{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}.listing-grid-content>.box{display:block!important;width:100%!important;min-width:0!important;height:100%!important;}.listing-grid-content .card-generic-wrapper,.listing-grid-content .card-generic{width:100%!important;height:100%!important;}</style><script>document.addEventListener("click",function(e){if(e.target.closest("a,button"))return;var w=e.target.closest(".card-generic-wrapper");if(!w)return;var a=w.querySelector("a.primary-cta");if(a&&a.getAttribute("href")){window.location.href=a.getAttribute("href");}});</script>';
+    $html = str_replace('</head>', $logoCss . '</head>', $html);
+
+    return $html;
+}

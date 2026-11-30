@@ -1,0 +1,48 @@
+/*
+Theme Name: De-iDEA Labs
+Theme URI: https://www.deidea.net/
+Author: De-iDEA Labs | [B.E.A.D]
+Author URI: https://www.deidea.net/
+Description: Custom editorial dark-mode WordPress theme for De-iDEA Labs | [B.E.A.D], inspired by high-end architectural studio design.
+Version: 1.0.0
+Requires at least: 5.9
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: deidea
+*/
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    background: #000000;
+    color: #ffffff;
+    font-family: "neue-haas-unica", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1680px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
+
+/* Global Header */
+.site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+    background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px);
+    color: #ffffff; transition: background 0.25s, color 0.25s;
+}
+.site-header:hover { background: #ffffff; color: #111111; }
+.site-header img.logo-img { height: 32px; width: auto; display: block; transition: filter 0.25s; }
+.site-header:hover img.logo-img { filter: invert(100%); }
+.header-nav { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; align-items: center; }
+.header-nav a { transition: opacity 0.2s; }
+.header-nav a:hover { opacity: 0.7; }
+@media (max-width: 820px) { .header-nav { display: none; } }
+
+/* Global Footer */
+.site-footer { border-top: 1px solid rgba(255,255,255,0.12); padding: 2.5rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.6); background: #000; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+.footer-links a:hover { color: #ffffff; }

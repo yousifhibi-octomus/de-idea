@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal data and include files
+    RewriteRule ^(data|includes)/ - [F,L]
+
+    # Map Next.js media-prod requests for De-iDEA assets to local media-deidea/
+    RewriteRule ^media-prod/zhweb-prod-media/media-deidea/(.*)$ media-deidea/$1 [L]
+
+    # Route Next.js RSC client-side navigation requests (?_rsc=...) through router.php
+    RewriteCond %{QUERY_STRING} (^|&)_rsc= [NC]
+    RewriteRule ^ router.php [L,QSA]
+
+    # Route all non-file requests (e.g. /projects, /projects/*, /about-us, /contact, /media-hub, /people) to router.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ router.php [L,QSA]
+</IfModule>
