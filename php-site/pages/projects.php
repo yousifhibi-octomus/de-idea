@@ -4,7 +4,6 @@ require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
-$pdo = get_db();
 $filterMap = [
     'expertise' => trim((string)($_GET['expertise'] ?? '')),
     'typology' => trim((string)($_GET['typology'] ?? '')),
@@ -23,22 +22,48 @@ foreach ($filterMap as $col => $val) {
 }
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM projects {$whereSql}");
-$countStmt->execute($params);
-$totalProjects = (int)$countStmt->fetchColumn();
-
+$distinctOptions = ['expertise' => [], 'typology' => [], 'construction_status' => [], 'country' => [], 'region' => []];
 $perPage = 9;
-$totalPages = max(1, (int)ceil($totalProjects / $perPage));
-$currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
-$offset = ($currentPage - 1) * $perPage;
+try {
+    $pdo = get_db();
+    $countStmt = $pdo->prepare("SELECT COUNT(*) FROM projects {$whereSql}");
+    $countStmt->execute($params);
+    $totalProjects = (int)$countStmt->fetchColumn();
 
-$listStmt = $pdo->prepare("SELECT * FROM projects {$whereSql} ORDER BY sort_order ASC, id ASC LIMIT {$perPage} OFFSET {$offset}");
-$listStmt->execute($params);
-$projects = $listStmt->fetchAll();
+    $totalPages = max(1, (int)ceil($totalProjects / $perPage));
+    $currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
+    $offset = ($currentPage - 1) * $perPage;
 
-$distinctOptions = [];
-foreach (['expertise', 'typology', 'construction_status', 'country', 'region'] as $col) {
-    $distinctOptions[$col] = $pdo->query("SELECT DISTINCT {$col} FROM projects WHERE {$col} IS NOT NULL AND {$col} != '' ORDER BY {$col} ASC")->fetchAll(PDO::FETCH_COLUMN);
+    $listStmt = $pdo->prepare("SELECT * FROM projects {$whereSql} ORDER BY sort_order ASC, id ASC LIMIT {$perPage} OFFSET {$offset}");
+    $listStmt->execute($params);
+    $projects = $listStmt->fetchAll();
+
+    foreach (array_keys($distinctOptions) as $col) {
+        $distinctOptions[$col] = $pdo->query("SELECT DISTINCT {$col} FROM projects WHERE {$col} IS NOT NULL AND {$col} != '' ORDER BY {$col} ASC")->fetchAll(PDO::FETCH_COLUMN);
+    }
+} catch (Throwable $e) {
+    $deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
+    $all = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
+    $filtered = array_values(array_filter($all, static function (array $p) use ($filterMap): bool {
+        foreach ($filterMap as $k => $v) {
+            if ($v !== '' && strcasecmp((string)($p[$k] ?? ''), $v) !== 0) return false;
+        }
+        return true;
+    }));
+    $totalProjects = count($filtered);
+    $totalPages = max(1, (int)ceil($totalProjects / $perPage));
+    $currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
+    $projects = array_slice($filtered, ($currentPage - 1) * $perPage, $perPage);
+    foreach ($all as $p) {
+        foreach (array_keys($distinctOptions) as $col) {
+            $val = trim((string)($p[$col] ?? ''));
+            if ($val !== '' && !in_array($val, $distinctOptions[$col], true)) {
+                $distinctOptions[$col][] = $val;
+            }
+        }
+    }
+    foreach ($distinctOptions as &$opts) { sort($opts); }
+    unset($opts);
 }
 
 $notesMap = [

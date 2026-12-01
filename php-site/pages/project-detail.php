@@ -2,12 +2,18 @@
 require_once __DIR__ . '/../includes/overrides.php';
 require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$pdo = get_db();
-$projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
-foreach ($projects as &$pr) {
-    $pr['gallery'] = json_decode((string)($pr['gallery_json'] ?? '[]'), true) ?: [];
+$projects = [];
+try {
+    $pdo = get_db();
+    $projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
+    foreach ($projects as &$pr) {
+        $pr['gallery'] = json_decode((string)($pr['gallery_json'] ?? '[]'), true) ?: [];
+    }
+    unset($pr);
+} catch (Throwable $e) {
+    $deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
+    $projects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
 }
-unset($pr);
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
 function deidea_slug(string $title): string

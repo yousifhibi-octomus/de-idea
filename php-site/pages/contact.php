@@ -25,16 +25,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '') {
             $error = 'Please fill in your name, a valid email address, and your message.';
         } else {
-            $pdo = get_db();
-            $ins = $pdo->prepare('INSERT INTO contact_submissions (target_office, sender_name, sender_email, subject, message_body, ip_address) VALUES (?, ?, ?, ?, ?, ?)');
-            $ins->execute([
-                strtolower($office),
-                $name,
-                $email,
-                $subject,
-                $message,
-                (string)($_SERVER['REMOTE_ADDR'] ?? ''),
-            ]);
+            try {
+                $pdo = get_db();
+                $ins = $pdo->prepare('INSERT INTO contact_submissions (target_office, sender_name, sender_email, subject, message_body, ip_address) VALUES (?, ?, ?, ?, ?, ?)');
+                $ins->execute([
+                    strtolower($office),
+                    $name,
+                    $email,
+                    $subject,
+                    $message,
+                    (string)($_SERVER['REMOTE_ADDR'] ?? ''),
+                ]);
+            } catch (Throwable $e) {
+                // Fall back to messages.json when MySQL is unavailable
+            }
             $msgFile = __DIR__ . '/../data/messages.json';
             $list = is_file($msgFile) ? json_decode((string)file_get_contents($msgFile), true) : [];
             if (!is_array($list)) {

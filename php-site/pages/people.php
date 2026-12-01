@@ -2,9 +2,19 @@
 require_once __DIR__ . '/../includes/overrides.php';
 require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$pdo = get_db();
-$rows = $pdo->query('SELECT full_name AS name, role_title AS role, short_bio AS bio, headshot_url AS image, credentials FROM team_members WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
-$team = is_array($rows) ? $rows : [];
+$team = [];
+try {
+    $pdo = get_db();
+    $rows = $pdo->query('SELECT full_name AS name, role_title AS role, short_bio AS bio, headshot_url AS image, credentials FROM team_members WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
+    if (is_array($rows)) {
+        $team = $rows;
+    }
+} catch (Throwable $e) {
+    $team = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea_team.json'), true);
+    if (!is_array($team)) {
+        $team = [];
+    }
+}
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 $heroImg = '/media-deidea/projects/3766910fd9.jpg';
 ?>

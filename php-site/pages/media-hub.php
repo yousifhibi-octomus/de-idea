@@ -4,22 +4,31 @@ require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
-$pdo = get_db();
 $rawItems = [];
-foreach ($pdo->query('SELECT * FROM posts ORDER BY sort_order ASC, id ASC')->fetchAll() as $row) {
-    $rawItems[] = [
-        'slug' => $row['slug'],
-        'title' => $row['title'],
-        'date' => $row['published_date'],
-        'image' => $row['image'],
-        'excerpt' => $row['excerpt'],
-        'content' => $row['content'],
-        'url' => $row['external_url'],
-        'categories' => [['name' => $row['category_name'], 'slug' => $row['category_slug']]],
-    ];
+$projects = [];
+try {
+    $pdo = get_db();
+    foreach ($pdo->query('SELECT * FROM posts ORDER BY sort_order ASC, id ASC')->fetchAll() as $row) {
+        $rawItems[] = [
+            'slug' => $row['slug'],
+            'title' => $row['title'],
+            'date' => $row['published_date'],
+            'image' => $row['image'],
+            'excerpt' => $row['excerpt'],
+            'content' => $row['content'],
+            'url' => $row['external_url'],
+            'categories' => [['name' => $row['category_name'], 'slug' => $row['category_slug']]],
+        ];
+    }
+    $projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
+} catch (Throwable $e) {
+    $mediaFile = __DIR__ . '/../data/deidea_media.json';
+    $mediaData = is_file($mediaFile) ? json_decode((string)file_get_contents($mediaFile), true) : [];
+    $rawItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
+    $deideaFile = __DIR__ . '/../data/deidea.json';
+    $deideaData = is_file($deideaFile) ? json_decode((string)file_get_contents($deideaFile), true) : [];
+    $projects = is_array($deideaData['projects'] ?? null) ? $deideaData['projects'] : [];
 }
-
-$projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
 
 $fallbackImages = [
     '/media-deidea/projects/a905fa9f64.jpg',
