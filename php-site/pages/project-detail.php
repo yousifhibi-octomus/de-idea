@@ -1,8 +1,13 @@
 <?php
 require_once __DIR__ . '/../includes/overrides.php';
+require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
-$projects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
+$pdo = get_db();
+$projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
+foreach ($projects as &$pr) {
+    $pr['gallery'] = json_decode((string)($pr['gallery_json'] ?? '[]'), true) ?: [];
+}
+unset($pr);
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
 function deidea_slug(string $title): string
@@ -31,7 +36,7 @@ $slug = end($parts) ?: '';
 
 $current = null;
 foreach ($projects as $p) {
-    if (deidea_slug((string)$p['title']) === $slug) {
+    if ((string)($p['slug'] ?? '') === $slug || deidea_slug((string)$p['title']) === $slug) {
         $current = $p;
         break;
     }
@@ -42,7 +47,12 @@ if ($current === null) {
 }
 
 $title = (string)$current['title'];
-$meta = $notesMap[$title] ?? ['Architecture · Design', 'London & Haifa', '2015 - 2026', $title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].'];
+$meta = $notesMap[$title] ?? [
+    trim((string)($current['typology'] ?? 'Architecture · Design')),
+    trim((string)($current['city'] ?? 'London & Haifa')),
+    trim((string)($current['project_date'] ?? '2015 - 2026')),
+    trim((string)($current['description'] ?? ($title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].'))),
+];
 $gallery = !empty($current['gallery']) && is_array($current['gallery']) ? $current['gallery'] : [(string)$current['image']];
 $heroImg = $gallery[0] ?? (string)$current['image'];
 $notes = array_values(array_unique(array_filter($current['notes'] ?? [], fn($n) => stripos((string)$n, 'Design Team') !== false)));
@@ -271,19 +281,7 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
     </style>
 </head>
 <body>
-<header class="site-header">
-    <a href="/" aria-label="De-iDEA Labs Home"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs"></a>
-    <nav class="header-nav">
-        <a href="/about-us">About Us</a>
-        <a href="/people">People</a>
-        <a href="/projects">Projects</a>
-        <a href="/news-events">News &amp; Events</a>
-        <a href="/awards">Awards</a>
-        <a href="/conferences">Conferences</a>
-        <a href="/publications">Publication</a>
-        <a href="/contact-us">Contact Us</a>
-    </nav>
-</header>
+<?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main>
     <!-- Top Cropped Hero Image -->
@@ -367,7 +365,7 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
         </div>
         <div class="related-track">
             <?php foreach (array_slice($otherProjects, 0, 10) as $op):
-                $opSlug = deidea_slug((string)$op['title']);
+                $opSlug = (string)($op['slug'] ?? deidea_slug((string)$op['title']));
             ?>
                 <a href="/projects/<?= htmlspecialchars($opSlug) ?>" class="related-card">
                     <div class="related-img"><img src="<?= htmlspecialchars((string)$op['image']) ?>" alt="<?= htmlspecialchars((string)$op['title']) ?>" loading="lazy"></div>

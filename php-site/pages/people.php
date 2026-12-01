@@ -1,15 +1,12 @@
 <?php
 require_once __DIR__ . '/../includes/overrides.php';
+require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$team = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea_team.json'), true);
-if (!is_array($team)) {
-    $team = [];
-}
+$pdo = get_db();
+$rows = $pdo->query('SELECT full_name AS name, role_title AS role, short_bio AS bio, headshot_url AS image, credentials FROM team_members WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
+$team = is_array($rows) ? $rows : [];
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
-$heroImg = '/media-prod/zhweb-prod-media/media/phmjyvqp/people-header-screenshot.jpg';
-if (!is_file(__DIR__ . '/..' . $heroImg)) {
-    $heroImg = '/media-deidea/projects/943383347b.jpg';
-}
+$heroImg = '/media-deidea/projects/3766910fd9.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,10 +23,13 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
         *, *::before, *::after { box-sizing: border-box; }
         html, body { background: #09090B; color: #ffffff; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         main.page-main { display: block; position: relative; width: 100%; background: #09090B; }
-        header.show-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.25rem 2.5rem; background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(8px); }
-        header.show-nav .header-content { max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        header.show-nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 50; padding: 0 2.5rem; background: #09090B; border-bottom: 1px solid #27272A; display: flex; align-items: center; }
+        header.show-nav .header-content { width: 100%; max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         header.show-nav .header-logo { display: flex; align-items: center; text-decoration: none; }
         header.show-nav .header-logo img { height: 34px; width: auto; max-width: none; object-fit: contain; }
+        header.show-nav .header-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+        header.show-nav .header-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; }
+        header.show-nav .header-nav a:hover { color: #ffffff; }
         header.show-nav .button-nav-search { color: #ffffff; display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem; }
         .people-hero {
             position: relative;
@@ -139,18 +139,7 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     </style>
 </head>
 <body>
-<header class="box show-nav">
-    <div class="stack flex flex-row items-start header-content">
-        <a href="/" class="box flex flex-initial shrink-0 header-logo" aria-label="De-iDEA Labs Home">
-            <img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs" width="80" height="31">
-        </a>
-        <div class="box flex flex-initial shrink-0 nav-toggle-wrapper">
-            <a href="/search" class="button button-nav-search md" aria-label="Open search">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"><path fill="currentColor" d="M13.13 12.38h-.66l-.233-.225a5.4 5.4 0 0 0 1.309-3.525 5.417 5.417 0 1 0-5.417 5.416 5.4 5.4 0 0 0 3.525-1.308l.225.233v.659l4.167 4.158 1.241-1.242zm-5 0a3.745 3.745 0 0 1-3.75-3.75 3.745 3.745 0 0 1 3.75-3.75 3.745 3.745 0 0 1 3.75 3.75 3.745 3.745 0 0 1-3.75 3.75"></path></svg>
-            </a>
-        </div>
-    </div>
-</header>
+<?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main class="page-main" id="main-content">
     <section class="people-hero">
@@ -188,22 +177,6 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     </section>
 </main>
 
-<footer class="deidea-footer">
-    <div class="deidea-footer-inner">
-        <a href="/"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs" style="height:28px; width:auto; filter:brightness(0) invert(1);"></a>
-        <nav class="deidea-footer-links">
-            <a href="/">Home</a>
-            <a href="/projects">Projects</a>
-            <a href="/about-us">About Us</a>
-            <a href="/people">People</a>
-            <a href="/expertise">Expertise</a>
-            <a href="/research">Research</a>
-            <a href="/contact">Contact</a>
-        </nav>
-    </div>
-    <div class="deidea-footer-copy">
-        <?= htmlspecialchars((string)$c['footer_copyright']) ?>
-    </div>
-</footer>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

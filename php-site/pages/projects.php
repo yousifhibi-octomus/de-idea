@@ -1,14 +1,45 @@
 <?php
 require_once __DIR__ . '/../includes/overrides.php';
+require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
-$allProjects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
-$totalProjects = count($allProjects);
-$perPage = 6;
+$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
+
+$pdo = get_db();
+$filterMap = [
+    'expertise' => trim((string)($_GET['expertise'] ?? '')),
+    'typology' => trim((string)($_GET['typology'] ?? '')),
+    'construction_status' => trim((string)($_GET['status'] ?? '')),
+    'country' => trim((string)($_GET['country'] ?? '')),
+    'region' => trim((string)($_GET['region'] ?? '')),
+];
+
+$where = [];
+$params = [];
+foreach ($filterMap as $col => $val) {
+    if ($val !== '') {
+        $where[] = "{$col} = ?";
+        $params[] = $val;
+    }
+}
+$whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
+
+$countStmt = $pdo->prepare("SELECT COUNT(*) FROM projects {$whereSql}");
+$countStmt->execute($params);
+$totalProjects = (int)$countStmt->fetchColumn();
+
+$perPage = 9;
 $totalPages = max(1, (int)ceil($totalProjects / $perPage));
 $currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
-$projects = array_slice($allProjects, ($currentPage - 1) * $perPage, $perPage);
-$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
+$offset = ($currentPage - 1) * $perPage;
+
+$listStmt = $pdo->prepare("SELECT * FROM projects {$whereSql} ORDER BY sort_order ASC, id ASC LIMIT {$perPage} OFFSET {$offset}");
+$listStmt->execute($params);
+$projects = $listStmt->fetchAll();
+
+$distinctOptions = [];
+foreach (['expertise', 'typology', 'construction_status', 'country', 'region'] as $col) {
+    $distinctOptions[$col] = $pdo->query("SELECT DISTINCT {$col} FROM projects WHERE {$col} IS NOT NULL AND {$col} != '' ORDER BY {$col} ASC")->fetchAll(PDO::FETCH_COLUMN);
+}
 
 $notesMap = [
     'Kufr-Manda Intermediate School' => ['Education · Architecture', 'Contemporary intermediate school designed by De-iDEA Labs integrating daylight-filled learning courtyards and adaptive spatial tectonics.'],
@@ -23,10 +54,7 @@ $notesMap = [
     'Retail/ Restaurants' => ['Retail · Interior Architecture', 'Bespoke commercial, retail, and hospitality interiors such as BeautyMoon MiniMall crafted through parametric fabrication.'],
 ];
 
-$heroImg = '/media-prod/zhweb-prod-media/media/0pbhfkh4/projects-video-screenshot.jpg';
-if (!is_file(__DIR__ . '/..' . $heroImg)) {
-    $heroImg = $projects[0]['image'] ?? '/media-deidea/projects/943383347b.jpg';
-}
+$heroImg = $projects[0]['image'] ?? '/media-deidea/projects/943383347b.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -167,28 +195,7 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     </style>
 </head>
 <body>
-<header class="box show-nav">
-    <div class="stack flex flex-row items-start header-content">
-        <a href="/" class="box flex flex-initial shrink-0 header-logo" aria-label="De-iDEA Labs Home">
-            <img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs" width="80" height="31">
-        </a>
-        <nav class="header-nav" aria-label="Primary navigation">
-            <a href="/about-us">About Us</a>
-            <a href="/people">People</a>
-            <a href="/projects">Projects</a>
-            <a href="/news-events">News &amp; Events</a>
-            <a href="/awards">Awards</a>
-            <a href="/conferences">Conferences</a>
-            <a href="/publications">Publication</a>
-            <a href="/contact-us">Contact Us</a>
-        </nav>
-        <div class="box flex flex-initial shrink-0 nav-toggle-wrapper">
-            <a href="/search" class="button button-nav-search md" aria-label="Open search">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"><path fill="currentColor" d="M13.13 12.38h-.66l-.233-.225a5.4 5.4 0 0 0 1.309-3.525 5.417 5.417 0 1 0-5.417 5.416 5.4 5.4 0 0 0 3.525-1.308l.225.233v.659l4.167 4.158 1.241-1.242zm-5 0a3.745 3.745 0 0 1-3.75-3.75 3.745 3.745 0 0 1 3.75-3.75 3.745 3.745 0 0 1 3.75 3.75 3.745 3.745 0 0 1-3.75 3.75"></path></svg>
-            </a>
-        </div>
-    </div>
-</header>
+<?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main class="page-main" id="main-content">
     <section class="proj-hero">
@@ -210,24 +217,54 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
             <span class="text font-primary text-p-sm" style="color:#71717a;"><?= $totalProjects ?> Projects · Page <?= $currentPage ?> of <?= $totalPages ?></span>
         </div>
 
+        <form method="get" action="/projects" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin:0 0 2.25rem;padding:1rem;background:#18181B;border:1px solid #27272A;">
+            <?php
+                $selects = [
+                    ['expertise', 'Expertise', $filterMap['expertise'], $distinctOptions['expertise']],
+                    ['typology', 'Typologies', $filterMap['typology'], $distinctOptions['typology']],
+                    ['status', 'Construction Status', $filterMap['construction_status'], $distinctOptions['construction_status']],
+                    ['country', 'Country', $filterMap['country'], $distinctOptions['country']],
+                    ['region', 'Region', $filterMap['region'], $distinctOptions['region']],
+                ];
+                foreach ($selects as [$name, $label, $selectedVal, $opts]):
+            ?>
+                <select name="<?= htmlspecialchars($name) ?>" onchange="this.form.submit()" aria-label="<?= htmlspecialchars($label) ?>" style="background:#09090B;color:#FFFFFF;border:1px solid #27272A;border-radius:0px;padding:0.65rem 1rem;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;min-width:170px;cursor:pointer;">
+                    <option value=""><?= htmlspecialchars($label) ?> (All)</option>
+                    <?php foreach ($opts as $opt): ?>
+                        <option value="<?= htmlspecialchars($opt) ?>"<?= $selectedVal === $opt ? ' selected' : '' ?>><?= htmlspecialchars($opt) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            <?php endforeach; ?>
+            <?php if (array_filter($filterMap)): ?>
+                <a href="/projects" style="color:#FFFFFF;border:1px solid #27272A;padding:0.65rem 1rem;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;">Clear All</a>
+            <?php endif; ?>
+        </form>
+
+        <?php if (empty($projects)): ?>
+            <div style="padding:3rem;background:#18181B;border:1px solid #27272A;color:#a1a1aa;text-align:center;">
+                No projects match the selected filters. <a href="/projects" style="color:#fff;text-decoration:underline;">Reset filters</a>
+            </div>
+        <?php else: ?>
         <div class="proj-grid">
             <?php foreach ($projects as $p):
                 $title = (string)($p['title'] ?? '');
-                $slug = trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($title)), '-');
-                $info = $notesMap[$title] ?? ['Architecture · Design', $title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].'];
+                $slug = (string)($p['slug'] ?? trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($title)), '-'));
+                $tagLine = trim(implode(' · ', array_filter([(string)($p['expertise'] ?? ''), (string)($p['typology'] ?? ''), (string)($p['country'] ?? '')])));
+                $noteText = (string)($p['description'] ?? ($notesMap[$title][1] ?? ($title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].')));
             ?>
-                <a href="/projects/<?= htmlspecialchars($slug) ?>" class="proj-card" style="text-decoration:none;">
+                <a href="/projects/<?= htmlspecialchars($slug) ?>" class="proj-card" style="text-decoration:none;background:#18181B;border:1px solid #27272A;padding:1rem;display:block;">
                     <div class="proj-media">
                         <img src="<?= htmlspecialchars((string)$p['image']) ?>" alt="<?= htmlspecialchars($title) ?>" loading="lazy">
                     </div>
-                    <div>
-                        <p class="text font-primary proj-tag"><?= htmlspecialchars($info[0]) ?></p>
-                        <h3 class="text font-primary proj-title"><?= htmlspecialchars($title) ?></h3>
-                        <p class="text font-primary proj-note"><?= htmlspecialchars($info[1]) ?></p>
+                    <div style="padding-top:0.85rem;">
+                        <p class="text font-primary proj-tag" style="color:#71717A;"><?= htmlspecialchars($tagLine) ?></p>
+                        <h3 class="text font-primary proj-title" style="color:#FFFFFF;"><?= htmlspecialchars($title) ?></h3>
+                        <p class="text font-primary proj-note" style="color:#A1A1AA;"><?= htmlspecialchars($noteText) ?></p>
                     </div>
                 </a>
             <?php endforeach; ?>
         </div>
+        <?php endif; ?>
 
         <?php if ($totalPages > 1): ?>
         <nav aria-label="Projects pagination" style="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e5e5;">
@@ -245,22 +282,6 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     </section>
 </main>
 
-<footer class="deidea-footer">
-    <div class="deidea-footer-inner">
-        <a href="/"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs" style="height:28px; width:auto;"></a>
-        <nav class="deidea-footer-links">
-            <a href="/">Home</a>
-            <a href="/projects">Projects</a>
-            <a href="/about-us">About Us</a>
-            <a href="/people">People</a>
-            <a href="/expertise">Expertise</a>
-            <a href="/research">Research</a>
-            <a href="/contact">Contact</a>
-        </nav>
-    </div>
-    <div class="deidea-footer-copy">
-        <?= htmlspecialchars((string)$c['footer_copyright']) ?>
-    </div>
-</footer>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

@@ -1,15 +1,25 @@
 <?php
 require_once __DIR__ . '/../includes/overrides.php';
+require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
-$mediaFile = __DIR__ . '/../data/deidea_media.json';
-$mediaData = is_file($mediaFile) ? json_decode((string)file_get_contents($mediaFile), true) : [];
-$rawItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
+$pdo = get_db();
+$rawItems = [];
+foreach ($pdo->query('SELECT * FROM posts ORDER BY sort_order ASC, id ASC')->fetchAll() as $row) {
+    $rawItems[] = [
+        'slug' => $row['slug'],
+        'title' => $row['title'],
+        'date' => $row['published_date'],
+        'image' => $row['image'],
+        'excerpt' => $row['excerpt'],
+        'content' => $row['content'],
+        'url' => $row['external_url'],
+        'categories' => [['name' => $row['category_name'], 'slug' => $row['category_slug']]],
+    ];
+}
 
-$deideaFile = __DIR__ . '/../data/deidea.json';
-$deideaData = is_file($deideaFile) ? json_decode((string)file_get_contents($deideaFile), true) : [];
-$projects = is_array($deideaData['projects'] ?? null) ? $deideaData['projects'] : [];
+$projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
 
 $fallbackImages = [
     '/media-deidea/projects/a905fa9f64.jpg',
@@ -291,21 +301,7 @@ $categories = [
     </style>
 </head>
 <body>
-    <header class="site-header">
-        <a href="/" aria-label="<?= htmlspecialchars($c['site_title']) ?>">
-            <img src="<?= htmlspecialchars($logoUrl) ?>" alt="<?= htmlspecialchars($c['site_title']) ?>">
-        </a>
-        <nav class="header-nav" aria-label="Primary navigation">
-            <a href="/about-us">About Us</a>
-            <a href="/people">People</a>
-            <a href="/projects">Projects</a>
-            <a href="/news-events">News &amp; Events</a>
-            <a href="/awards">Awards</a>
-            <a href="/conferences">Conferences</a>
-            <a href="/publications">Publication</a>
-            <a href="/contact-us">Contact Us</a>
-        </nav>
-    </header>
+    <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
     <section class="media-hero">
         <img class="media-hero-bg" src="<?= htmlspecialchars($heroImg) ?>" alt="De-iDEA Labs Media Hub">
@@ -417,18 +413,7 @@ $categories = [
         </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span><?= htmlspecialchars($c['footer_copyright'] ?? '© De-iDEA Labs | [B.E.A.D]') ?></span>
-            <div class="footer-links">
-                <a href="/projects">Projects</a>
-                <a href="/people">People</a>
-                <a href="/about-us">About Us</a>
-                <a href="/media-hub">Media Hub</a>
-                <a href="/contact">Contact</a>
-            </div>
-        </div>
-    </footer>
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <script>
         (function () {

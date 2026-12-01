@@ -88,19 +88,7 @@ $founderImg = trim((string)($c['about_founder_image'] ?? '/media-deidea/people/5
     </style>
 </head>
 <body>
-<header class="site-header">
-    <a href="/" aria-label="De-iDEA Labs Home"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs"></a>
-    <nav class="header-nav">
-        <a href="/about-us">About Us</a>
-        <a href="/people">People</a>
-        <a href="/projects">Projects</a>
-        <a href="/news-events">News &amp; Events</a>
-        <a href="/awards">Awards</a>
-        <a href="/conferences">Conferences</a>
-        <a href="/publications">Publication</a>
-        <a href="/contact-us">Contact Us</a>
-    </nav>
-</header>
+<?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main>
     <section class="about-hero">

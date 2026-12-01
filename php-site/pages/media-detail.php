@@ -112,21 +112,7 @@ $related = array_values(array_filter($items, static function ($it) use ($article
     </style>
 </head>
 <body>
-    <header class="site-header">
-        <a href="/" aria-label="<?= htmlspecialchars($c['site_title']) ?>">
-            <img src="<?= htmlspecialchars($logoUrl) ?>" alt="<?= htmlspecialchars($c['site_title']) ?>">
-        </a>
-        <nav class="header-nav" aria-label="Primary navigation">
-            <a href="/about-us">About Us</a>
-            <a href="/people">People</a>
-            <a href="/projects">Projects</a>
-            <a href="/news-events">News &amp; Events</a>
-            <a href="/awards">Awards</a>
-            <a href="/conferences">Conferences</a>
-            <a href="/publications">Publication</a>
-            <a href="/contact-us">Contact Us</a>
-        </nav>
-    </header>
+    <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
     <article>
         <header class="article-hero">
@@ -172,17 +158,6 @@ $related = array_values(array_filter($items, static function ($it) use ($article
     </section>
     <?php endif; ?>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span><?= htmlspecialchars($c['footer_copyright'] ?? '© De-iDEA Labs | [B.E.A.D]') ?></span>
-            <div class="footer-links">
-                <a href="/projects">Projects</a>
-                <a href="/people">People</a>
-                <a href="/about-us">About Us</a>
-                <a href="/media-hub">Media Hub</a>
-                <a href="/contact">Contact</a>
-            </div>
-        </div>
-    </footer>
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

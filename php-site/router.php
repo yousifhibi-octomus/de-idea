@@ -58,7 +58,7 @@ $key = $cleanPath === '/' ? 'home' : str_replace('/', '__', ltrim($cleanPath, '/
 
 // 2. Serve Next.js RSC payloads for client-side navigation (?_rsc=...)
 if (isset($_GET['_rsc'])) {
-    if (str_starts_with($cleanPath, '/projects/') || $cleanPath === '/privacy-policy' || $cleanPath === '/terms-of-use' || str_starts_with($cleanPath, '/media-hub/news/') || str_starts_with($cleanPath, '/media-hub/events/')) {
+    if (str_starts_with($cleanPath, '/projects/') || $cleanPath === '/about-us' || $cleanPath === '/people' || $cleanPath === '/contact-us' || $cleanPath === '/news-events' || $cleanPath === '/awards' || $cleanPath === '/conferences' || $cleanPath === '/publications' || $cleanPath === '/privacy-policy' || $cleanPath === '/terms-of-use' || str_starts_with($cleanPath, '/media-hub/news/') || str_starts_with($cleanPath, '/media-hub/events/')) {
         http_response_code(404);
         return true;
     }

@@ -7,6 +7,7 @@ session_set_cookie_params([
 ]);
 session_start();
 require_once __DIR__ . '/includes/overrides.php';
+require_once __DIR__ . '/config/database.php';
 
 $auth = require __DIR__ . '/data/auth.php';
 $contentFile = __DIR__ . '/data/content.json';
@@ -50,6 +51,117 @@ function load_json_array(string $path): array
 function save_json_array(string $path, array $data): void
 {
     file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+
+    try {
+        $base = basename($path);
+        $pdo = get_db();
+
+        if ($base === 'deidea.json' && isset($data['projects']) && is_array($data['projects'])) {
+            $keepSlugs = [];
+            $stmt = $pdo->prepare(
+                'INSERT INTO projects (slug, title, category, expertise, typology, construction_status, country, region, city, client, project_date, image, description, note, sort_order)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE title = VALUES(title), category = VALUES(category), expertise = VALUES(expertise), typology = VALUES(typology), construction_status = VALUES(construction_status), country = VALUES(country), region = VALUES(region), city = VALUES(city), client = VALUES(client), project_date = VALUES(project_date), image = VALUES(image), description = VALUES(description), note = VALUES(note), sort_order = VALUES(sort_order)'
+            );
+            foreach ($data['projects'] as $idx => $p) {
+                $title = trim((string)($p['title'] ?? ''));
+                if ($title === '') continue;
+                $slug = trim((string)($p['slug'] ?? make_slug($title)), '-');
+                $keepSlugs[] = $slug;
+                $stmt->execute([
+                    $slug,
+                    $title,
+                    (string)($p['category'] ?? 'Architecture & Design'),
+                    (string)($p['expertise'] ?? 'Architecture'),
+                    (string)($p['typology'] ?? ($p['category'] ?? 'Culture')),
+                    (string)($p['construction_status'] ?? 'Complete'),
+                    (string)($p['country'] ?? 'Israel'),
+                    (string)($p['region'] ?? 'Middle East'),
+                    (string)($p['city'] ?? 'Haifa / London'),
+                    (string)($p['client'] ?? 'De-iDEA Labs Client'),
+                    (string)($p['project_date'] ?? '2012–2026'),
+                    (string)($p['image'] ?? '/media-deidea/projects/943383347b.jpg'),
+                    (string)($p['description'] ?? ''),
+                    (string)($p['note'] ?? ($p['description'] ?? '')),
+                    $idx + 1,
+                ]);
+            }
+            if ($keepSlugs) {
+                $in = implode(',', array_fill(0, count($keepSlugs), '?'));
+                $del = $pdo->prepare("DELETE FROM projects WHERE slug NOT IN ({$in})");
+                $del->execute($keepSlugs);
+            } else {
+                $pdo->exec('TRUNCATE TABLE projects');
+            }
+        } elseif ($base === 'deidea_media.json' && isset($data['items']) && is_array($data['items'])) {
+            $keepSlugs = [];
+            $stmt = $pdo->prepare(
+                'INSERT INTO posts (slug, title, category_slug, category_name, published_date, image, excerpt, content, external_url, sort_order)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE title = VALUES(title), category_slug = VALUES(category_slug), category_name = VALUES(category_name), published_date = VALUES(published_date), image = VALUES(image), excerpt = VALUES(excerpt), content = VALUES(content), external_url = VALUES(external_url), sort_order = VALUES(sort_order)'
+            );
+            foreach ($data['items'] as $idx => $it) {
+                $title = trim((string)($it['title'] ?? ''));
+                if ($title === '') continue;
+                $slug = trim((string)($it['slug'] ?? make_slug($title)), '-');
+                $keepSlugs[] = $slug;
+                $catName = (string)($it['categories'][0]['name'] ?? 'News & Events');
+                $catSlug = (string)($it['categories'][0]['slug'] ?? 'news-events');
+                $stmt->execute([
+                    $slug,
+                    $title,
+                    $catSlug,
+                    $catName,
+                    (string)($it['date'] ?? ''),
+                    (string)($it['image'] ?? ''),
+                    (string)($it['excerpt'] ?? ''),
+                    (string)($it['content'] ?? ($it['excerpt'] ?? '')),
+                    (string)($it['url'] ?? ''),
+                    $idx + 1,
+                ]);
+            }
+            if ($keepSlugs) {
+                $in = implode(',', array_fill(0, count($keepSlugs), '?'));
+                $del = $pdo->prepare("DELETE FROM posts WHERE slug NOT IN ({$in})");
+                $del->execute($keepSlugs);
+            } else {
+                $pdo->exec('TRUNCATE TABLE posts');
+            }
+        } elseif ($base === 'deidea_team.json') {
+            $members = is_array($data['members'] ?? null) ? $data['members'] : $data;
+            $keepSlugs = [];
+            $stmt = $pdo->prepare(
+                'INSERT INTO team_members (slug, full_name, role_title, credentials, short_bio, full_bio, headshot_url, sort_order, is_active)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+                 ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), role_title = VALUES(role_title), short_bio = VALUES(short_bio), full_bio = VALUES(full_bio), headshot_url = VALUES(headshot_url), sort_order = VALUES(sort_order), is_active = 1'
+            );
+            foreach ($members as $idx => $tm) {
+                $name = trim((string)($tm['name'] ?? $tm['full_name'] ?? ''));
+                if ($name === '') continue;
+                $slug = trim((string)($tm['slug'] ?? make_slug($name)), '-');
+                $keepSlugs[] = $slug;
+                $stmt->execute([
+                    $slug,
+                    $name,
+                    (string)($tm['role'] ?? $tm['role_title'] ?? ''),
+                    (string)($tm['credentials'] ?? ''),
+                    (string)($tm['bio'] ?? $tm['short_bio'] ?? ''),
+                    (string)($tm['full_bio'] ?? $tm['bio'] ?? ''),
+                    (string)($tm['image'] ?? $tm['headshot_url'] ?? ''),
+                    $idx + 1,
+                ]);
+            }
+            if ($keepSlugs) {
+                $in = implode(',', array_fill(0, count($keepSlugs), '?'));
+                $del = $pdo->prepare("DELETE FROM team_members WHERE slug NOT IN ({$in})");
+                $del->execute($keepSlugs);
+            } else {
+                $pdo->exec('TRUNCATE TABLE team_members');
+            }
+        }
+    } catch (Throwable $e) {
+        // Keep JSON save working even if MySQL is temporarily unavailable
+    }
 }
 
 function make_slug(string $text): string

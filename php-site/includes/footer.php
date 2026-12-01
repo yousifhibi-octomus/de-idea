@@ -19,11 +19,11 @@ $fCopy = trim((string)($fc['footer_copyright'] ?? ('© ' . date('Y') . ' De-iDEA
 .deidea-footer-socials{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;}
 .deidea-footer-socials a{display:inline-flex;align-items:center;justify-content:center;line-height:1;}
 .deidea-footer-bottom-links{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;}
-.deidea-footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.75);letter-spacing:0.03em;margin:0;line-height:1;}
+.deidea-footer-copy{display:block;width:100%;text-align:center;font-size:0.75rem;color:rgba(255,255,255,0.75);letter-spacing:0.03em;margin:1.25rem 0 0;line-height:1.4;}
 </style>
 <div class="deidea-footer-wrap">
     <footer class="deidea-footer-card">
-        <img alt="" loading="lazy" decoding="async" class="deidea-footer-bg" src="/media-prod/zhweb-prod-media/media/adtpt3ck/6_zha_beeah-hq_sharjah_uae_-huftonpluscrow-2-1.jpg?w=1920&amp;g=0.5x0.5&amp;fm=webp">
+        <img alt="" loading="lazy" decoding="async" class="deidea-footer-bg" src="/media-deidea/projects/943383347b.jpg">
         <div class="deidea-footer-top">
             <a href="/"><img alt="<?= htmlspecialchars((string)($fc['site_title'] ?? 'De-iDEA Labs')) ?>" src="<?= htmlspecialchars($fLogo) ?>"></a>
             <nav class="deidea-footer-nav">
@@ -60,11 +60,9 @@ $fCopy = trim((string)($fc['footer_copyright'] ?? ('© ' . date('Y') . ' De-iDEA
                 <div class="deidea-footer-bottom-links">
                     <a href="/privacy-policy">Privacy Policy</a>
                     <a href="/terms-of-use">Terms of Use</a>
-                    <a href="/sustainability">Sustainability</a>
-                    <a href="/media-hub">Media Hub</a>
-                    <span class="deidea-footer-copy"><?= htmlspecialchars($fCopy) ?></span>
                 </div>
             </div>
+            <span class="deidea-footer-copy"><?= htmlspecialchars($fCopy) ?></span>
         </div>
     </footer>
 </div>
