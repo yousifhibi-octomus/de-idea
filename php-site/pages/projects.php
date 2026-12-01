@@ -2,7 +2,12 @@
 require_once __DIR__ . '/../includes/overrides.php';
 $c = get_site_content();
 $deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
-$projects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
+$allProjects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
+$totalProjects = count($allProjects);
+$perPage = 6;
+$totalPages = max(1, (int)ceil($totalProjects / $perPage));
+$currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
+$projects = array_slice($allProjects, ($currentPage - 1) * $perPage, $perPage);
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
 $notesMap = [
@@ -29,18 +34,22 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects | <?= htmlspecialchars($c['site_title']) ?></title>
+    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32x32.png" type="image/png">
     <link rel="icon" href="/favicon-16x16.png" type="image/png">
     <link rel="stylesheet" href="/typekit/fbk4ivn.css">
     <link rel="stylesheet" href="/typekit/xak8gpm.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
-        html, body { background: #ffffff; color: #111111; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        main.page-main { display: block; position: relative; width: 100%; background: #ffffff; }
-        header.show-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.25rem 2.5rem; background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(8px); }
-        header.show-nav .header-content { max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        html, body { background: #09090B; color: #ffffff; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        main.page-main { display: block; position: relative; width: 100%; background: #09090B; }
+        header.show-nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 50; padding: 0 2.5rem; background: #09090B; border-bottom: 1px solid #27272A; display: flex; align-items: center; }
+        header.show-nav .header-content { width: 100%; max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         header.show-nav .header-logo { display: flex; align-items: center; text-decoration: none; }
         header.show-nav .header-logo img { height: 34px; width: auto; max-width: none; object-fit: contain; }
+        header.show-nav .header-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+        header.show-nav .header-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; }
+        header.show-nav .header-nav a:hover { color: #ffffff; }
         header.show-nav .button-nav-search { color: #ffffff; display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem; }
         .proj-hero {
             position: relative;
@@ -163,6 +172,16 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
         <a href="/" class="box flex flex-initial shrink-0 header-logo" aria-label="De-iDEA Labs Home">
             <img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs" width="80" height="31">
         </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+            <a href="/about-us">About Us</a>
+            <a href="/people">People</a>
+            <a href="/projects">Projects</a>
+            <a href="/news-events">News &amp; Events</a>
+            <a href="/awards">Awards</a>
+            <a href="/conferences">Conferences</a>
+            <a href="/publications">Publication</a>
+            <a href="/contact-us">Contact Us</a>
+        </nav>
         <div class="box flex flex-initial shrink-0 nav-toggle-wrapper">
             <a href="/search" class="button button-nav-search md" aria-label="Open search">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"><path fill="currentColor" d="M13.13 12.38h-.66l-.233-.225a5.4 5.4 0 0 0 1.309-3.525 5.417 5.417 0 1 0-5.417 5.416 5.4 5.4 0 0 0 3.525-1.308l.225.233v.659l4.167 4.158 1.241-1.242zm-5 0a3.745 3.745 0 0 1-3.75-3.75 3.745 3.745 0 0 1 3.75-3.75 3.745 3.745 0 0 1 3.75 3.75 3.745 3.745 0 0 1-3.75 3.75"></path></svg>
@@ -184,11 +203,11 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
         <div class="proj-header">
             <div>
                 <h2 class="text font-primary text-h1">Architecture, Urban Design &amp; Research</h2>
-                <p class="text font-primary text-p" style="margin-top:0.75rem; max-width:720px; color:#444;">
+                <p class="text font-primary text-p" style="margin-top:0.75rem; max-width:720px; color:#a1a1aa;">
                     Selected works across education, civic complexes, cultural centres, masterplanning, conservation, residential prototypes, and interior architecture.
                 </p>
             </div>
-            <span class="text font-primary text-p-sm" style="color:#666;"><?= count($projects) ?> Projects</span>
+            <span class="text font-primary text-p-sm" style="color:#71717a;"><?= $totalProjects ?> Projects · Page <?= $currentPage ?> of <?= $totalPages ?></span>
         </div>
 
         <div class="proj-grid">
@@ -209,6 +228,20 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
                 </a>
             <?php endforeach; ?>
         </div>
+
+        <?php if ($totalPages > 1): ?>
+        <nav aria-label="Projects pagination" style="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e5e5;">
+            <?php if ($currentPage > 1): ?>
+                <a href="/projects?page=<?= $currentPage - 1 ?>" style="padding:0.6rem 1.1rem;border:1px solid #111;color:#111;text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;">Previous</a>
+            <?php endif; ?>
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <a href="/projects?page=<?= $i ?>" style="padding:0.6rem 0.95rem;border:1px solid <?= $i === $currentPage ? '#111' : '#d4d4d8' ?>;background:<?= $i === $currentPage ? '#111' : '#fff' ?>;color:<?= $i === $currentPage ? '#fff' : '#111' ?>;text-decoration:none;font-size:0.85rem;"><?= $i ?></a>
+            <?php endfor; ?>
+            <?php if ($currentPage < $totalPages): ?>
+                <a href="/projects?page=<?= $currentPage + 1 ?>" style="padding:0.6rem 1.1rem;border:1px solid #111;color:#111;text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;">Next</a>
+            <?php endif; ?>
+        </nav>
+        <?php endif; ?>
     </section>
 </main>
 

@@ -63,7 +63,7 @@ $related = array_values(array_filter($items, static function ($it) use ($article
             overflow-x: hidden;
         }
         a { color: inherit; text-decoration: none; }
-        .container { max-width: 1200px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
+        .container { max-width: 1200px; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
 
         .site-header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
@@ -117,11 +117,14 @@ $related = array_values(array_filter($items, static function ($it) use ($article
             <img src="<?= htmlspecialchars($logoUrl) ?>" alt="<?= htmlspecialchars($c['site_title']) ?>">
         </a>
         <nav class="header-nav" aria-label="Primary navigation">
-            <a href="/projects">Projects</a>
-            <a href="/people">People</a>
             <a href="/about-us">About Us</a>
-            <a href="/media-hub">Media Hub</a>
-            <a href="/contact">Contact</a>
+            <a href="/people">People</a>
+            <a href="/projects">Projects</a>
+            <a href="/news-events">News &amp; Events</a>
+            <a href="/awards">Awards</a>
+            <a href="/conferences">Conferences</a>
+            <a href="/publications">Publication</a>
+            <a href="/contact-us">Contact Us</a>
         </nav>
     </header>
 

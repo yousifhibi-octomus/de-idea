@@ -17,14 +17,15 @@ if (!is_file(__DIR__ . '/..' . $heroImg)) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>People | <?= htmlspecialchars($c['site_title']) ?></title>
+    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32x32.png" type="image/png">
     <link rel="icon" href="/favicon-16x16.png" type="image/png">
     <link rel="stylesheet" href="/typekit/fbk4ivn.css">
     <link rel="stylesheet" href="/typekit/xak8gpm.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
-        html, body { background: #ffffff; color: #111111; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        main.page-main { display: block; position: relative; width: 100%; background: #ffffff; }
+        html, body { background: #09090B; color: #ffffff; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        main.page-main { display: block; position: relative; width: 100%; background: #09090B; }
         header.show-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.25rem 2.5rem; background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(8px); }
         header.show-nav .header-content { max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         header.show-nav .header-logo { display: flex; align-items: center; text-decoration: none; }

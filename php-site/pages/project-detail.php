@@ -70,7 +70,7 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
         }
         a { color: inherit; text-decoration: none; }
         button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-        .container { max-width: 1680px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
+        .container { max-width: 1680px; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
 
         /* Top Header matching ZHA */
         .site-header {
@@ -274,14 +274,14 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
 <header class="site-header">
     <a href="/" aria-label="De-iDEA Labs Home"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs"></a>
     <nav class="header-nav">
-        <a href="/projects">Projects</a>
-        <a href="/expertise">Expertise</a>
-        <a href="/people">People</a>
         <a href="/about-us">About Us</a>
-        <a href="/research">Research</a>
-        <a href="/sustainability">Sustainability</a>
-        <a href="/media-hub">Media Hub</a>
-        <a href="/contact">Contact</a>
+        <a href="/people">People</a>
+        <a href="/projects">Projects</a>
+        <a href="/news-events">News &amp; Events</a>
+        <a href="/awards">Awards</a>
+        <a href="/conferences">Conferences</a>
+        <a href="/publications">Publication</a>
+        <a href="/contact-us">Contact Us</a>
     </nav>
 </header>
 

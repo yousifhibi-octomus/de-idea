@@ -34,7 +34,7 @@ $founderImg = trim((string)($c['about_founder_image'] ?? '/media-deidea/people/5
             overflow-x: hidden;
         }
         a { color: inherit; text-decoration: none; }
-        .container { max-width: 1680px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
+        .container { max-width: 1680px; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
 
         .site-header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
@@ -91,14 +91,14 @@ $founderImg = trim((string)($c['about_founder_image'] ?? '/media-deidea/people/5
 <header class="site-header">
     <a href="/" aria-label="De-iDEA Labs Home"><img src="<?= htmlspecialchars($logoUrl) ?>" alt="De-iDEA Labs"></a>
     <nav class="header-nav">
-        <a href="/projects">Projects</a>
-        <a href="/expertise">Expertise</a>
-        <a href="/people">People</a>
         <a href="/about-us">About Us</a>
-        <a href="/research">Research</a>
-        <a href="/sustainability">Sustainability</a>
-        <a href="/media-hub">Media Hub</a>
-        <a href="/contact">Contact</a>
+        <a href="/people">People</a>
+        <a href="/projects">Projects</a>
+        <a href="/news-events">News &amp; Events</a>
+        <a href="/awards">Awards</a>
+        <a href="/conferences">Conferences</a>
+        <a href="/publications">Publication</a>
+        <a href="/contact-us">Contact Us</a>
     </nav>
 </header>
 

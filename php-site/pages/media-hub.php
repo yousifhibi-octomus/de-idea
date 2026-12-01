@@ -150,7 +150,7 @@ $categories = [
         }
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-        .container { max-width: 1680px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
+        .container { max-width: 1680px; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
 
         .site-header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
@@ -296,11 +296,14 @@ $categories = [
             <img src="<?= htmlspecialchars($logoUrl) ?>" alt="<?= htmlspecialchars($c['site_title']) ?>">
         </a>
         <nav class="header-nav" aria-label="Primary navigation">
-            <a href="/projects">Projects</a>
-            <a href="/people">People</a>
             <a href="/about-us">About Us</a>
-            <a href="/media-hub" style="opacity:0.6;">Media Hub</a>
-            <a href="/contact">Contact</a>
+            <a href="/people">People</a>
+            <a href="/projects">Projects</a>
+            <a href="/news-events">News &amp; Events</a>
+            <a href="/awards">Awards</a>
+            <a href="/conferences">Conferences</a>
+            <a href="/publications">Publication</a>
+            <a href="/contact-us">Contact Us</a>
         </nav>
     </header>
 
@@ -308,23 +311,21 @@ $categories = [
         <img class="media-hero-bg" src="<?= htmlspecialchars($heroImg) ?>" alt="De-iDEA Labs Media Hub">
         <div class="media-hero-scrim"></div>
         <div class="container media-hero-content">
-            <div class="kicker">Media Hub — Dispatches &amp; Press</div>
-            <h1>News, Conferences &amp; Publications</h1>
+            <?php
+                $catTitles = [
+                    'news-events' => 'News & Events',
+                    'awards' => 'Awards',
+                    'conferences' => 'Conferences',
+                    'publications' => 'Publication',
+                    'publication' => 'Publication',
+                ];
+                $activeCatKey = (string)($_GET['category'] ?? 'all');
+                $pageHeading = $catTitles[$activeCatKey] ?? 'News, Conferences & Publications';
+            ?>
+            <h1><?= htmlspecialchars($pageHeading) ?></h1>
             <p>Studio announcements, international conference proceedings, invited competitions, and architectural research dispatches from De-iDEA Labs | [B.E.A.D].</p>
         </div>
     </section>
-
-    <div class="filter-bar">
-        <div class="container filter-list" role="tablist" aria-label="Media Hub categories">
-            <?php foreach ($categories as $idx => $cat): ?>
-                <button
-                    type="button"
-                    class="filter-btn<?= $idx === 0 ? ' is-active' : '' ?>"
-                    data-filter="<?= htmlspecialchars($cat['slug']) ?>"
-                ><?= htmlspecialchars($cat['name']) ?></button>
-            <?php endforeach; ?>
-        </div>
-    </div>
 
     <?php if ($lead): ?>
     <section class="lead-section" id="lead-section" data-category="<?= htmlspecialchars($lead['category_slug']) ?>">
@@ -462,6 +463,24 @@ $categories = [
                     }
                 });
             });
+
+            const initialCategory = <?= json_encode(($_GET['category'] ?? 'all') === 'publications' ? 'publication' : (string)($_GET['category'] ?? 'all')) ?>;
+            if (initialCategory && initialCategory !== 'all') {
+                let visibleCount = 0;
+                if (lead) {
+                    const showLead = lead.getAttribute('data-category') === initialCategory;
+                    lead.style.display = showLead ? '' : 'none';
+                    if (showLead) visibleCount++;
+                }
+                cards.forEach(function (card) {
+                    const match = card.getAttribute('data-category') === initialCategory;
+                    card.classList.toggle('is-hidden', !match);
+                    if (match) visibleCount++;
+                });
+                if (emptyState) {
+                    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+                }
+            }
 
             const modal = document.getElementById('dispatch-modal');
             const modalImg = document.getElementById('modal-img');

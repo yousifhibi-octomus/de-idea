@@ -73,10 +73,62 @@ if (isset($_GET['_rsc'])) {
     }
 }
 
-// 3. Direct HTML routes
+// 3. Legacy WordPress 301 Redirects
+$redirects = [
+    '/about' => '/about-us',
+    '/contact' => '/contact-us',
+    '/category/news-events' => '/news-events',
+    '/category/awards' => '/awards',
+    '/category/conferences' => '/conferences',
+    '/category/publication' => '/publications',
+    '/publication' => '/publications',
+];
+if (isset($redirects[$cleanPath])) {
+    header('Location: ' . $redirects[$cleanPath], true, 301);
+    return true;
+}
+if (str_starts_with($cleanPath, '/project/')) {
+    $slug = substr($cleanPath, strlen('/project/'));
+    header('Location: /projects/' . $slug, true, 301);
+    return true;
+}
+
+// 4. Direct HTML routes
 if ($cleanPath === '/') {
     header('Cache-Control: no-store, no-cache, must-revalidate');
     require __DIR__ . '/index.php';
+    return true;
+}
+
+if ($cleanPath === '/about-us' && is_file(__DIR__ . '/pages/about.php')) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/about.php';
+    return true;
+}
+
+if ($cleanPath === '/people' && is_file(__DIR__ . '/pages/people.php')) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/people.php';
+    return true;
+}
+
+if ($cleanPath === '/contact-us' && is_file(__DIR__ . '/pages/contact.php')) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/contact.php';
+    return true;
+}
+
+$mediaCategories = [
+    '/news-events' => 'news-events',
+    '/awards' => 'awards',
+    '/conferences' => 'conferences',
+    '/publications' => 'publications',
+    '/media-hub' => 'all',
+];
+if (isset($mediaCategories[$cleanPath]) && is_file(__DIR__ . '/pages/media-hub.php')) {
+    $_GET['category'] = $_GET['category'] ?? $mediaCategories[$cleanPath];
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/media-hub.php';
     return true;
 }
 

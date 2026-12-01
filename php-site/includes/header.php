@@ -14,6 +14,7 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
     <title><?= htmlspecialchars($pageTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32x32.png" type="image/png">
     <link rel="icon" href="/favicon-16x16.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,9 +22,9 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
     <link rel="stylesheet" href="/typekit/xak8gpm.css">
     <link rel="stylesheet" href="/css/style.css">
     <style>
-        body{margin:0;background:#000000;color:#ffffff;font-family:'neue-haas-grotesk-display',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
-        .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,0.92);backdrop-filter:blur(8px);padding:1rem 2.5rem;}
-        .site-header .header-content{max-width:1920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+        body{margin:0;background:#09090B;color:#ffffff;font-family:'neue-haas-grotesk-display',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+        .site-header{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;background:#09090B;border-bottom:1px solid #27272A;padding:0 2.5rem;display:flex;align-items:center;box-sizing:border-box;}
+        .site-header .header-content{width:100%;max-width:1920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
         .site-header .header-logo img{height:31px;width:auto;display:block;}
         .site-header .header-nav{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;}
         .site-header .header-nav a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;}
@@ -37,14 +38,14 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
             <img src="<?= htmlspecialchars($hLogo) ?>" alt="<?= htmlspecialchars((string)($hc['site_title'] ?? 'De-iDEA Labs')) ?>" width="80" height="31">
         </a>
         <nav class="header-nav">
-            <a href="/projects">Projects</a>
-            <a href="/expertise">Expertise</a>
-            <a href="/people">People</a>
             <a href="/about-us">About Us</a>
-            <a href="/research">Research</a>
-            <a href="/sustainability">Sustainability</a>
-            <a href="/media-hub">Media Hub</a>
-            <a href="/contact">Contact</a>
+            <a href="/people">People</a>
+            <a href="/projects">Projects</a>
+            <a href="/news-events">News &amp; Events</a>
+            <a href="/awards">Awards</a>
+            <a href="/conferences">Conferences</a>
+            <a href="/publications">Publication</a>
+            <a href="/contact-us">Contact Us</a>
         </nav>
         <div class="nav-toggle-wrapper">
             <div class="nav-divider"></div>
