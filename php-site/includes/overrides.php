@@ -395,7 +395,8 @@ function apply_site_overrides(string $html): string
         ],
         $html
     );
-    $html = str_replace('</head>', '<link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">' . $logoCss . $filterCss . $docNavJs . $filterJs . '</head>', $html);
+    $heroVideoJs = '<script>(function(){function mountVideo(el,src,cls){if(!el||el.querySelector("video."+cls))return;var v=document.createElement("video");v.className=cls;v.src=src;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;";el.appendChild(v);v.play().catch(function(){});}function mountHeroVideo(){if(window.location.pathname!=="/")return;mountVideo(document.querySelector(".hero-home .media-holder, main section:first-of-type .media-holder, .hero-container .media-holder"),"/media-deidea/hero-video.mp4","deidea-hero-vid");var bb=document.querySelector(".content-block-bannerFullBleed");if(bb){var sec=bb.closest("section, .module, .card-generic, .banner-full-bleed")||bb.parentElement;var bmh=sec?sec.querySelector(".media-holder"):null;mountVideo(bmh||sec,"/media-deidea/banner-video.mp4","deidea-banner-vid");}}setTimeout(mountHeroVideo,150);setInterval(mountHeroVideo,1000);})();</script>';
+    $html = str_replace('</head>', '<link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">' . $logoCss . $filterCss . $docNavJs . $filterJs . $heroVideoJs . '</head>', $html);
 
     return $html;
 }

@@ -38,7 +38,7 @@ if ($path !== '/' && $real !== false && $root !== false && is_file($real)) {
             return true;
         }
         $ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
-        $mimes = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'bmp' => 'image/bmp'];
+        $mimes = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'bmp' => 'image/bmp', 'mp4' => 'video/mp4'];
         if (!isset($mimes[$ext])) {
             http_response_code(403);
             return true;
