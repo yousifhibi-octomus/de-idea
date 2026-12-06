@@ -180,7 +180,7 @@ $shTitle   = (string)($shContent['site_title'] ?? 'De-iDEA Labs | [B.E.A.D]');
 </style>
 <header class="deidea-site-header" role="banner">
     <a href="/" class="deidea-header-logo" aria-label="<?= htmlspecialchars($shTitle) ?>" title="<?= htmlspecialchars($shTitle) ?>">
-        <img src="<?= htmlspecialchars($shLogo) ?>" alt="<?= htmlspecialchars($shTitle) ?>" title="<?= htmlspecialchars($shTitle) ?>" width="32" height="32" fetchpriority="high">
+        <img src="<?= htmlspecialchars($shLogo) ?>" alt="<?= htmlspecialchars($shTitle) ?>" title="<?= htmlspecialchars($shTitle) ?>" width="44" height="44" fetchpriority="high">
         <span class="deidea-logo-text">De-iDEA<br>Labs</span>
     </a>
     <div class="deidea-header-right">

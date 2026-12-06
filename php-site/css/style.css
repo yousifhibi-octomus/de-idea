@@ -121,6 +121,15 @@ textarea:focus-visible {
     outline-color: var(--fg-base);
 }
 
+.zha-person-photo-inner img {
+    filter: grayscale(100%) contrast(1.06);
+}
+
+.zha-person-card:hover .zha-person-photo-inner img,
+.zha-person-card:focus-visible .zha-person-photo-inner img {
+    filter: none;
+}
+
 /* ── 4. REDUCED MOTION (Fix 11) ─────────── */
 @media (prefers-reduced-motion: reduce) {
 

@@ -57,7 +57,7 @@ $allMembers = array_merge($leadership, $members);
                     <div class="zha-person-photo" style="padding:1.25rem 1.25rem 0;width:100%;">
                         <div class="zha-person-photo-inner" style="width:100%;aspect-ratio:4/5;overflow:hidden;background:#141416;">
                             <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($name) ?>" loading="lazy"
-                                 style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(100%) contrast(1.06);transition:transform var(--duration-med) ease;">
+                                 style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:filter var(--duration-med) ease,transform var(--duration-med) ease;">
                         </div>
                     </div>
                     <div class="zha-person-meta" style="display:flex;align-items:flex-end;justify-content:space-between;gap:0.75rem;padding:1.1rem 1rem 1.25rem;">

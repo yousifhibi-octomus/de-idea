@@ -75,11 +75,25 @@ assertTrue(
     && strpos($homepage, 'width:60px!important;') !== false,
     'Homepage header uses a compact stacked De-iDEA Labs logo'
 );
+assertTrue(
+    strpos($homepage, '.nav-button.md.nav-item.main-nav') !== false
+    && strpos($homepage, 'padding:0.5rem 0.75rem!important;margin:0.15rem 0.25rem!important;') !== false,
+    'Homepage navigation links have additional padding and margin'
+);
 $personDetailSource = (string)file_get_contents(__DIR__ . '/../pages/person-detail.php');
 assertTrue(
     strpos($personDetailSource, '.team-member .card-media-holder img') !== false
     && strpos($personDetailSource, 'filter: grayscale(100%) contrast(1.06);') === false,
     'Person detail profile photo remains in color'
+);
+$peopleSource = (string)file_get_contents(__DIR__ . '/../pages/people.php');
+$peopleStyles = (string)file_get_contents(__DIR__ . '/../css/style.css');
+assertTrue(
+    strpos($peopleSource, 'filter:grayscale(100%) contrast(1.06);') === false
+    && strpos($peopleStyles, '.zha-person-photo-inner img') !== false
+    && strpos($peopleStyles, '.zha-person-card:hover .zha-person-photo-inner img') !== false
+    && strpos($peopleStyles, '.zha-person-card:focus-visible .zha-person-photo-inner img') !== false,
+    'People card photos switch from grayscale to color on hover and keyboard focus'
 );
 $adminSource = (string)file_get_contents(__DIR__ . '/../admin.php');
 assertTrue(
