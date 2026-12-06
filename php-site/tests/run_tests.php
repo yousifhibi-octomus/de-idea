@@ -80,6 +80,29 @@ assertTrue(
     && strpos($homepage, 'padding:0.5rem 0.75rem!important;margin:0.15rem 0.25rem!important;') !== false,
     'Homepage navigation links have additional padding and margin'
 );
+assertTrue(
+    strpos($homepage, '@media(min-width:768px){header.show-nav .nav.meganav{align-items:center!important;}}') !== false,
+    'Desktop navigation links are vertically centered in the header'
+);
+assertTrue(
+    strpos($homepage, 'footer .footer-social-links') !== false
+    && strpos($homepage, 'https://www.deidea.net/') !== false
+    && strpos($homepage, 'https://www.facebook.com/DeideaLabs') !== false
+    && strpos($homepage, 'https://www.archilovers.com/teams/573492/de-idea-labs-b-e-a-d.html#projects') !== false
+    && strpos($homepage, 'https://www.linkedin.com/in/166358685') !== false
+    && strpos($homepage, 'https://www.youtube.com/channel/UCey58hvt2N3rpmR0jDnnQvA') !== false,
+    'Homepage footer includes all existing De-iDEA social links'
+);
+assertTrue(
+    strpos($homepage, 'video.poster = poster;') !== false
+    && strpos($homepage, 'bannerImage.src = "/media-deidea/banner-poster.jpg";') !== false,
+    'Homepage WATCH NOW banner uses the supplied poster image'
+);
+assertTrue(
+    strpos($homepage, 'img[src*="1_striatus_video_full-version00_04_03_07still003.jpg"]') !== false
+    && strpos($homepage, 'sustainability-top-view.jpg') !== false,
+    'Homepage Sustainability image uses the supplied top-view image'
+);
 $personDetailSource = (string)file_get_contents(__DIR__ . '/../pages/person-detail.php');
 assertTrue(
     strpos($personDetailSource, '.team-member .card-media-holder img') !== false
