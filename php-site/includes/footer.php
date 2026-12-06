@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/overrides.php';
 $fc = get_site_content();
-$fLogo = trim((string)($fc['logo_url'] ?? '/media-deidea/logo.svg'));
+$fLogo = trim((string)($fc['logo_url'] ?? '/media-deidea/logo.png'));
 $fCopy = trim((string)($fc['footer_copyright'] ?? ('© ' . date('Y') . ' De-iDEA Labs Ltd | [B.E.A.D] · Haifa: +972 (0) 4851 6001 · London: +44 (0) 2081 4440 90')));
 ?>
 <style>
@@ -33,7 +33,7 @@ $fCopy = trim((string)($fc['footer_copyright'] ?? ('© ' . date('Y') . ' De-iDEA
                 <a href="/news-events">News &amp; Events</a>
                 <a href="/awards">Awards</a>
                 <a href="/conferences">Conferences</a>
-                <a href="/publications">Publication</a>
+                <a href="/publications">Publications</a>
                 <a href="/contact-us">Contact Us</a>
             </nav>
         </div>

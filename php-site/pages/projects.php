@@ -1,9 +1,10 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../includes/overrides.php';
 require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
-$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
+$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo1.png'));
 
+// Build filter options from DB or JSON
 $filterMap = [
     'expertise' => trim((string)($_GET['expertise'] ?? '')),
     'typology' => trim((string)($_GET['typology'] ?? '')),
@@ -24,6 +25,7 @@ $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
 
 $distinctOptions = ['expertise' => [], 'typology' => [], 'construction_status' => [], 'country' => [], 'region' => []];
 $perPage = 9;
+
 try {
     $pdo = get_db();
     $countStmt = $pdo->prepare("SELECT COUNT(*) FROM projects {$whereSql}");
@@ -34,7 +36,9 @@ try {
     $currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
     $offset = ($currentPage - 1) * $perPage;
 
-    $listStmt = $pdo->prepare("SELECT * FROM projects {$whereSql} ORDER BY sort_order ASC, id ASC LIMIT {$perPage} OFFSET {$offset}");
+    $safePerPage = (int)$perPage;
+    $safeOffset = (int)$offset;
+    $listStmt = $pdo->prepare("SELECT * FROM projects {$whereSql} ORDER BY sort_order ASC, id ASC LIMIT {$safePerPage} OFFSET {$safeOffset}");
     $listStmt->execute($params);
     $projects = $listStmt->fetchAll();
 
@@ -87,225 +91,202 @@ $heroImg = $projects[0]['image'] ?? '/media-deidea/projects/943383347b.jpg';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects | <?= htmlspecialchars($c['site_title']) ?></title>
-    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon-32x32.png" type="image/png">
-    <link rel="icon" href="/favicon-16x16.png" type="image/png">
-    <link rel="stylesheet" href="/typekit/fbk4ivn.css">
-    <link rel="stylesheet" href="/typekit/xak8gpm.css">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { background: #09090B; color: #ffffff; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        main.page-main { display: block; position: relative; width: 100%; background: #09090B; }
-        header.show-nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 50; padding: 0 2.5rem; background: #09090B; border-bottom: 1px solid #27272A; display: flex; align-items: center; }
-        header.show-nav .header-content { width: 100%; max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        header.show-nav .header-logo { display: flex; align-items: center; text-decoration: none; }
-        header.show-nav .header-logo img { height: 34px; width: auto; max-width: none; object-fit: contain; }
-        header.show-nav .header-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
-        header.show-nav .header-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; }
-        header.show-nav .header-nav a:hover { color: #ffffff; }
-        header.show-nav .button-nav-search { color: #ffffff; display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem; }
-        .proj-hero {
-            position: relative;
-            min-height: 58vh;
-            display: flex;
-            align-items: flex-end;
-            padding: 7rem 2.5rem 3.5rem;
-            background: #0a0a0a;
-            color: #ffffff;
-            overflow: hidden;
-        }
-        .proj-hero-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.45;
-        }
-        .proj-hero-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 1920px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        .proj-section {
-            max-width: 1920px;
-            margin: 0 auto;
-            padding: 4rem 2.5rem 5rem;
-        }
-        .proj-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        }
-        .proj-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 3rem 1.5rem;
-        }
-        .proj-card {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .proj-media {
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            background: #f0f0ee;
-        }
-        .proj-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .proj-card:hover .proj-media img {
-            transform: scale(1.03);
-        }
-        .proj-tag {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #666;
-        }
-        .proj-title {
-            font-size: 1.35rem;
-            line-height: 1.25;
-            letter-spacing: -0.02em;
-            color: #111;
-            margin-top: 0.35rem;
-        }
-        .proj-note {
-            font-size: 0.92rem;
-            line-height: 1.5;
-            color: #444;
-            margin-top: 0.5rem;
-        }
-        .deidea-footer {
-            background: #0a0a0a;
-            color: #fff;
-            padding: 3.5rem 2.5rem 2rem;
-        }
-        .deidea-footer-inner {
-            max-width: 1920px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .deidea-footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.9rem;
-        }
-        .deidea-footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; }
-        .deidea-footer-links a:hover { color: #fff; }
-        .deidea-footer-copy {
-            max-width: 1920px;
-            margin: 2rem auto 0;
-            padding-top: 1.25rem;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.55);
-        }
-    </style>
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="dark-page">
 <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main class="page-main" id="main-content">
-    <section class="proj-hero">
-        <img src="<?= htmlspecialchars($heroImg) ?>" alt="De-iDEA Labs Projects" class="proj-hero-bg">
-        <div class="proj-hero-inner">
-            <p class="text font-primary text-p-sm" style="opacity:0.75; margin-bottom:0.75rem;">Portfolio</p>
-            <h1 class="text font-primary text-display-lg">De-iDEA Labs Projects</h1>
+    <!-- Unified Hero -->
+    <section class="hero-band hero-thin">
+        <img src="<?= htmlspecialchars($heroImg) ?>" alt="De-iDEA Labs Projects" class="hero-bg">
+        <div class="hero-inner">
+            <p class="tag" style="margin-bottom:0.75rem;">Portfolio</p>
+            <h1 class="text-display-lg">De-iDEA Labs Projects</h1>
         </div>
     </section>
 
-    <section class="proj-section">
-        <div class="proj-header">
+    <!-- Filter + Grid -->
+    <section class="section-pad container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2.5rem;">
             <div>
-                <h2 class="text font-primary text-h1">Architecture, Urban Design &amp; Research</h2>
-                <p class="text font-primary text-p" style="margin-top:0.75rem; max-width:720px; color:#a1a1aa;">
+                <h2 class="text-h1">Architecture, Urban Design &amp; Research</h2>
+                <p style="margin-top:0.75rem;color:var(--fg-muted-warm);max-width:720px;" class="text-p">
                     Selected works across education, civic complexes, cultural centres, masterplanning, conservation, residential prototypes, and interior architecture.
                 </p>
             </div>
-            <span class="text font-primary text-p-sm" style="color:#71717a;"><?= $totalProjects ?> Projects · Page <?= $currentPage ?> of <?= $totalPages ?></span>
+            <span class="text-p-sm" style="color:var(--fg-muted-warm);"><?= $totalProjects ?> Projects · Page <?= $currentPage ?> of <?= $totalPages ?></span>
         </div>
 
-        <form method="get" action="/projects" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin:0 0 2.25rem;padding:1rem;background:#18181B;border:1px solid #27272A;">
+        <!-- Category Filter Pills (replace dropdowns) -->
+        <form method="get" action="/projects" id="projectFilters" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.25rem;padding:1rem;background:var(--bg-elevated);border:1px solid var(--divider-zinc);">
             <?php
-                $selects = [
-                    ['expertise', 'Expertise', $filterMap['expertise'], $distinctOptions['expertise']],
-                    ['typology', 'Typologies', $filterMap['typology'], $distinctOptions['typology']],
-                    ['status', 'Construction Status', $filterMap['construction_status'], $distinctOptions['construction_status']],
-                    ['country', 'Country', $filterMap['country'], $distinctOptions['country']],
-                    ['region', 'Region', $filterMap['region'], $distinctOptions['region']],
-                ];
-                foreach ($selects as [$name, $label, $selectedVal, $opts]):
+            $filterGroups = [
+                ['expertise', 'Expertise', $filterMap['expertise'], $distinctOptions['expertise']],
+                ['typology', 'Typologies', $filterMap['typology'], $distinctOptions['typology']],
+                ['status', 'Construction Status', $filterMap['construction_status'], $distinctOptions['construction_status']],
+                ['country', 'Country', $filterMap['country'], $distinctOptions['country']],
+                ['region', 'Region', $filterMap['region'], $distinctOptions['region']],
+            ];
+            foreach ($filterGroups as [$name, $label, $selectedVal, $opts]):
+                if (empty($opts)) continue;
             ?>
-                <select name="<?= htmlspecialchars($name) ?>" onchange="this.form.submit()" aria-label="<?= htmlspecialchars($label) ?>" style="background:#09090B;color:#FFFFFF;border:1px solid #27272A;border-radius:0px;padding:0.65rem 1rem;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;min-width:170px;cursor:pointer;">
-                    <option value=""><?= htmlspecialchars($label) ?> (All)</option>
+            <div class="filter-group" style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+                <label style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--fg-muted);margin-right:0.5rem;white-space:nowrap;"><?= htmlspecialchars($label) ?>:</label>
+                <div class="filter-pills" style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                    <button type="button" class="filter-pill <?= $selectedVal === '' ? 'active' : '' ?>" data-filter="<?= htmlspecialchars($name) ?>" data-value="" style="padding:0.4rem 0.85rem;border:1px solid <?= $selectedVal === '' ? 'var(--fg-light)' : 'var(--border-medium)' ?>;background:<?= $selectedVal === '' ? 'var(--fg-light)' : 'transparent' ?>;color:<?= $selectedVal === '' ? 'var(--bg-dark)' : 'var(--fg-light)' ?>;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;transition:all var(--duration-fast);border-radius:0;">All</button>
                     <?php foreach ($opts as $opt): ?>
-                        <option value="<?= htmlspecialchars($opt) ?>"<?= $selectedVal === $opt ? ' selected' : '' ?>><?= htmlspecialchars($opt) ?></option>
+                        <button type="button" class="filter-pill <?= $selectedVal === $opt ? 'active' : '' ?>" data-filter="<?= htmlspecialchars($name) ?>" data-value="<?= htmlspecialchars($opt) ?>" style="padding:0.4rem 0.85rem;border:1px solid <?= $selectedVal === $opt ? 'var(--fg-light)' : 'var(--border-medium)' ?>;background:<?= $selectedVal === $opt ? 'var(--fg-light)' : 'transparent' ?>;color:<?= $selectedVal === $opt ? 'var(--bg-dark)' : 'var(--fg-light)' ?>;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;transition:all var(--duration-fast);border-radius:0;white-space:nowrap;"><?= htmlspecialchars($opt) ?></button>
                     <?php endforeach; ?>
-                </select>
+                </div>
+            </div>
             <?php endforeach; ?>
+
             <?php if (array_filter($filterMap)): ?>
-                <a href="/projects" style="color:#FFFFFF;border:1px solid #27272A;padding:0.65rem 1rem;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;">Clear All</a>
+                <button type="button" id="clearFilters" class="btn-link" style="margin-left:auto;color:var(--fg-light);border-color:var(--border-medium);">Clear All</button>
             <?php endif; ?>
+
+            <!-- Hidden inputs for form submission -->
+            <?php foreach ($filterMap as $k => $v): ?>
+                <?php if ($v !== ''): ?>
+                    <input type="hidden" name="<?= htmlspecialchars($k) ?>" value="<?= htmlspecialchars($v) ?>">
+                <?php endif; ?>
+            <?php endforeach; ?>
         </form>
 
         <?php if (empty($projects)): ?>
-            <div style="padding:3rem;background:#18181B;border:1px solid #27272A;color:#a1a1aa;text-align:center;">
-                No projects match the selected filters. <a href="/projects" style="color:#fff;text-decoration:underline;">Reset filters</a>
+            <div style="padding:3rem;background:var(--bg-elevated);border:1px solid var(--divider-zinc);color:var(--fg-muted-warm);text-align:center;">
+                No projects match the selected filters. <a href="/projects" style="color:var(--fg-light);text-decoration:underline;">Reset filters</a>
             </div>
         <?php else: ?>
-        <div class="proj-grid">
+        <div class="grid-auto-fill" style="--gap:3rem 1.5rem;">
             <?php foreach ($projects as $p):
                 $title = (string)($p['title'] ?? '');
                 $slug = (string)($p['slug'] ?? trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($title)), '-'));
-                $tagLine = trim(implode(' · ', array_filter([(string)($p['expertise'] ?? ''), (string)($p['typology'] ?? ''), (string)($p['country'] ?? '')])));
+                $tagLine = trim((string)($p['expertise'] ?? '')) ?: 'Architecture';
                 $noteText = (string)($p['description'] ?? ($notesMap[$title][1] ?? ($title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].')));
             ?>
-                <a href="/projects/<?= htmlspecialchars($slug) ?>" class="proj-card" style="text-decoration:none;background:#18181B;border:1px solid #27272A;padding:1rem;display:block;">
-                    <div class="proj-media">
+                <a href="/projects/<?= htmlspecialchars($slug) ?>" class="media-card" style="text-decoration:none;">
+                    <div class="card-media">
                         <img src="<?= htmlspecialchars((string)$p['image']) ?>" alt="<?= htmlspecialchars($title) ?>" loading="lazy">
                     </div>
-                    <div style="padding-top:0.85rem;">
-                        <p class="text font-primary proj-tag" style="color:#71717A;"><?= htmlspecialchars($tagLine) ?></p>
-                        <h3 class="text font-primary proj-title" style="color:#FFFFFF;"><?= htmlspecialchars($title) ?></h3>
-                        <p class="text font-primary proj-note" style="color:#A1A1AA;"><?= htmlspecialchars($noteText) ?></p>
+                    <div class="card-content">
+                        <p class="tag" style="color:var(--fg-muted);margin:0;font-size:0.72rem;"><?php echo htmlspecialchars($tagLine); ?></p>
+                        <h3 class="text-p" style="color:var(--fg-light);font-weight:400;line-height:1.25;margin-top:0.35rem;"><?php echo htmlspecialchars($title); ?></h3>
+                        <p class="text-p-sm" style="color:var(--fg-muted-warm);line-height:1.5;"><?php echo htmlspecialchars($noteText); ?></p>
                     </div>
                 </a>
             <?php endforeach; ?>
         </div>
         <?php endif; ?>
 
+        <!-- Pagination -->
         <?php if ($totalPages > 1): ?>
-        <nav aria-label="Projects pagination" style="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e5e5;">
+        <nav aria-label="Projects pagination" style="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border-light);">
             <?php if ($currentPage > 1): ?>
-                <a href="/projects?page=<?= $currentPage - 1 ?>" style="padding:0.6rem 1.1rem;border:1px solid #111;color:#111;text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;">Previous</a>
+                <a href="/projects?page=<?= $currentPage - 1 ?>&<?= http_build_query(array_filter($filterMap)) ?>" class="btn-secondary" style="color:var(--fg-light);border-color:var(--border-medium);font-size:0.85rem;padding-bottom:0.2rem;">Previous</a>
             <?php endif; ?>
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <a href="/projects?page=<?= $i ?>" style="padding:0.6rem 0.95rem;border:1px solid <?= $i === $currentPage ? '#111' : '#d4d4d8' ?>;background:<?= $i === $currentPage ? '#111' : '#fff' ?>;color:<?= $i === $currentPage ? '#fff' : '#111' ?>;text-decoration:none;font-size:0.85rem;"><?= $i ?></a>
+                <a href="/projects?page=<?= $i ?>&<?= http_build_query(array_filter($filterMap)) ?>" style="padding:0.6rem 0.95rem;border:1px solid <?= $i === $currentPage ? 'var(--fg-light)' : 'var(--border-medium)' ?>;background:<?= $i === $currentPage ? 'var(--fg-light)' : 'transparent' ?>;color:<?= $i === $currentPage ? 'var(--bg-dark)' : 'var(--fg-light)' ?>;text-decoration:none;font-size:0.85rem;transition:all var(--duration-fast);"><?= $i ?></a>
             <?php endfor; ?>
             <?php if ($currentPage < $totalPages): ?>
-                <a href="/projects?page=<?= $currentPage + 1 ?>" style="padding:0.6rem 1.1rem;border:1px solid #111;color:#111;text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;">Next</a>
+                <a href="/projects?page=<?= $currentPage + 1 ?>&<?= http_build_query(array_filter($filterMap)) ?>" class="btn-secondary" style="color:var(--fg-light);border-color:var(--border-medium);font-size:0.85rem;padding-bottom:0.2rem;">Next</a>
             <?php endif; ?>
         </nav>
         <?php endif; ?>
     </section>
 </main>
+
+<script>
+(function () {
+    const form = document.getElementById('projectFilters');
+    const clearBtn = document.getElementById('clearFilters');
+    const pills = form.querySelectorAll('.filter-pill');
+    const hiddenInputs = {};
+
+    // Track selected values
+    const selected = {};
+    document.querySelectorAll('input[type="hidden"][name]').forEach(input => {
+        if (input.value) selected[input.name] = input.value;
+    });
+
+    pills.forEach(pill => {
+        pill.addEventListener('click', function () {
+            const filter = this.dataset.filter;
+            const value = this.dataset.value;
+
+            // Update selection
+            if (value === '') {
+                delete selected[filter];
+            } else {
+                selected[filter] = value;
+            }
+
+            // Update UI
+            form.querySelectorAll(`[data-filter="${filter}"]`).forEach(p => {
+                const isActive = (value === '' && p.dataset.value === '') || p.dataset.value === value;
+                p.classList.toggle('active', isActive);
+                p.style.borderColor = isActive ? 'var(--fg-light)' : 'var(--border-medium)';
+                p.style.background = isActive ? 'var(--fg-light)' : 'transparent';
+                p.style.color = isActive ? 'var(--bg-dark)' : 'var(--fg-light)';
+            });
+
+            // Update hidden inputs
+            Object.keys(selected).forEach(key => {
+                let input = form.querySelector(`input[name="${key}"]`);
+                if (!input) {
+                    input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    form.appendChild(input);
+                }
+                input.value = selected[key];
+            });
+            // Remove hidden inputs for cleared filters
+            const allFilterNames = ['expertise', 'typology', 'status', 'country', 'region'];
+            allFilterNames.forEach(key => {
+                if (!selected[key]) {
+                    const input = form.querySelector(`input[name="${key}"]`);
+                    if (input) input.remove();
+                }
+            });
+
+            // Show/hide clear button
+            if (clearBtn) clearBtn.style.display = Object.keys(selected).length ? 'inline-flex' : 'none';
+        });
+    });
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            selected.expertise = '';
+            selected.typology = '';
+            selected.status = '';
+            selected.country = '';
+            selected.region = '';
+            pills.forEach(pill => {
+                const isAll = pill.dataset.value === '';
+                pill.classList.toggle('active', isAll);
+                pill.style.borderColor = isAll ? 'var(--fg-light)' : 'var(--border-medium)';
+                pill.style.background = isAll ? 'var(--fg-light)' : 'transparent';
+                pill.style.color = isAll ? 'var(--bg-dark)' : 'var(--fg-light)';
+            });
+            form.querySelectorAll('input[type="hidden"]').forEach(i => i.remove());
+            clearBtn.style.display = 'none';
+        });
+    }
+
+    // Submit form on filter change
+    form.addEventListener('change', () => form.submit());
+    // Also submit on pill click (for better UX)
+    pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            // Small delay to let UI update
+            setTimeout(() => form.submit(), 50);
+        });
+    });
+})();
+</script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>

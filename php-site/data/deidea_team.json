@@ -1,47 +1,56 @@
 [
-  {
-    "name": "Dr. Abed E. Badran",
-    "role": "Founder/Principal Architect & Structural Designer",
-    "image": "/media-deidea/people/51551fd23c.jpg"
-  },
-  {
-    "name": "Abdelrhman A. Khalifa",
-    "role": "Associate Architect",
-    "image": "/media-deidea/people/8c4c8efa25.jpg"
-  },
-  {
-    "name": "Ghayad Khatib",
-    "role": "Lead Architect",
-    "image": "/media-deidea/people/7192a5ad4a.jpg"
-  },
-  {
-    "name": "Moran Badran",
-    "role": "Associate Architect",
-    "image": "/media-deidea/people/3506009193.jpg"
-  },
-  {
-    "name": "Dema Affan",
-    "role": "Architect",
-    "image": "/media-deidea/people/7192a5ad4a.jpg"
-  },
-  {
-    "name": "Yousif Hibi",
-    "role": "Software Engineer",
-    "image": "/media-deidea/people/646462c2e4.jpg"
-  },
-  {
-    "name": "Sara AbuToamah",
-    "role": "Architect",
-    "image": "/media-deidea/people/7192a5ad4a.jpg"
-  },
-  {
-    "name": "Amr Mostafa",
-    "role": "CEng.",
-    "image": "/media-deidea/people/646462c2e4.jpg"
-  },
-  {
-    "name": "Muhammad Badran",
-    "role": "Content Producer/ International",
-    "image": "/media-deidea/people/fc7d4eae88.jpg"
-  }
+    {
+        "name": "Dr. Abed E. Badran",
+        "role": "Founder/Principal Architect & Structural Designer",
+        "image": "/media-deidea/people/dr-abed-e-badran-59cd4ed8.jpg",
+        "bio": "Dr. Abed E. Badran is the Founder and Principal Architect & Structural Designer of De-iDEA Labs. He leads the studio's multidisciplinary research and design practice across London and Haifa, bridging computational architecture, structural engineering, and advanced digital fabrication.\r\n\r\nHis work focuses on high-performance spatial systems, kinetic and adaptive structures, and bespoke architectural commissions that integrate algorithmic form-finding with constructability. Across academic and professional contexts, he has pioneered workflows that unite parametric geometry, structural optimization, and robotic manufacturing.\r\n\r\nUnder his leadership, De-iDEA Labs collaborates with cultural institutions, civic authorities, and private clients on projects ranging from sculptural pavilions and long-span canopies to complex mixed-use developments. He regularly lectures and publishes on structural morphology, material intelligence, and computational design."
+    },
+    {
+        "name": "Abdelrhman A. Khalifa",
+        "role": "Associate Architect",
+        "image": "/media-deidea/people/abdelrhman-a-khalifa-56741b19.jpg",
+        "bio": "Abdelrhman A. Khalifa is an Associate Architect at De-iDEA Labs, contributing to concept development, computational design workflows, and architectural delivery across cultural, civic, and residential commissions.\r\n\r\nHe works closely with the principal and engineering teams to translate complex parametric geometries into coordinated architectural packages, ensuring spatial clarity and technical precision from competition stage through execution."
+    },
+    {
+        "name": "Ghayad Khatib",
+        "role": "Lead Architect",
+        "image": "/media-deidea/people/7192a5ad4a.jpg",
+        "bio": "Ghayad Khatib serves as Lead Architect at De-iDEA Labs, overseeing architectural coordination, spatial planning, and technical detailing from early design stages through construction.\n\nWith extensive experience in multidisciplinary project delivery, he guides studio teams in resolving complex building systems, facade assemblies, and site-specific architectural responses."
+    },
+    {
+        "name": "Moran Badran",
+        "role": "Associate Architect",
+        "image": "/media-deidea/people/3506009193.jpg",
+        "bio": "Moran Badran is an Associate Architect at De-iDEA Labs, specializing in architectural design, interior spatial strategies, and material research for complex built environments.\n\nHer work emphasizes human-centered spatial sequences, tactile materiality, and seamless integration between architectural form and interior experience."
+    },
+    {
+        "name": "Dema Affan",
+        "role": "Architect",
+        "image": "/media-deidea/people/7192a5ad4a.jpg",
+        "bio": "Dema Affan is an Architect at De-iDEA Labs, working on architectural modeling, design visualization, and facade development across studio projects.\n\nShe contributes to iterative form studies, environmental analysis, and the preparation of presentation and technical documentation."
+    },
+    {
+        "name": "Yousif Hibi",
+        "role": "Software Engineer",
+        "image": "/media-deidea/people/646462c2e4.jpg",
+        "bio": "Yousif Hibi is a Software Engineer at De-iDEA Labs, developing custom computational tools, web platforms, and digital infrastructure that support the studio's design and research workflows.\n\nHis focus includes geometry-processing pipelines, interactive visualization, and full-stack systems that connect architectural data with real-time collaboration."
+    },
+    {
+        "name": "Sara AbuToamah",
+        "role": "Architect",
+        "image": "/media-deidea/people/7192a5ad4a.jpg",
+        "bio": "Sara AbuToamah is an Architect at De-iDEA Labs, contributing to design development, spatial research, and architectural documentation.\n\nShe supports the studio's ongoing competitions and built commissions through 3D modeling, diagramming, and detail coordination."
+    },
+    {
+        "name": "Amr Mostafa",
+        "role": "CEng.",
+        "image": "/media-deidea/people/646462c2e4.jpg",
+        "bio": "Amr Mostafa is a Chartered Engineer (CEng.) at De-iDEA Labs, providing structural engineering analysis, performance optimization, and technical review for complex architectural geometries.\n\nHe collaborates closely with the architectural team to ensure structural efficiency, safety, and constructability across long-span and bespoke structural systems."
+    },
+    {
+        "name": "Muhammad Badran",
+        "role": "Content Producer/ International",
+        "image": "/media-deidea/people/fc7d4eae88.jpg",
+        "bio": "Muhammad Badran is Content Producer / International at De-iDEA Labs, managing international communications, editorial storytelling, and media production for the studio's global projects.\n\nHe curates exhibitions, publications, and digital narratives that communicate De-iDEA Labs' research and architectural vision to international audiences."
+    }
 ]

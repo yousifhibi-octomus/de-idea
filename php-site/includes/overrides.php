@@ -6,7 +6,7 @@ function get_site_defaults(): array
 {
     return [
         'site_title' => 'De-iDEA Labs | [B.E.A.D] — Architecture & Design Practice',
-        'logo_url' => '/media-deidea/logo.svg',
+        'logo_url' => '/media-deidea/logo1.png',
         'hero_line_1' => 'Creation',
         'hero_line_2' => 'Design',
         'hero_line_3' => 'Excellence',
@@ -50,17 +50,15 @@ function get_site_defaults(): array
     ];
 }
 
+require_once __DIR__ . '/../src/autoload.php';
+
+use Deidea\Repository\SiteContentRepository;
+
 function get_site_content(): array
 {
     $defaults = get_site_defaults();
-    $file = __DIR__ . '/../data/content.json';
-    if (is_file($file)) {
-        $loaded = json_decode((string)file_get_contents($file), true);
-        if (is_array($loaded)) {
-            return array_merge($defaults, $loaded);
-        }
-    }
-    return $defaults;
+    $loaded = (new SiteContentRepository())->getContent();
+    return array_merge($defaults, $loaded);
 }
 
 function apply_site_overrides(string $html): string
@@ -92,7 +90,11 @@ function apply_site_overrides(string $html): string
             $html
         );
         $html = str_replace('/media/3ouf2l0n/zha_logo_white.svg?rmode=crop', $logoUrl, $html);
-        $html = str_replace('alt="ZHA Logo"', 'alt="De-iDEA Labs"', $html);
+        $html = str_replace(
+            ['alt="Deidea"', '\\"ZHA Logo\\"'],
+            ['alt="De-iDEA Labs | [B.E.A.D]" title="De-iDEA Labs | [B.E.A.D]"', '\\"De-iDEA Labs | [B.E.A.D]\\"'],
+            $html
+        );
     }
 
     $siteTitle = trim((string)($c['site_title'] ?? ''));
@@ -374,29 +376,176 @@ function apply_site_overrides(string $html): string
 
     $html = str_replace($search, $replace, $html);
 
-    $logoCss = '<style>section:has(.card-focus),.quote-container,section:has(.quote-container){display:none!important;}header.show-nav .header-logo{display:flex;align-items:center;}header.show-nav{height:64px!important;background:#09090B!important;border-bottom:1px solid #27272A!important;padding:0 2.5rem!important;display:flex!important;align-items:center!important;}header.show-nav .header-content{width:100%!important;justify-content:space-between!important;align-items:center!important;}header.show-nav .header-logo img,header .header-logo img{display:block!important;opacity:1!important;visibility:visible!important;height:32px!important;width:auto!important;max-width:none!important;object-fit:contain;background-image:none!important;}.card-generic-wrapper{position:relative;cursor:pointer;}.card-generic .card-content .heading-title{padding-right:0!important;padding-left:2rem!important;}.card-generic .card-content .button-group{right:auto!important;left:0!important;justify-content:flex-start!important;}.card-generic .card-content .button-primary:after{right:auto!important;left:-.3rem!important;}.listing-grid-content{display:grid!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}@media(min-width:768px){.listing-grid-content{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}@media(min-width:1024px){.listing-grid-content{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}.listing-grid-content>.box{display:block!important;width:100%!important;min-width:0!important;height:100%!important;}.listing-grid-content .card-generic-wrapper,.listing-grid-content .card-generic{width:100%!important;height:100%!important;}</style><script>document.addEventListener("click",function(e){if(e.target.closest("a,button"))return;var w=e.target.closest(".card-generic-wrapper");if(!w)return;var a=w.querySelector("a.primary-cta");if(a&&a.getAttribute("href")){window.location.href=a.getAttribute("href");}});</script>';
-    $docNavJs = '<script>(function(){function syncNav(){var nav=document.querySelector("header .nav.meganav");if(nav&&!nav.dataset.docNav){nav.dataset.docNav="1";var links=[["About Us","/about-us"],["People","/people"],["Projects","/projects"],["News & Events","/news-events"],["Awards","/awards"],["Conferences","/conferences"],["Publication","/publications"],["Contact Us","/contact-us"]];nav.innerHTML=links.map(function(l){return \'<a href="\'+l[1]+\'" class="button nav-button md nav-item main-nav" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;"><p class="text text-i-xs" style="margin:0;">\'+l[0]+\'</p></a>\';}).join("");}var fTop=document.querySelector("footer .footer-top-links");if(fTop&&!fTop.dataset.docFooter){fTop.dataset.docFooter="1";var fLinks=[["About Us","/about-us"],["People","/people"],["Projects","/projects"],["News & Events","/news-events"],["Awards","/awards"],["Conferences","/conferences"],["Publication","/publications"],["Contact Us","/contact-us"]];fTop.innerHTML=fLinks.map(function(l){return \'<a class="text font-primary text-i-xs text-link footer-top-links-item" href="\'+l[1]+\'">\'+l[0]+\'</a>\';}).join("");}var fBot=document.querySelector("footer .footer-bottom-links");if(fBot&&!fBot.dataset.docFooterBot){fBot.dataset.docFooterBot="1";fBot.innerHTML=\'<a class="text font-primary text-i-xs text-link footer-bottom-links-item" href="/privacy-policy">Privacy Policy</a><a class="text font-primary text-i-xs text-link footer-bottom-links-item" href="/terms-of-use">Terms of Use</a>\';}}setTimeout(syncNav,50);setInterval(syncNav,500);})();</script>';
+    $logoCss = '<style>section:has(.card-focus),.quote-container,section:has(.quote-container){display:none!important;}header:hover,header:hover .nav-item,header:hover .nav-item p,header:hover a,header:hover button{color:#000000!important;}header.show-nav .header-logo{display:flex;align-items:center;}header.show-nav{height:64px!important;background:#09090B!important;border-bottom:1px solid #27272A!important;padding:0 2.5rem!important;display:flex!important;align-items:center!important;}header.show-nav .header-content{width:100%!important;justify-content:space-between!important;align-items:center!important;}header.show-nav .header-logo img,header .header-logo img{display:block!important;opacity:1!important;visibility:visible!important;height:32px!important;width:auto!important;max-width:none!important;object-fit:contain;background-image:none!important;}.card-generic-wrapper{position:relative;cursor:pointer;}.listing-grid-content{display:grid!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}@media(min-width:768px){.listing-grid-content{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}@media(min-width:1024px){.listing-grid-content{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}.listing-grid-content>.box{display:block!important;width:100%!important;min-width:0!important;height:100%!important;}.listing-grid-content .card-generic-wrapper,.listing-grid-content .card-generic{width:100%!important;height:100%!important;}</style><script>document.addEventListener("click",function(e){if(e.target.closest("a,button"))return;var w=e.target.closest(".card-generic-wrapper");if(!w)return;var a=w.querySelector("a.primary-cta");if(a&&a.getAttribute("href")){window.location.href=a.getAttribute("href");}});</script>';
+    $logoCss .= '<style>header .header-logo{display:flex!important;align-items:center!important;gap:0!important;}header.show-nav .header-logo img,header .header-logo img{height:22px!important;}header .header-logo .deidea-logo-text{display:block!important;width:60px!important;margin-left:4px!important;font-size:0.9rem!important;font-weight:300!important;line-height:1.02!important;letter-spacing:0.02em!important;color:#b4b4b4!important;white-space:normal!important;}header:hover .header-logo .deidea-logo-text{color:#000!important;}</style>';
+    $docNavJs = '<script>(function(){function syncNav(){var logoLink=document.querySelector("header .header-logo");if(logoLink){var lImg=logoLink.querySelector("img");if(lImg){lImg.alt="De-iDEA Labs | [B.E.A.D]";lImg.title="De-iDEA Labs | [B.E.A.D]";if(lImg.getAttribute("src")!=="/media-deidea/logo1.png"){lImg.removeAttribute("srcset");lImg.src="/media-deidea/logo1.png";}}if(!logoLink.querySelector(".deidea-logo-text")){var sp=document.createElement("span");sp.className="deidea-logo-text";sp.textContent="De-iDEA Labs";sp.style.cssText="margin-left:0.65rem;font-size:0.95rem;font-weight:400;letter-spacing:0.04em;color:inherit;white-space:nowrap;";logoLink.appendChild(sp);}}var nav=document.querySelector("header .nav.meganav");if(nav&&!nav.dataset.docNav){nav.dataset.docNav="1";var links=[["About Us","/about-us"],["People","/people"],["Projects","/projects"],["News & Events","/news-events"],["Awards","/awards"],["Conferences","/conferences"],["Publication","/publications"],["Contact Us","/contact-us"]];nav.innerHTML=links.map(function(l){return \'<a href="\'+l[1]+\'" class="button nav-button md nav-item main-nav" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;"><p class="text text-i-xs" style="margin:0;">\'+l[0]+\'</p></a>\';}).join("");}var fTop=document.querySelector("footer .footer-top-links");if(fTop&&!fTop.dataset.docFooter){fTop.dataset.docFooter="1";var fLinks=[["About Us","/about-us"],["People","/people"],["Projects","/projects"],["News & Events","/news-events"],["Awards","/awards"],["Conferences","/conferences"],["Publication","/publications"],["Contact Us","/contact-us"]];fTop.innerHTML=fLinks.map(function(l){return \'<a class="text font-primary text-i-xs text-link footer-top-links-item" href="\'+l[1]+\'">\'+l[0]+\'</a>\';}).join("");}var fBot=document.querySelector("footer .footer-bottom-links");if(fBot&&!fBot.dataset.docFooterBot){fBot.dataset.docFooterBot="1";fBot.innerHTML=\'<a class="text font-primary text-i-xs text-link footer-bottom-links-item" href="/privacy-policy">Privacy Policy</a><a class="text font-primary text-i-xs text-link footer-bottom-links-item" href="/terms-of-use">Terms of Use</a>\';}}setTimeout(syncNav,50);setInterval(syncNav,500);})();</script>';
     $filterCss = '<style>#deideaFilterMenu{display:none;position:fixed;min-width:220px;max-height:320px;overflow-y:auto;background:#18181B;border:1px solid #27272A;padding:0.4rem 0;z-index:999999;font-family:inherit;}#deideaFilterMenu.is-open{display:block;}#deideaFilterMenu .dfm-item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.55rem 1rem;color:#fff;font-size:0.85rem;cursor:pointer;}#deideaFilterMenu .dfm-item:hover{background:#27272A;}#deideaFilterMenu .dfm-item svg{opacity:0;width:16px;height:16px;flex-shrink:0;}#deideaFilterMenu .dfm-item.checked svg{opacity:1;}</style>';
-    $filterJs = '<script>(function(){var deideaFilters={"expertise":["Architecture","Urban Design","Structural Design","Interior","Parametric Design","Product Design","Landscape","Conservation","Research"],"typologies":["Education","Civic","Culture","Residential","Office","Retail","Fair","Sport","Governance","Exhibitions","Competitions","Urban Design","Building Conservation","Urban Conservation","Product Design","Structure Design","Landscape","Conferences","Research"],"construction status":["Complete","Under Construction","Design","Concept"],"country":["Israel","United Kingdom"],"region":["Middle East","Europe"]};var selectedMap={};var activeKey=null;var allProjects=[];var checkSvg=\'<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6 10.78 3.22 8l-.947.94L6 12.667l8-8-.94-.94z"></path></svg>\';function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}function getMenu(){var m=document.getElementById("deideaFilterMenu");if(!m){m=document.createElement("div");m.id="deideaFilterMenu";document.body.appendChild(m);}return m;}function renderMenu(key,btn){var m=getMenu();var opts=deideaFilters[key]||[];m.innerHTML=opts.map(function(o){var isChk=!!selectedMap[o.toLowerCase()];return \'<div class="dfm-item\'+(isChk?" checked":"")+\'" data-val="\'+esc(o)+\'"><span>\'+esc(o)+\'</span>\'+checkSvg+\'</div>\';}).join("");var r=btn.getBoundingClientRect();m.style.top=(r.bottom+2)+"px";m.style.left=r.left+"px";m.style.minWidth=Math.max(200,r.width)+"px";m.classList.add("is-open");activeKey=key;}var currentPage=1;var perPage=8;function renderGrid(){var grid=document.querySelector(".listing-grid-content");if(!grid||allProjects.length===0)return;var selected=Object.keys(selectedMap).filter(function(k){return selectedMap[k];});var filtered=allProjects.filter(function(p){if(selected.length===0)return true;var hay=[p.title,p.category,p.expertise,p.typology,p.construction_status,p.country,p.region,p.city].join(" ").toLowerCase();return selected.some(function(s){return hay.indexOf(s)!==-1;});});var totalPages=Math.max(1,Math.ceil(filtered.length/perPage));if(currentPage>totalPages)currentPage=1;var pageItems=filtered.slice((currentPage-1)*perPage,currentPage*perPage);grid.innerHTML=pageItems.map(function(p){var tag=esc(p.typology||p.category||"Architecture");var img=esc(p.image||"/media-deidea/projects/943383347b.jpg");var href="/projects/"+esc(p.slug);return \'<div class="box" style="display:block!important;opacity:1!important;"><div class="card-generic-wrapper" style="cursor:pointer;" onclick="window.location.href=\\\'\'+href+\'\\\'"><div class="card-generic" style="background:#18181B;border:1px solid #27272A;"><div class="media-holder" style="position:relative;aspect-ratio:16/10;overflow:hidden;"><img src="\'+img+\'" alt="\'+esc(p.title)+\'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="card-content" style="padding:1.25rem;"><p class="text font-primary text-p-sm" style="color:#71717A;margin:0 0 0.35rem;text-transform:uppercase;letter-spacing:0.06em;">\'+tag+\'</p><h3 class="text font-primary heading-title" style="color:#FFFFFF;margin:0 0 0.5rem;font-size:1.1rem;padding:0!important;">\'+esc(p.title)+\'</h3><a class="primary-cta" href="\'+href+\'" style="color:#A1A1AA;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;">View Project →</a></div></div></div></div>\';}).join("");var pag=document.getElementById("deideaGridPag");if(!pag){pag=document.createElement("div");pag.id="deideaGridPag";pag.style.cssText="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin:2.5rem 0 1rem;flex-wrap:wrap;";grid.parentNode.insertBefore(pag,grid.nextSibling);}if(totalPages>1){var btns="";if(currentPage>1)btns+=\'<button type="button" data-pg="\'+(currentPage-1)+\'" style="padding:0.55rem 1rem;background:#18181B;color:#fff;border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">Previous</button>\';for(var i=1;i<=totalPages;i++){btns+=\'<button type="button" data-pg="\'+i+\'" style="padding:0.55rem 0.9rem;background:\'+(i===currentPage?"#fff":"#18181B")+\';color:\'+(i===currentPage?"#09090B":"#fff")+\';border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">\'+i+\'</button>\';}if(currentPage<totalPages)btns+=\'<button type="button" data-pg="\'+(currentPage+1)+\'" style="padding:0.55rem 1rem;background:#18181B;color:#fff;border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">Next</button>\';pag.innerHTML=btns;pag.style.display="flex";}else{pag.innerHTML="";pag.style.display="none";}var cnt=Array.from(document.querySelectorAll("p,span")).find(function(el){return /^\d+\s+PROJECTS$/i.test((el.textContent||"").trim());});if(cnt)cnt.textContent=filtered.length+" PROJECTS";}function loadProjects(){var grid=document.querySelector(".listing-grid-content");if(!grid||grid.dataset.dbLoaded)return;grid.dataset.dbLoaded="1";fetch("/api-projects.php").then(function(r){return r.json();}).then(function(d){if(d&&Array.isArray(d.projects)&&d.projects.length>0){allProjects=d.projects;renderGrid();}}).catch(function(){});}document.addEventListener("click",function(e){var btn=e.target.closest(".filter-wrapper .popover-wrapper > button");if(btn){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var lbl=btn.querySelector("p.text");var key=(lbl?lbl.textContent:"").trim().toLowerCase();var m=getMenu();if(m.classList.contains("is-open")&&activeKey===key){m.classList.remove("is-open");activeKey=null;}else if(deideaFilters[key]){renderMenu(key,btn);}return;}var item=e.target.closest("#deideaFilterMenu .dfm-item");if(item){e.preventDefault();e.stopPropagation();var val=(item.getAttribute("data-val")||"").toLowerCase();selectedMap[val]=!selectedMap[val];item.classList.toggle("checked",!!selectedMap[val]);currentPage=1;renderGrid();return;}var pgBtn=e.target.closest("#deideaGridPag button[data-pg]");if(pgBtn){e.preventDefault();e.stopPropagation();currentPage=parseInt(pgBtn.getAttribute("data-pg"),10)||1;renderGrid();window.scrollTo({top:320,behavior:"smooth"});return;}var clr=e.target.closest("button,a");if(clr&&/clear\s*all/i.test(clr.textContent||"")){e.preventDefault();e.stopPropagation();selectedMap={};var m=getMenu();m.classList.remove("is-open");renderGrid();return;}if(!e.target.closest("#deideaFilterMenu")){var m=document.getElementById("deideaFilterMenu");if(m)m.classList.remove("is-open");activeKey=null;}},true);setTimeout(loadProjects,200);setInterval(loadProjects,800);})();</script>';
+    $filterJs = '<script>(function(){var deideaFilters={"expertise":["Architecture","Urban Design","Structural Design","Interior","Parametric Design","Product Design","Landscape","Conservation","Research"],"typologies":["Education","Civic","Culture","Residential","Office","Retail","Fair","Sport","Governance","Exhibitions","Competitions","Urban Design","Building Conservation","Urban Conservation","Product Design","Structure Design","Landscape","Conferences","Research"],"construction status":["Complete","Under Construction","Design","Concept"],"country":["Israel","United Kingdom"],"region":["Middle East","Europe"]};var selectedMap={};(function(){var qs=new URLSearchParams(window.location.search);["expertise","typology","status","country","region"].forEach(function(k){var v=qs.get(k);if(v)selectedMap[v.trim().toLowerCase()]=true;});})();var activeKey=null;var allProjects=[];var checkSvg=\'<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6 10.78 3.22 8l-.947.94L6 12.667l8-8-.94-.94z"></path></svg>\';function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}function getMenu(){var m=document.getElementById("deideaFilterMenu");if(!m){m=document.createElement("div");m.id="deideaFilterMenu";document.body.appendChild(m);}return m;}function renderMenu(key,btn){var m=getMenu();var opts=deideaFilters[key]||[];m.innerHTML=opts.map(function(o){var isChk=!!selectedMap[o.toLowerCase()];return \'<div class="dfm-item\'+(isChk?" checked":"")+\'" data-val="\'+esc(o)+\'"><span>\'+esc(o)+\'</span>\'+checkSvg+\'</div>\';}).join("");var r=btn.getBoundingClientRect();m.style.top=(r.bottom+2)+"px";m.style.left=r.left+"px";m.style.minWidth=Math.max(200,r.width)+"px";m.classList.add("is-open");activeKey=key;}var currentPage=1;var perPage=8;function renderExpertiseGrid(grid){var cats=deideaFilters.expertise.slice(0,8);var arrowSvg=\'<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M17.045 9.25h-2.329l-3.64-4.096Q11.73 4.579 12.378 4zM4.663 10.768v1.738h12.586l-6.965 6.191q.578.65 1.152 1.303l7.291-6.482c.264-.236.447-.484.54-.756.096-.279.083-.54.026-.77a1.6 1.6 0 0 0-.48-.815c-.263-.236-.614-.383-1.043-.408H4.663" clip-rule="evenodd"></path></svg>\';grid.innerHTML=cats.map(function(cat){var match=allProjects.find(function(p){return (p.expertise||"").toLowerCase().indexOf(cat.toLowerCase())!==-1;})||allProjects[0]||{};var img=esc(match.image||"/media-deidea/projects/943383347b.jpg");var href="/projects?expertise="+encodeURIComponent(cat);return \'<div class="box" style="display:block!important;opacity:1!important;"><div class="card-generic-wrapper" style="cursor:pointer;" onclick="window.location.href=\\\'\'+href+\'\\\'"><div class="card card-generic"><div class="box flex flex-initial shrink-0 media-holder card-media-holder"><img src="\'+img+\'" alt="\'+esc(cat)+\'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"></div><div class="stack flex flex-col items-start text-left content-block content-block-generic card-content"><div class="stack flex flex-row items-start pre-content"><div class="stack flex flex-row items-start info"></div></div><h4 class="text font-primary text-h4 heading-title"><span class="clamp">\'+esc(cat)+\'</span></h4><div class="stack flex flex-row items-start button-group row"><a class="button button-primary md primary-cta" href="\'+href+\'" aria-label="View More" title="View More"><div class="stack flex flex-row items-start">View More<div class="box flex flex-initial shrink-0 arrow"><div class="box flex flex-initial shrink-0 arrow-1" style="opacity:1;transform:none;">\'+arrowSvg+\'</div></div></div></a></div></div></div></div></div>\';}).join("");var pag=document.getElementById("deideaGridPag");if(pag){pag.innerHTML="";pag.style.display="none";}}function renderGrid(){var grid=document.querySelector(".listing-grid-content");if(!grid||allProjects.length===0)return;if(grid.classList.contains("expertisecardmodel")&&window.location.pathname==="/"){renderExpertiseGrid(grid);return;}var selected=Object.keys(selectedMap).filter(function(k){return selectedMap[k];});var filtered=allProjects.filter(function(p){if(selected.length===0)return true;var hay=[p.title,p.category,p.expertise,p.typology,p.construction_status,p.country,p.region,p.city].join(" ").toLowerCase();return selected.some(function(s){return hay.indexOf(s)!==-1;});});var totalPages=Math.max(1,Math.ceil(filtered.length/perPage));if(currentPage>totalPages)currentPage=1;var pageItems=filtered.slice((currentPage-1)*perPage,currentPage*perPage);var arrowSvg=\'<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M17.045 9.25h-2.329l-3.64-4.096Q11.73 4.579 12.378 4zM4.663 10.768v1.738h12.586l-6.965 6.191q.578.65 1.152 1.303l7.291-6.482c.264-.236.447-.484.54-.756.096-.279.083-.54.026-.77a1.6 1.6 0 0 0-.48-.815c-.263-.236-.614-.383-1.043-.408H4.663" clip-rule="evenodd"></path></svg>\';grid.innerHTML=pageItems.map(function(p){var tag=esc(p.expertise||"Architecture");var img=esc(p.image||"/media-deidea/projects/943383347b.jpg");var href="/projects/"+esc(p.slug);var desc=esc(p.description||((p.title||"")+" — architectural and design project by De-iDEA Labs | [B.E.A.D]."));return \'<div class="box" style="display:block!important;opacity:1!important;"><div class="card-generic-wrapper" style="cursor:pointer;" onclick="window.location.href=\\\'\'+href+\'\\\'"><div class="card card-generic"><div class="box flex flex-initial shrink-0 media-holder card-media-holder"><img src="\'+img+\'" alt="\'+esc(p.title)+\'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"></div><div class="stack flex flex-col items-start text-left content-block content-block-generic card-content"><div class="stack flex flex-row items-start pre-content"><div class="stack flex flex-row items-start info"><p class="text font-primary text-i-xs info-tag">\'+tag+\'</p></div></div><h4 class="text font-primary text-h4 heading-title"><span class="clamp">\'+esc(p.title)+\'</span></h4><p class="text font-primary text-p-sm description"><span class="clamp">\'+desc+\'</span></p><div class="stack flex flex-row items-start button-group row"><a class="button button-primary md primary-cta" href="\'+href+\'" aria-label="View Project" title="View Project"><div class="stack flex flex-row items-start">View Project<div class="box flex flex-initial shrink-0 arrow"><div class="box flex flex-initial shrink-0 arrow-1" style="opacity:1;transform:none;">\'+arrowSvg+\'</div></div></div></a></div></div></div></div></div>\';}).join("");var pag=document.getElementById("deideaGridPag");if(!pag){pag=document.createElement("div");pag.id="deideaGridPag";pag.style.cssText="display:flex;justify-content:center;align-items:center;gap:0.5rem;margin:2.5rem 0 1rem;flex-wrap:wrap;";grid.parentNode.insertBefore(pag,grid.nextSibling);}if(totalPages>1){var btns="";if(currentPage>1)btns+=\'<button type="button" data-pg="\'+(currentPage-1)+\'" style="padding:0.55rem 1rem;background:#18181B;color:#fff;border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">Previous</button>\';for(var i=1;i<=totalPages;i++){btns+=\'<button type="button" data-pg="\'+i+\'" style="padding:0.55rem 0.9rem;background:\'+(i===currentPage?"#fff":"#18181B")+\';color:\'+(i===currentPage?"#09090B":"#fff")+\';border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">\'+i+\'</button>\';}if(currentPage<totalPages)btns+=\'<button type="button" data-pg="\'+(currentPage+1)+\'" style="padding:0.55rem 1rem;background:#18181B;color:#fff;border:1px solid #27272A;cursor:pointer;font-size:0.8rem;">Next</button>\';pag.innerHTML=btns;pag.style.display="flex";}else{pag.innerHTML="";pag.style.display="none";}var cnt=Array.from(document.querySelectorAll("p,span")).find(function(el){return /^\d+\s+PROJECTS$/i.test((el.textContent||"").trim());});if(cnt)cnt.textContent=filtered.length+" PROJECTS";}function loadProjects(){var grid=document.querySelector(".listing-grid-content");if(!grid||grid.dataset.dbLoaded)return;grid.dataset.dbLoaded="1";fetch("/api-projects.php").then(function(r){return r.json();}).then(function(d){if(d&&Array.isArray(d.projects)&&d.projects.length>0){allProjects=d.projects;renderGrid();}}).catch(function(){});}document.addEventListener("click",function(e){var btn=e.target.closest(".filter-wrapper .popover-wrapper > button");if(btn){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var lbl=btn.querySelector("p.text");var key=(lbl?lbl.textContent:"").trim().toLowerCase();var m=getMenu();if(m.classList.contains("is-open")&&activeKey===key){m.classList.remove("is-open");activeKey=null;}else if(deideaFilters[key]){renderMenu(key,btn);}return;}var item=e.target.closest("#deideaFilterMenu .dfm-item");if(item){e.preventDefault();e.stopPropagation();var val=(item.getAttribute("data-val")||"").toLowerCase();selectedMap[val]=!selectedMap[val];item.classList.toggle("checked",!!selectedMap[val]);currentPage=1;renderGrid();return;}var pgBtn=e.target.closest("#deideaGridPag button[data-pg]");if(pgBtn){e.preventDefault();e.stopPropagation();currentPage=parseInt(pgBtn.getAttribute("data-pg"),10)||1;renderGrid();window.scrollTo({top:320,behavior:"smooth"});return;}var clr=e.target.closest("button,a");if(clr&&/clear\s*all/i.test(clr.textContent||"")){e.preventDefault();e.stopPropagation();selectedMap={};var m=getMenu();m.classList.remove("is-open");renderGrid();return;}if(!e.target.closest("#deideaFilterMenu")){var m=document.getElementById("deideaFilterMenu");if(m)m.classList.remove("is-open");activeKey=null;}},true);setTimeout(loadProjects,200);setInterval(loadProjects,800);})();</script>';
     $html = str_replace(
         [
             '/media/adtpt3ck/6_zha_beeah-hq_sharjah_uae_-huftonpluscrow-2-1.jpg',
             '/media/0pbhfkh4/projects-video-screenshot.jpg',
             '/media/phmjyvqp/people-header-screenshot.jpg',
+            '/media/mvdhc2b0/zha-brand-screenshot-suggestion.jpg',
+            '/media/xfnbc5ft/02455_cp_vsb_dec23_n302923.jpg',
+            'href="/media-deidea/logo1.png" type="image/png"',
+            'href="/media-deidea/logo1.png" type="image/png"',
+            '/favicon-32x32.png',
+            '/favicon-16x16.png',
+            '/apple-touch-icon.png',
+            'Global Architecture Studio | ZHA Architects',
+            'ZHA Architects',
             '191 PROJECTS',
             '191 projects',
         ],
         [
             '/media-deidea/projects/943383347b.jpg',
             '/media-deidea/projects/3766910fd9.jpg',
-            '/media-deidea/projects/1fe5667ae4.jpg',
+            '/media-deidea/people-hero.jpg',
+            '/media-deidea/about-card.jpg',
+            '/media-deidea/about-card.jpg',
+            'href="/media-deidea/logo1.png" type="image/png"',
+            'href="/media-deidea/logo1.png" type="image/png"',
+            '/media-deidea/logo1.png',
+            '/media-deidea/logo1.png',
+            '/media-deidea/logo1.png',
+            'De-iDEA Labs | [B.E.A.D] — Architecture & Design Practice',
+            'De-iDEA Labs | [B.E.A.D]',
             '28 PROJECTS',
             '28 projects',
         ],
         $html
     );
-    $heroVideoJs = '<script>(function(){function mountVideo(el,src,cls){if(!el||el.querySelector("video."+cls))return;var v=document.createElement("video");v.className=cls;v.src=src;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;";el.appendChild(v);v.play().catch(function(){});}function mountHeroVideo(){if(window.location.pathname!=="/")return;mountVideo(document.querySelector(".hero-home .media-holder, main section:first-of-type .media-holder, .hero-container .media-holder"),"/media-deidea/hero-video.mp4","deidea-hero-vid");var bb=document.querySelector(".content-block-bannerFullBleed");if(bb){var sec=bb.closest("section, .module, .card-generic, .banner-full-bleed")||bb.parentElement;var bmh=sec?sec.querySelector(".media-holder"):null;mountVideo(bmh||sec,"/media-deidea/banner-video.mp4","deidea-banner-vid");}}setTimeout(mountHeroVideo,150);setInterval(mountHeroVideo,1000);})();</script>';
-    $html = str_replace('</head>', '<link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">' . $logoCss . $filterCss . $docNavJs . $filterJs . $heroVideoJs . '</head>', $html);
+    $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $projectCarouselJs = '';
+    if ($requestPath === '/') {
+        ob_start();
+        include __DIR__ . '/components/projects-carousel.php';
+        $projectsCarousel = (string)ob_get_clean();
+        $projectsCarouselJson = json_encode($projectsCarousel, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        if ($projectsCarouselJson === false) {
+            throw new RuntimeException('Unable to encode the homepage projects carousel.');
+        }
+        $projectCarouselScript = <<<'JS'
+<script>
+(function () {
+    var markup = __PROJECTS_CAROUSEL_MARKUP__;
+
+    function initializeCarousel(section) {
+        var viewport = section.querySelector(".projects-carousel-viewport");
+        var slides = Array.from(section.querySelectorAll(".projects-carousel-card"));
+        var currentIndex = slides.length > 1 ? 1 : 0;
+        if (!viewport || slides.length === 0) return;
+
+        function updateCount() {
+            slides.forEach(function (slide, index) {
+                slide.classList.toggle("is-active", index === currentIndex);
+                var count = slide.querySelector(".projects-carousel-count");
+                if (count) {
+                    var projectNumber = Number(slide.getAttribute("data-project-number")) || index + 1;
+                    count.textContent = String(projectNumber).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+                }
+            });
+        }
+
+        function goTo(index, behavior) {
+            currentIndex = (index + slides.length) % slides.length;
+            var viewportRect = viewport.getBoundingClientRect();
+            var slideRect = slides[currentIndex].getBoundingClientRect();
+            var left = viewport.scrollLeft + slideRect.left - viewportRect.left - (viewport.clientWidth - slideRect.width) / 2;
+            viewport.scrollTo({ left: left, behavior: behavior || "smooth" });
+            updateCount();
+        }
+
+        section.querySelector(".projects-carousel-control.prev").addEventListener("click", function () {
+            goTo(currentIndex - 1);
+        });
+        section.querySelector(".projects-carousel-control.next").addEventListener("click", function () {
+            goTo(currentIndex + 1);
+        });
+        viewport.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft") goTo(currentIndex - 1);
+            if (event.key === "ArrowRight") goTo(currentIndex + 1);
+        });
+        viewport.addEventListener("scroll", function () {
+            var center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+            var nearest = 0;
+            var nearestDistance = Infinity;
+            slides.forEach(function (slide, index) {
+                var rect = slide.getBoundingClientRect();
+                var distance = Math.abs(rect.left + rect.width / 2 - center);
+                if (distance < nearestDistance) {
+                    nearest = index;
+                    nearestDistance = distance;
+                }
+            });
+            currentIndex = nearest;
+            updateCount();
+        }, { passive: true });
+
+        updateCount();
+        if (slides.length > 1) {
+            window.requestAnimationFrame(function () {
+                goTo(currentIndex, "auto");
+            });
+        } else {
+            section.querySelector(".projects-carousel-control.prev").hidden = true;
+            section.querySelector(".projects-carousel-control.next").hidden = true;
+        }
+    }
+
+    function mountCarousel() {
+        if (window.location.pathname !== "/") return false;
+        if (document.querySelector(".projects-carousel-section")) return true;
+
+        var originalCarousel = document.querySelector("section.focus-carousel");
+        if (!originalCarousel) return false;
+
+        originalCarousel.insertAdjacentHTML("beforebegin", markup);
+        var section = document.querySelector(".projects-carousel-section");
+        if (!section) return false;
+        initializeCarousel(section);
+        return true;
+    }
+
+    function startMounting() {
+        var attempts = 0;
+        var stableChecks = 0;
+        var timer = window.setInterval(function () {
+            attempts += 1;
+            if (window.location.pathname !== "/") {
+                window.clearInterval(timer);
+                return;
+            }
+            if (mountCarousel()) {
+                stableChecks += 1;
+            } else {
+                stableChecks = 0;
+            }
+            if (stableChecks >= 6 || attempts >= 40) {
+                window.clearInterval(timer);
+            }
+        }, 500);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+            window.setTimeout(startMounting, 1200);
+        }, { once: true });
+    } else {
+        window.setTimeout(startMounting, 1200);
+    }
+})();
+</script>
+JS;
+        $projectCarouselJs = str_replace('__PROJECTS_CAROUSEL_MARKUP__', $projectsCarouselJson, $projectCarouselScript);
+    }
+    $heroVideoJs = '<script>(function(){function mountVideo(el,src,cls){if(!el||el.querySelector("video."+cls))return;var v=document.createElement("video");v.className=cls;v.src=src;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;";el.appendChild(v);v.play().catch(function(){});}function mountHeroVideo(){if(window.location.pathname!=="/")return;mountVideo(document.querySelector(".hero-home .media-holder, main section:first-of-type .media-holder, .hero-container .media-holder"),"/media-deidea/hero-video.mp4","deidea-hero-vid");var bb=document.querySelector(".content-block-bannerFullBleed");if(bb){var sec=bb.closest("section, .module, .card-generic, .banner-full-bleed")||bb.parentElement;var bmh=sec?sec.querySelector(".media-holder"):null;mountVideo(bmh||sec,"/media-deidea/banner-video.mp4","deidea-banner-vid");}var ab=document.querySelector(".card-rich-text-and-two-media .video-wrapper");if(ab&&!ab.dataset.replaced){ab.dataset.replaced="1";ab.innerHTML=\'<img src="/media-deidea/about-card.jpg" alt="About De-iDEA Labs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">\';}}setTimeout(mountHeroVideo,150);setInterval(mountHeroVideo,1000);})();</script>';
+    $homeCss = '<style>.content-block-bannerFullBleed .tag{display:none!important;}section.focus-carousel{display:none!important;}.home-reference,.home-heading,.home-heading-item,main.page-main section.module,main.page-main section.module [style*="opacity"]{opacity:1!important;transform:none!important;}.home-reference,.home-heading-wrapper{z-index:10!important;}</style>';
+    $peopleCss = '<style>.deidea-person-card,.deidea-person-card *{opacity:1!important;visibility:visible!important;}</style>';
+    $peopleJs = '<script>(function(){var cachedTeam=null;function renderDeideaPeople(){if(window.location.pathname!=="/people")return;if(document.querySelector(".deidea-person-card"))return;var firstBlock=document.querySelector(".content-block-teamMember");if(!firstBlock)return;var firstCard=firstBlock.closest(".card")||firstBlock.parentElement;var grid=firstCard?firstCard.parentElement:null;if(!grid)return;var allGroups=Array.from(document.querySelectorAll("section, .module")).filter(function(s){return s.querySelector(".content-block-teamMember");});allGroups.forEach(function(s,idx){if(idx===0){var h=s.querySelector("h1,h2,h3");if(h)h.textContent="Team";}else{s.style.setProperty("display","none","important");}});function applyTeam(team){if(!team||!team.length)return;var tpl=firstCard.outerHTML;grid.innerHTML=team.map(function(m){var parts=(m.name||"").trim().split(/\s+/);var last=parts.length>1?parts.pop():"";var first=parts.join(" ");var el=document.createElement("div");el.innerHTML=tpl;var c=el.firstElementChild;c.classList.add("deidea-person-card");c.style.setProperty("opacity","1","important");c.style.setProperty("transform","none","important");var img=c.querySelector("img");if(img){img.removeAttribute("srcset");img.src=m.image||"/media-deidea/people/51551fd23c.jpg";img.alt=m.name||"";img.style.filter="grayscale(100%)";}c.querySelectorAll(".caption").forEach(function(cap){cap.textContent="";});var ht=c.querySelector(".heading-title");if(ht){ht.innerHTML=first+(last?"<br>"+last:"");}c.style.cursor="pointer";return c.outerHTML;}).join("");}if(cachedTeam){applyTeam(cachedTeam);return;}fetch("/api-people.php").then(function(r){return r.json();}).then(function(d){cachedTeam=(d&&d.team)||[];applyTeam(cachedTeam);}).catch(function(){});}setTimeout(renderDeideaPeople,50);setInterval(renderDeideaPeople,400);})();</script>';
+    $fontHead = '<link rel="stylesheet" href="/fonts/fonts.css"><style>:root,html,body,.font-primary,.text,h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select{font-family:"HelveticaNeueLT-Light","HelveticaNeueLT-Roman","Helvetica Neue",Helvetica,Arial,sans-serif!important;}</style>';
+    $html = str_replace('</head>', '<link rel="icon" href="/media-deidea/logo1.png" type="image/png">' . $fontHead . $logoCss . $filterCss . $homeCss . $peopleCss . $docNavJs . $filterJs . $heroVideoJs . $peopleJs . $projectCarouselJs . '</head>', $html);
 
     return $html;
 }

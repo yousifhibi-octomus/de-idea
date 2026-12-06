@@ -1,10 +1,17 @@
-<?php
-require_once __DIR__ . '/../includes/overrides.php';
-$c = get_site_content();
-$pageTitle = 'Privacy Policy | ' . ($c['site_title'] ?? 'De-iDEA Labs | [B.E.A.D]');
-include __DIR__ . '/../includes/header.php';
+﻿<?php
+require_once __DIR__ . '/../includes/site-header.php';
 ?>
-<main class="page-main" id="main-content" style="max-width:960px;margin:0 auto;padding:8rem 2rem 5rem;color:#fff;line-height:1.7;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-page">
+<main class="page-main" id="main-content" style="max-width:960px;margin:0 auto;padding:calc(var(--header-height) + 3rem) 2rem 5rem;color:#fff;line-height:1.7;">
     <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.6);margin-bottom:0.75rem;">Legal</p>
     <h1 style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.15;margin:0 0 1rem;font-weight:500;">Privacy Policy</h1>
     <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:3rem;">Last updated: <?= date('F Y') ?></p>

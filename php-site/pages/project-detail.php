@@ -1,27 +1,14 @@
 <?php
+require_once __DIR__ . '/../src/autoload.php';
 require_once __DIR__ . '/../includes/overrides.php';
-require_once __DIR__ . '/../config/database.php';
-$c = get_site_content();
-$projects = [];
-try {
-    $pdo = get_db();
-    $projects = $pdo->query('SELECT * FROM projects ORDER BY sort_order ASC, id ASC')->fetchAll();
-    foreach ($projects as &$pr) {
-        $pr['gallery'] = json_decode((string)($pr['gallery_json'] ?? '[]'), true) ?: [];
-    }
-    unset($pr);
-} catch (Throwable $e) {
-    $deidea = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea.json'), true);
-    $projects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
-}
-$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
 
-function deidea_slug(string $title): string
-{
-    $s = strtolower(trim($title));
-    $s = preg_replace('/[^a-z0-9]+/', '-', $s);
-    return trim((string)$s, '-');
-}
+use Deidea\Repository\ProjectRepository;
+use Deidea\Support\Slug;
+
+$c = get_site_content();
+$projectRepo = new ProjectRepository();
+$projects = $projectRepo->findAll();
+$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo1.png'));
 
 $notesMap = [
     'Kufr-Manda Intermediate School' => ['Education · Architecture', 'Kufr-Manda', '2015', 'Contemporary intermediate school designed by De-iDEA Labs integrating daylight-filled learning courtyards, cantilevered volumes, and adaptive spatial tectonics.'],
@@ -40,13 +27,7 @@ $reqPath = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) 
 $parts = explode('/', $reqPath);
 $slug = end($parts) ?: '';
 
-$current = null;
-foreach ($projects as $p) {
-    if ((string)($p['slug'] ?? '') === $slug || deidea_slug((string)$p['title']) === $slug) {
-        $current = $p;
-        break;
-    }
-}
+$current = $projectRepo->findBySlug($slug);
 if ($current === null) {
     header('Location: /projects', true, 302);
     exit;
@@ -56,12 +37,18 @@ $title = (string)$current['title'];
 $meta = $notesMap[$title] ?? [
     trim((string)($current['typology'] ?? 'Architecture · Design')),
     trim((string)($current['city'] ?? 'London & Haifa')),
-    trim((string)($current['project_date'] ?? '2015 - 2026')),
+    trim((string)($current['project_date'] ?? '2015–2026')),
     trim((string)($current['description'] ?? ($title . ' — architectural and design project by De-iDEA Labs | [B.E.A.D].'))),
 ];
 $gallery = !empty($current['gallery']) && is_array($current['gallery']) ? $current['gallery'] : [(string)$current['image']];
 $heroImg = $gallery[0] ?? (string)$current['image'];
-$notes = array_values(array_unique(array_filter($current['notes'] ?? [], fn($n) => stripos((string)$n, 'Design Team') !== false)));
+$projectNotes = $current['notes'] ?? [];
+if (is_string($projectNotes)) {
+    $projectNotes = [$projectNotes];
+}
+$notes = is_array($projectNotes)
+    ? array_values(array_filter($projectNotes, static fn($note) => stripos((string)$note, 'Design Team') !== false))
+    : [];
 $teamText = !empty($notes) ? implode(' ', $notes) : 'Dr. Abed E. Badran, De-iDEA Labs | [B.E.A.D] Architecture & Design Team (London & Haifa).';
 $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['title'] !== $title));
 ?>
@@ -71,268 +58,99 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title) ?> | <?= htmlspecialchars($c['site_title']) ?></title>
-    <link rel="icon" href="/favicon-32x32.png" type="image/png">
-    <link rel="icon" href="/favicon-16x16.png" type="image/png">
-    <link rel="stylesheet" href="/typekit/fbk4ivn.css">
-    <link rel="stylesheet" href="/typekit/xak8gpm.css">
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body {
-            background: #000000;
-            color: #ffffff;
-            font-family: "neue-haas-unica", "Helvetica Neue", Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+        :root {
+            --fg-light: #ffffff;
+            --fg-muted: #A1A1AA;
+            --border-light: #27272A;
+            --border-medium: #3F3F46;
+            --gutter: clamp(1.25rem, 4vw, 3.5rem);
         }
-        a { color: inherit; text-decoration: none; }
-        button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-        .container { max-width: 1680px; padding-inline: clamp(1.25rem, 3vw, 2.5rem); width: 100%; }
-
-        /* Top Header matching ZHA */
-        .site-header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 clamp(1.25rem, 3vw, 2.5rem);
-            background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px);
-            color: #ffffff; transition: background 0.25s, color 0.25s;
-        }
-        .site-header:hover { background: #ffffff; color: #111111; }
-        .site-header img { height: 32px; width: auto; display: block; transition: filter 0.25s; }
-        .site-header:hover img { filter: invert(100%); }
-        .header-nav { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
-        @media (max-width: 820px) { .header-nav { display: none; } }
-
-        /* Top Cropped Banner + Crimson-to-Black Gradient Block */
-        .hero-band { width: 100%; height: clamp(220px, 34vh, 360px); overflow: hidden; background: #0a0a0a; }
-        .hero-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .intro-gradient {
-            background: radial-gradient(ellipse at 26% 45%, #5b091a 0%, #2a040c 46%, #000000 84%);
-            padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4.5rem, 8vw, 6.5rem);
-        }
-        .intro-top-grid {
-            display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center;
-        }
-        @media (min-width: 960px) {
-            .intro-top-grid { grid-template-columns: 1.25fr 0.85fr; gap: 4rem; }
-        }
-        .hero-display-title {
-            font-size: clamp(2.4rem, 4.6vw, 4.35rem);
-            line-height: 1.06;
-            letter-spacing: -0.025em;
-            font-weight: 400;
-        }
-        .hero-summary {
-            font-size: clamp(0.95rem, 1.15vw, 1.08rem);
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.9);
-            max-width: 520px;
-        }
-        .intro-meta-row {
-            margin-top: clamp(2.5rem, 5vw, 4rem);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .intro-meta-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 3.5rem;
-            font-size: 0.98rem;
-            color: rgba(255, 255, 255, 0.92);
-        }
-        .share-btn {
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding-bottom: 0.35rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        /* Peek Media Carousel with Numbered Pagination */
-        .carousel-section { padding: 2rem 0 4rem; position: relative; }
-        .carousel-viewport {
-            position: relative;
-            overflow: hidden;
-            padding-left: clamp(1.25rem, 3vw, 2.5rem);
-        }
-        .carousel-track {
-            display: flex;
-            gap: 1.15rem;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .carousel-slide {
-            position: relative;
-            flex: 0 0 80vw;
-            max-width: 1180px;
-            aspect-ratio: 16 / 9;
-            background: #111;
-            overflow: hidden;
-        }
-        .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .slide-credit {
-            position: absolute; right: 1rem; bottom: 0.85rem;
-            font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.88);
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-        }
-        .carousel-next-circle {
-            position: absolute;
-            right: clamp(1.25rem, 4vw, 3.5rem);
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 10;
-            width: 56px;
-            height: 56px;
-            padding: 0;
+        html, body, main {
+            background: #000000 !important;
+            color: #ffffff !important;
             margin: 0;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-            font-size: 1.25rem;
-            transition: background 0.2s, color 0.2s;
         }
-        .carousel-next-circle:hover { background: #ffffff; color: #000000; }
-
-        .slide-numbers {
-            margin-top: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.35rem;
-            font-size: 0.82rem;
-            letter-spacing: 0.04em;
+        h1, h2, h3, .text-display-lg, .text-h2 {
+            color: #ffffff !important;
         }
-        .slide-num-btn { color: rgba(255, 255, 255, 0.38); transition: color 0.2s; }
-        .slide-num-btn.active, .slide-num-btn:hover { color: #ffffff; }
-
-        /* Editorial Text Sections under Carousel */
-        .rich-text-module { padding: clamp(3rem, 6vw, 5rem) 0; }
-        .rich-text-wrap { max-width: 860px; margin-left: auto; margin-right: clamp(0rem, 8vw, 10rem); }
-        .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.55); margin-bottom: 0.75rem; }
-        .rich-heading { font-size: clamp(1.5rem, 2.6vw, 2.35rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.25rem; }
-        .rich-body { font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,0.84); }
-
-        /* Related Projects */
-        .related-module { padding: 3.5rem 0 6.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
-        .related-track { display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; padding-inline: clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.75rem; }
-        .related-track::-webkit-scrollbar { display: none; }
-        .related-card { flex: 0 0 min(72vw, 340px); display: flex; flex-direction: column; gap: 0.7rem; }
-        .related-img { aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
-        .related-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
-        .related-card:hover .related-img img { transform: scale(1.04); }
-        .related-title { font-size: 1.1rem; font-weight: 400; }
-
-        /* Floating Bottom Pill Bar (KEY FACTS + / AWARDS + / PEOPLE + / CREDITS +) */
-        .floating-pills {
-            position: fixed;
-            bottom: 1.35rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 90;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem 2rem;
-            padding: 0.85rem 2rem;
-            background: rgba(18, 18, 18, 0.86);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 6px;
+        .hero-band.hero-thin {
+            position: relative;
+            width: 100%;
+            height: 62vh;
+            min-height: 420px;
+            overflow: hidden;
+            margin-top: 64px;
+            background: #000000;
         }
-        .pill-btn {
-            font-size: 0.74rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.88);
-            white-space: nowrap;
+        .hero-band.hero-thin img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
-        .pill-btn:hover { color: #ffffff; }
-
-        /* Pill Drawer Modal */
-        .pill-drawer {
-            position: fixed;
-            bottom: 5.2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(92vw, 680px);
-            background: rgba(14, 14, 14, 0.96);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 6px;
-            padding: 1.75rem;
-            z-index: 95;
-            display: none;
+        .container {
+            max-width: 1680px;
+            margin: 0 auto;
+            padding-left: var(--gutter);
+            padding-right: var(--gutter);
         }
-        .pill-drawer.open { display: block; }
-        .pill-drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
-        .pill-drawer-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.65); }
-        .pill-drawer-body { font-size: 0.96rem; line-height: 1.6; color: rgba(255,255,255,0.88); }
-
-        /* Footer */
-        .deidea-footer { background: #0a0a0a; color: #fff; padding: 3.5rem 0 6rem; border-top: 1px solid rgba(255,255,255,0.12); }
-        .deidea-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
-        .deidea-footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.88rem; }
-        .deidea-footer-links a { color: rgba(255,255,255,0.8); }
-        .deidea-footer-copy { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; color: rgba(255,255,255,0.55); }
     </style>
 </head>
-<body>
+<body class="dark-page">
 <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <main>
-    <!-- Top Cropped Hero Image -->
-    <section class="hero-band">
+    <!-- Hero Band -->
+    <section class="hero-band hero-thin">
         <img src="<?= htmlspecialchars($heroImg) ?>" alt="<?= htmlspecialchars($title) ?>">
     </section>
 
-    <!-- Crimson-to-Black Gradient Intro Block -->
-    <section class="intro-gradient">
+    <!-- Intro with gradient accent -->
+    <section class="intro-gradient" style="background: radial-gradient(ellipse at 26% 45%, #5b091a 0%, #2a040c 46%, #000000 84%); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4.5rem, 8vw, 6.5rem);">
         <div class="container">
-            <div class="intro-top-grid">
-                <h1 class="hero-display-title"><?= htmlspecialchars($title) ?></h1>
-                <p class="hero-summary"><?= htmlspecialchars($meta[3]) ?></p>
+            <div class="intro-top-grid" style="display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;">
+                <h1 class="text-display-lg" style="font-size:clamp(2.4rem,4.6vw,4.35rem);line-height:1.06;letter-spacing:-0.025em;font-weight:400;margin:0;"><?php echo htmlspecialchars($title); ?></h1>
+                <p class="text-p" style="color:var(--fg-muted);font-size:clamp(0.95rem,1.15vw,1.08rem);line-height:1.55;max-width:520px;margin:0;"><?php echo htmlspecialchars($meta[3]); ?></p>
             </div>
-            <div class="intro-meta-row">
-                <div class="intro-meta-items">
-                    <span><?= htmlspecialchars($meta[1]) ?></span>
-                    <span><?= htmlspecialchars($meta[2]) ?></span>
+            <div class="intro-meta-row" style="margin-top:clamp(2.5rem,5vw,4rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+                <div class="intro-meta-items" style="display:flex;flex-wrap:wrap;gap:1.5rem 3.5rem;font-size:0.98rem;color:rgba(255,255,255,0.92);">
+                    <span><?php echo htmlspecialchars($meta[0]); ?></span>
+                    <span><?php echo htmlspecialchars($meta[1]); ?></span>
+                    <span><?php echo htmlspecialchars($meta[2]); ?></span>
                     <span>De-iDEA Labs | [B.E.A.D]</span>
                 </div>
-                <button type="button" class="share-btn" onclick="navigator.clipboard?.writeText(location.href);this.textContent='COPIED ✓'">
+                <button type="button" class="btn-link" onclick="navigator.clipboard?.writeText(location.href);this.textContent='COPIED ✓'" style="color:var(--fg-light);border-color:rgba(255,255,255,0.5);font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:0.35rem;display:inline-flex;align-items:center;gap:0.65rem;">
                     SHARE &rarr;
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Peek Media Carousel + Numbered Index -->
-    <section class="carousel-section">
-        <div class="carousel-viewport">
-            <div class="carousel-track" id="morpheusTrack">
+    <!-- Media Carousel -->
+    <section class="carousel-section section-pad container" style="padding-top:2rem;padding-bottom:4rem;position:relative;">
+        <div class="carousel-viewport" style="position:relative;overflow:hidden;padding-left:var(--gutter);">
+            <div class="carousel-track" id="morpheusTrack" style="display:flex;gap:1.15rem;transition:transform var(--duration-med) cubic-bezier(0.22,1,0.36,1);">
                 <?php foreach ($gallery as $gImg): ?>
-                    <div class="carousel-slide">
-                        <img src="<?= htmlspecialchars((string)$gImg) ?>" alt="<?= htmlspecialchars($title) ?>" loading="lazy">
-                        <span class="slide-credit">DE-IDEA LABS | [B.E.A.D]</span>
+                    <div class="carousel-slide" style="position:relative;flex:0 0 80vw;max-width:1180px;aspect-ratio:16/9;background:#111;overflow:hidden;">
+                        <img src="<?= htmlspecialchars((string)$gImg) ?>" alt="<?= htmlspecialchars($title) ?>" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+                        <span class="slide-credit" style="position:absolute;right:1rem;bottom:0.85rem;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.88);text-shadow:0 1px 6px rgba(0,0,0,0.8);">DE-IDEA LABS | [B.E.A.D]</span>
                     </div>
                 <?php endforeach; ?>
             </div>
-            <button type="button" class="carousel-next-circle" id="nextSlideBtn" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+            <button type="button" class="carousel-next-circle" id="nextSlideBtn" aria-label="Next slide"
+                style="position:absolute;right:clamp(1.25rem,4vw,3.5rem);top:50%;transform:translateY(-50%);z-index:10;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,0.65);background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;line-height:1;font-size:1.25rem;color:#fff;transition:background var(--duration-fast),color var(--duration-fast);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
         </div>
-
-        <div class="container">
-            <div class="slide-numbers" id="slideNumbers">
+        <div class="container" style="margin-top:1.5rem;">
+            <div class="slide-numbers" id="slideNumbers" style="display:flex;flex-wrap:wrap;gap:1.35rem;font-size:0.82rem;letter-spacing:0.04em;">
                 <?php foreach ($gallery as $idx => $_): ?>
-                    <button type="button" class="slide-num-btn <?= $idx === 0 ? 'active' : '' ?>" data-slide="<?= $idx ?>">
+                    <button type="button" class="slide-num-btn <?= $idx === 0 ? 'active' : '' ?>" data-slide="<?= $idx ?>"
+                        style="color:<?= $idx === 0 ? '#fff' : 'rgba(255,255,255,0.38)' ?>;cursor:pointer;background:none;border:none;font:inherit;font-size:0.82rem;letter-spacing:0.04em;transition:color var(--duration-fast);"
+                        onmouseover="this.style.color='#fff'" onmouseout="this.style.color=<?= $idx === 0 ? "'#fff'" : "'rgba(255,255,255,0.38)'" ?>">
                         <?= str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) ?>
                     </button>
                 <?php endforeach; ?>
@@ -340,42 +158,40 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
         </div>
     </section>
 
-    <!-- Editorial Text Sections Under Carousel -->
-    <section class="rich-text-module">
-        <div class="container">
-            <div class="rich-text-wrap">
-                <p class="section-tag">Concept &amp; Strategy</p>
-                <h2 class="rich-heading">Architectural Concept and Spatial Strategy</h2>
-                <p class="rich-body">
-                    <?= htmlspecialchars($meta[3]) ?> Developed within De-iDEA Labs' interdisciplinary studio across London and Haifa, the project weaves structural clarity, environmental responsiveness, and local material craft into an adaptable spatial framework.
-                </p>
-            </div>
+    <!-- Editorial Text -->
+    <section class="rich-text-module section-pad container" style="padding-top:clamp(3rem,6vw,5rem);">
+        <div style="max-width:860px;">
+            <p class="tag" style="margin-bottom:0.75rem;">Concept &amp; Strategy</p>
+            <h2 class="text-h2" style="font-size:clamp(1.5rem,2.6vw,2.35rem);font-weight:400;letter-spacing:-0.02em;line-height:1.2;margin-bottom:1.25rem;">Architectural Concept and Spatial Strategy</h2>
+            <p class="text-p" style="font-size:1.05rem;line-height:1.65;color:var(--fg-muted);">
+                <?= htmlspecialchars($meta[3]) ?> Developed within De-iDEA Labs' interdisciplinary studio across London and Haifa, the project weaves structural clarity, environmental responsiveness, and local material craft into an adaptable spatial framework.
+            </p>
         </div>
     </section>
 
-    <section class="rich-text-module" style="padding-top:0;">
-        <div class="container">
-            <div class="rich-text-wrap">
-                <p class="section-tag">Tectonics &amp; Collaboration</p>
-                <h2 class="rich-heading">Design Team &amp; Credits</h2>
-                <p class="rich-body"><?= htmlspecialchars($teamText) ?></p>
-            </div>
+    <section class="rich-text-module section-pad container" style="padding-top:0;">
+        <div style="max-width:860px;">
+            <p class="tag" style="margin-bottom:0.75rem;">Tectonics &amp; Collaboration</p>
+            <h2 class="text-h2" style="font-size:clamp(1.5rem,2.6vw,2.35rem);font-weight:400;letter-spacing:-0.02em;line-height:1.2;margin-bottom:1.25rem;">Design Team &amp; Credits</h2>
+            <p class="text-p" style="font-size:1.05rem;line-height:1.65;color:var(--fg-muted);"><?= htmlspecialchars($teamText) ?></p>
         </div>
     </section>
 
-    <!-- Other Projects -->
-    <section class="related-module">
-        <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 style="font-size:1.5rem; font-weight:400;">More De-iDEA Labs Projects</h2>
-            <a href="/projects" style="border-bottom:1px solid #fff; padding-bottom:2px; font-size:0.88rem;">All Projects &rarr;</a>
+    <!-- More Projects -->
+    <section class="section-pad container section-divider">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem;">
+            <h2 class="text-h2" style="font-size:1.5rem;font-weight:400;margin:0;">More De-iDEA Labs Projects</h2>
+            <a href="/projects" class="btn-secondary" style="color:var(--fg-light);border-color:var(--border-medium);font-size:0.88rem;padding-bottom:0.2rem;">All Projects &rarr;</a>
         </div>
-        <div class="related-track">
+        <div class="related-track" style="display:flex;gap:1.25rem;overflow-x:auto;scrollbar-width:none;padding-inline:var(--gutter);">
             <?php foreach (array_slice($otherProjects, 0, 10) as $op):
-                $opSlug = (string)($op['slug'] ?? deidea_slug((string)$op['title']));
+                $opSlug = (string)($op['slug'] ?? Slug::make((string)$op['title']));
             ?>
-                <a href="/projects/<?= htmlspecialchars($opSlug) ?>" class="related-card">
-                    <div class="related-img"><img src="<?= htmlspecialchars((string)$op['image']) ?>" alt="<?= htmlspecialchars((string)$op['title']) ?>" loading="lazy"></div>
-                    <h3 class="related-title"><?= htmlspecialchars((string)$op['title']) ?></h3>
+                <a href="/projects/<?= htmlspecialchars($opSlug) ?>" class="related-card" style="flex:0 0 min(72vw,340px);display:flex;flex-direction:column;gap:0.7rem;text-decoration:none;color:inherit;">
+                    <div class="related-img" style="aspect-ratio:4/3;overflow:hidden;background:#111;">
+                        <img src="<?= htmlspecialchars((string)$op['image']) ?>" alt="<?= htmlspecialchars((string)$op['title']) ?>" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                    </div>
+                    <h3 class="text-p-sm related-title" style="font-size:1.1rem;font-weight:400;color:var(--fg-light);margin:0;"><?php echo htmlspecialchars((string)$op['title']); ?></h3>
                 </a>
             <?php endforeach; ?>
         </div>
@@ -383,19 +199,21 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
 </main>
 
 <!-- Floating Bottom Pill Bar -->
-<div class="pill-drawer" id="pillDrawer" aria-hidden="true">
-    <div class="pill-drawer-head">
-        <span class="pill-drawer-title" id="pillDrawerTitle">Key Facts</span>
-        <button type="button" onclick="document.getElementById('pillDrawer').classList.remove('open')" style="font-size:1.25rem; line-height:1;">&times;</button>
+<div class="pill-drawer" id="pillDrawer" aria-hidden="true"
+     style="position:fixed;bottom:5.2rem;left:50%;transform:translateX(-50%);width:min(92vw,680px);background:rgba(14,14,14,0.96);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.16);border-radius:6px;padding:1.75rem;z-index:95;display:none;">
+    <div class="pill-drawer-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.65rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <span class="pill-drawer-title" id="pillDrawerTitle" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.65);">Key Facts</span>
+        <button type="button" onclick="document.getElementById('pillDrawer').classList.remove('open')" aria-label="Close drawer"
+            style="font-size:1.25rem;line-height:1;color:var(--fg-muted);cursor:pointer;background:none;border:none;">&times;</button>
     </div>
-    <div class="pill-drawer-body" id="pillDrawerBody"></div>
+    <div class="pill-drawer-body" id="pillDrawerBody" style="font-size:0.96rem;line-height:1.6;color:rgba(255,255,255,0.88);"></div>
 </div>
 
-<div class="floating-pills">
-    <button type="button" class="pill-btn" data-tab="facts">KEY FACTS +</button>
-    <button type="button" class="pill-btn" data-tab="awards">AWARDS +</button>
-    <button type="button" class="pill-btn" data-tab="people">PEOPLE +</button>
-    <button type="button" class="pill-btn" data-tab="credits">CREDITS +</button>
+<div class="floating-pills" style="position:fixed;bottom:1.35rem;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 2rem;padding:0.85rem 2rem;background:rgba(18,18,18,0.86);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.14);border-radius:6px;">
+    <button type="button" class="pill-btn" data-tab="facts" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">KEY FACTS +</button>
+    <button type="button" class="pill-btn" data-tab="awards" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">AWARDS +</button>
+    <button type="button" class="pill-btn" data-tab="people" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">PEOPLE +</button>
+    <button type="button" class="pill-btn" data-tab="credits" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">CREDITS +</button>
 </div>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
@@ -421,6 +239,12 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
     btns.forEach(b => b.addEventListener('click', () => goTo(Number(b.dataset.slide || 0))));
     nextBtn?.addEventListener('click', () => goTo(current + 1));
 
+    // Keyboard nav for carousel
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') goTo(current + 1);
+        if (e.key === 'ArrowLeft') goTo(current - 1);
+    });
+
     const drawer = document.getElementById('pillDrawer');
     const drawerTitle = document.getElementById('pillDrawerTitle');
     const drawerBody = document.getElementById('pillDrawerBody');
@@ -433,13 +257,10 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
 
     document.querySelectorAll('.pill-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const key = btn.dataset.tab;
             if (!drawer || !drawerTitle || !drawerBody) return;
+            const key = btn.dataset.tab;
             const isSame = drawer.classList.contains('open') && drawer.dataset.active === key;
-            if (isSame) {
-                drawer.classList.remove('open');
-                return;
-            }
+            if (isSame) { drawer.classList.remove('open'); return; }
             drawer.dataset.active = key;
             drawerTitle.textContent = btn.textContent.replace('+', '').trim();
             drawerBody.textContent = contentMap[key] || '';

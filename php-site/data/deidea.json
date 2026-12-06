@@ -22,6 +22,148 @@
     },
     "projects": [
         {
+            "title": "Tamra Mini-Mall",
+            "slug": "tamra-mini-mall",
+            "category": "Retail",
+            "location": "Tamra",
+            "year": "2024",
+            "notes": "Guided by the philosophy that \"spaces of commerce are spaces of social interaction,\" Tamra Mini-Mall reimagines the neighborhood retail center as a vibrant civic gathering hub. Wrapped in a sculptural, faceted white structural exoskeleton over expansive glass curtain walls, the building creates dynamic, multi-level terraces, shaded walkways, and open courtyards that invite community life throughout the day and into the evening.",
+            "image": "/media-deidea/projects/tamra-mini-mall-cover-e1da6d26.jpg",
+            "gallery": [
+                "/media-deidea/projects/tamra-mini-mall-gal-8486dfc8.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-bbd9ad4f.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-67fe3aa8.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-e73cb942.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-0ec04bac.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-905441c2.jpg",
+                "/media-deidea/projects/tamra-mini-mall-gal-30daaf98.jpg"
+            ]
+        },
+        {
+            "title": "The Pedagogical Centre of Tamra",
+            "slug": "the-pedagogical-centre-of-tamra",
+            "category": "Civic",
+            "location": "Tamra",
+            "year": "2024",
+            "notes": "Conceived as an architectural manifesto of \"presencing,\" The Tectonic Drift serves as the Pedagogical Centre of Tamra—a civic and educational landmark designed to counter cultural erasure, negligence, and \"absencing.\" Rather than sitting passively on the site, the building emerges like a geological shift from the terrain of the Galilee, anchoring collective memory, learning, and public life in bold, enduring form. Through expressive massing, grounded materiality, and civic openness, the project celebrates architecture as an active cultural force—a raised monument to presence, knowledge, and continuity.",
+            "image": "/media-deidea/projects/the-pedagogical-centre-of-tamra-cover-e14446cf.jpg",
+            "gallery": [
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-7373ef8e.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-e5d1c6eb.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-412841db.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-fb0a39a9.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-18dbada7.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-60125475.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-5a6b2e66.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-ccee8c2f.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-cba6bc40.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-e2676005.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-440c633f.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-1f4510a6.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-0977352e.jpg",
+                "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-fe14f9e9.jpg"
+            ]
+        },
+        {
+            "title": "zero-energy mixed-use housing",
+            "slug": "zero-energy-mixed-use-housing",
+            "category": "Urban",
+            "location": "",
+            "year": "2026",
+            "notes": "",
+            "image": "/media-deidea/projects/zero-energy-mixed-use-housing-cover-61dea71d.jpg",
+            "gallery": [
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-88ff9e7a.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-7023ed84.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-b296d978.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-17e6d00b.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-e61121ac.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-155fa638.jpg",
+                "/media-deidea/projects/zero-energy-mixed-use-housing-gal-d940a587.jpg"
+            ]
+        },
+        {
+            "title": "Sakhnen Urban Renewal",
+            "slug": "sakhnen-urban-renewal",
+            "category": "Urban",
+            "location": "Sakhnen",
+            "year": "2026",
+            "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
+            "image": "/media-deidea/projects/sakhnen-urban-renewal-cover-c7909c03.jpg",
+            "gallery": [
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-2f73d1bf.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-8ead43da.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-d75b7e28.jpg"
+            ]
+        },
+        {
+            "title": "Sakhnen Urban Renewal",
+            "slug": "sakhnen-urban-renewal",
+            "category": "Urban",
+            "location": "Sakhnen",
+            "year": "2026",
+            "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
+            "image": "/media-deidea/projects/sakhnen-urban-renewal-cover-4a08ff86.jpg",
+            "gallery": [
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-453acb74.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-7a03d3e9.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-4bbb84d4.jpg"
+            ]
+        },
+        {
+            "title": "Sakhnen Urban Renewal",
+            "slug": "sakhnen-urban-renewal",
+            "category": "Urban",
+            "location": "Sakhnen",
+            "year": "2026",
+            "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
+            "image": "/media-deidea/projects/sakhnen-urban-renewal-cover-0f25d414.jpg",
+            "gallery": [
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-7119beda.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-8674818f.jpg",
+                "/media-deidea/projects/sakhnen-urban-renewal-gal-e8d334a6.jpg"
+            ]
+        },
+        {
+            "title": "R. Housing",
+            "slug": "r-housing",
+            "category": "Residential",
+            "location": "",
+            "year": "",
+            "notes": "R. Housing is a six-unit multi-family residential project focused on blending refined contemporary aesthetics (\"elegance\") with domestic comfort (\"coziness\") and sustainable design (#EcoFriendly).",
+            "image": "/media-deidea/projects/r-housing-cover-bf2d9aa7.jpg",
+            "gallery": [
+                "/media-deidea/projects/r-housing-gal-9cabc86d.jpg",
+                "/media-deidea/projects/r-housing-gal-77b4fac3.jpg",
+                "/media-deidea/projects/r-housing-gal-208c5568.jpg"
+            ]
+        },
+        {
+            "title": "MazrAa library",
+            "slug": "mazraa-library",
+            "category": "Cultural",
+            "location": "Mazra'a Village",
+            "year": "2017",
+            "notes": "Civic & Cultural Work in Mazra'a: Public listings for De-iDEA Labs document civic and institutional projects in Mazra'a—including Mazra'a Village Hall (a ~1,500 m² civic-cultural village hall concept designed around 2016 for the Mazra'a Council, envisioned with multi-purpose community spaces alongside an elderly club, youth club, gallery, and roof cafeteria) as well as references to a Mazra'a Civic Complex and educational projects such as Mazra'a Intermediate School and Mazra'a Eastern Kindergartens.\r\n\r\nSpecific Library Details: Publicly indexed architectural listings and search results do not provide detailed specifications, floor plans, square footage, or completion status for a standalone \"MazrAa library\" component matching the exact caption you pasted—those details appear to come from a recent social media post or internal project presentation rather than a published case study.\r\n\r\nDesign Practice & Leadership: De-iDEA Labs ([B.E.A.D]) is an architectural and design practice founded by Dr. Abed E. Badran (working across architecture, structural engineering, urban/industrial design, and computational/software tools).",
+            "image": "/media-deidea/projects/mazraa-library-cover-b59eae59.jpg",
+            "gallery": [
+                "/media-deidea/projects/mazraa-library-gal-f90157aa.jpg",
+                "/media-deidea/projects/mazraa-library-gal-7fb5e949.jpg",
+                "/media-deidea/projects/mazraa-library-gal-09c85377.jpg",
+                "/media-deidea/projects/mazraa-library-gal-8f90b87c.jpg",
+                "/media-deidea/projects/mazraa-library-gal-6ca508ad.jpg",
+                "/media-deidea/projects/mazraa-library-gal-6a639b64.jpg",
+                "/media-deidea/projects/mazraa-library-gal-183bcdf9.jpg",
+                "/media-deidea/projects/mazraa-library-gal-e01f56c9.jpg",
+                "/media-deidea/projects/mazraa-library-gal-f7af16b2.jpg",
+                "/media-deidea/projects/mazraa-library-gal-f8700e4e.jpg",
+                "/media-deidea/projects/mazraa-library-gal-32efc522.jpg",
+                "/media-deidea/projects/mazraa-library-gal-927e2a91.jpg",
+                "/media-deidea/projects/mazraa-library-gal-8dc9c6a4.jpg",
+                "/media-deidea/projects/mazraa-library-gal-3ff9cb99.jpg"
+            ]
+        },
+        {
             "slug": "kufr-manda-intermediate-school",
             "title": "Kufr-Manda Intermediate School",
             "category": "Architecture",
@@ -35,7 +177,23 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/f527f4cb77.jpg",
             "description": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Kufr-Manda Village. Total area: 2500 sqm Design : 2016. Construction: 2017 Client: Kufr-Manda Council. Steering Committee: Ministry of Education, Council: Taha Zedan, Eng' Adel Kadah Adel",
-            "note": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Kufr-Manda Village. Total area: 2500 sqm Design : 2016. Construction: 2017 Client: Kufr-Manda Council. Steering Committee: Ministry of Education, Council: Taha Zedan, Eng' Adel Kadah Adel"
+            "note": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Kufr-Manda Village. Total area: 2500 sqm Design : 2016. Construction: 2017 Client: Kufr-Manda Council. Steering Committee: Ministry of Education, Council: Taha Zedan, Eng' Adel Kadah Adel",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-a49fcdaf.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-e777510d.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-4de3da50.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-417f8ed5.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-f8d963ba.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-4ab3930c.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-2f535b22.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-28f208d4.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-cee19c18.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-d6d095e7.jpg",
+                "/media-deidea/projects/kufr-manda-intermediate-school-gal-12286e04.jpg"
+            ]
         },
         {
             "slug": "mazraa-intermediate-school",
@@ -51,7 +209,18 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/e4127a9e02.jpg",
             "description": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Mazra'a Village. Total area: 2000 sqm Design : 2016. Construction: 2017 Client: Mazra'a Council.  Steering Committee: Ministry of Education, Council: Foad Awad, Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban.",
-            "note": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Mazra'a Village. Total area: 2000 sqm Design : 2016. Construction: 2017 Client: Mazra'a Council.  Steering Committee: Ministry of Education, Council: Foad Awad, Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban."
+            "note": "Design Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, Katrina Hamadna, and Yusuf Sirhan, and London Office: Mandea Xeda, Yazin AL, Location: Mazra'a Village. Total area: 2000 sqm Design : 2016. Construction: 2017 Client: Mazra'a Council.  Steering Committee: Ministry of Education, Council: Foad Awad, Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban.",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/mazraa-intermediate-school-gal-1d694c28.jpg",
+                "/media-deidea/projects/mazraa-intermediate-school-gal-44a00580.jpg",
+                "/media-deidea/projects/mazraa-intermediate-school-gal-2bcdafda.jpg",
+                "/media-deidea/projects/mazraa-intermediate-school-gal-765f1366.jpg",
+                "/media-deidea/projects/mazraa-intermediate-school-gal-1c073bec.jpg",
+                "/media-deidea/projects/mazraa-intermediate-school-gal-7fea1b59.jpg"
+            ]
         },
         {
             "slug": "the-centre-for-pedagogical-development",
@@ -67,7 +236,18 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/faf9ff0eaa.jpg",
             "description": "Learning Centre for education staff and professionals. The project is one of the leading modern centres for pedagogic development.  It aims to build a higher education base by developing world-class teachers, education professionals; and enhancing of their teaching excellence , their teaching skills, and their career potential. The Program consists: 2 Training halls, 2 Computer Studios, 2 Workshop halls, 3 class rooms, Administration, and staff rooms.\n\nArchitects: De-iDEA Labs | [B.E.A.D]. Design Team:  Dr. Abed E. Badran, Hiba Banna, Sirin Hassan, Katrina Hamadna, Murad Sgaier, Emran Ziadat. and London Office: Mandea Xeda, Yazin AL. Location: Tamra. Total area: 1500 sumDesign : 2016. Construction: 2018\n\nClient: Tamra Municipality.  Steering Committee: Dr. Sohel Diab, Amin Sahly, Saleh Hegazi, Muhammad Shama,  Azhar Diab.",
-            "note": "Learning Centre for education staff and professionals. The project is one of the leading modern centres for pedagogic development.  It aims to build a higher education base by developing world-class teachers, education professionals; and enhancing of their teaching excellence , their teaching skills, and their career potential. The Program consists: 2 Training halls, 2 Computer Studios, 2 Workshop halls, 3 class rooms, Administration, and staff rooms.\n\nArchitects: De-iDEA Labs | [B.E.A.D]. Design Team:  Dr. Abed E. Badran, Hiba Banna, Sirin Hassan, Katrina Hamadna, Murad Sgaier, Emran Ziadat. and London Office: Mandea Xeda, Yazin AL. Location: Tamra. Total area: 1500 sumDesign : 2016. Construction: 2018\n\nClient: Tamra Municipality.  Steering Committee: Dr. Sohel Diab, Amin Sahly, Saleh Hegazi, Muhammad Shama,  Azhar Diab."
+            "note": "Learning Centre for education staff and professionals. The project is one of the leading modern centres for pedagogic development.  It aims to build a higher education base by developing world-class teachers, education professionals; and enhancing of their teaching excellence , their teaching skills, and their career potential. The Program consists: 2 Training halls, 2 Computer Studios, 2 Workshop halls, 3 class rooms, Administration, and staff rooms.\n\nArchitects: De-iDEA Labs | [B.E.A.D]. Design Team:  Dr. Abed E. Badran, Hiba Banna, Sirin Hassan, Katrina Hamadna, Murad Sgaier, Emran Ziadat. and London Office: Mandea Xeda, Yazin AL. Location: Tamra. Total area: 1500 sumDesign : 2016. Construction: 2018\n\nClient: Tamra Municipality.  Steering Committee: Dr. Sohel Diab, Amin Sahly, Saleh Hegazi, Muhammad Shama,  Azhar Diab.",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-829c6cfa.jpg",
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-13fe24ff.jpg",
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-46a0407a.jpg",
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-33379a06.jpg",
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-0ae91c6e.jpg",
+                "/media-deidea/projects/the-centre-for-pedagogical-development-gal-5ce0f558.jpg"
+            ]
         },
         {
             "slug": "mazraa-village-hall-2",
@@ -83,23 +263,18 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/501531f750.jpg",
             "description": "Civic-Cultural Village Hall, Elderly Club , Youth Club, Gallery, and Roof Cafeteria. The project suggests an enhancement of the village status as an attractive point on the ancient route between Acre and Tyre.   The project suggests a configuration of contemporary semiotics which leaves the impression of strength and durability within a competitive space .  \n\nDesign Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, and London Office: Mandea Xeda, Yazin AL, Katrina Hamadna. Location: Mazra'a Village. Total area: 1500 sqm Design : 2016. Client: Mazra'a Council.  Steering Committee: Foad Awad, Arch Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban.",
-            "note": "Civic-Cultural Village Hall, Elderly Club , Youth Club, Gallery, and Roof Cafeteria. The project suggests an enhancement of the village status as an attractive point on the ancient route between Acre and Tyre.   The project suggests a configuration of contemporary semiotics which leaves the impression of strength and durability within a competitive space .  \n\nDesign Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, and London Office: Mandea Xeda, Yazin AL, Katrina Hamadna. Location: Mazra'a Village. Total area: 1500 sqm Design : 2016. Client: Mazra'a Council.  Steering Committee: Foad Awad, Arch Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban."
-        },
-        {
-            "slug": "1397-2",
-            "title": "Luxury houses",
-            "category": "Smart City Systems Residential",
-            "expertise": "Architecture",
-            "typology": "Smart City Systems Residential",
-            "construction_status": "Complete",
-            "country": "United Kingdom",
-            "region": "Europe",
-            "city": "Haifa / London",
-            "client": "De-iDEA Labs Client",
-            "project_date": "2012–2026",
-            "image": "/media-deidea/projects/a5941af9d9.png",
-            "description": "Luxury houses — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Luxury houses — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Civic-Cultural Village Hall, Elderly Club , Youth Club, Gallery, and Roof Cafeteria. The project suggests an enhancement of the village status as an attractive point on the ancient route between Acre and Tyre.   The project suggests a configuration of contemporary semiotics which leaves the impression of strength and durability within a competitive space .  \n\nDesign Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, and London Office: Mandea Xeda, Yazin AL, Katrina Hamadna. Location: Mazra'a Village. Total area: 1500 sqm Design : 2016. Client: Mazra'a Council.  Steering Committee: Foad Awad, Arch Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban.",
+            "location": "Mazra'a Village",
+            "year": "2016",
+            "notes": "Civic-Cultural Village Hall, Elderly Club , Youth Club, Gallery, and Roof Cafeteria.\r\nThe project suggests an enhancement of the village status as an attractive point on the ancient route between Acre and Tyre.  \r\nThe project suggests a configuration of contemporary semiotics which leaves the impression of strength and durability within a competitive space .  \r\n\r\n\r\nDesign Team: Abed E. Badran, Ameer Srouji, Jawad Abu Hanna, Eman Younis. Kawthar Anabossi, Laila Anabtawi, and London Office: Mandea Xeda, Yazin AL, Katrina Hamadna.\r\nLocation: Mazra'a Village.\r\nTotal area: 1500 sqm\r\nDesign : 2016.\r\nClient: Mazra'a Council. \r\nSteering Committee: Foad Awad, Arch Moatasim Heibi, Ghanim Saaddin, Akram Dahoud, Ghada Gadban.",
+            "gallery": [
+                "/media-deidea/projects/mazraa-village-hall-2-gal-dfc8b3f4.jpg",
+                "/media-deidea/projects/mazraa-village-hall-2-gal-26f17325.jpg",
+                "/media-deidea/projects/mazraa-village-hall-2-gal-40b755a9.jpg",
+                "/media-deidea/projects/mazraa-village-hall-2-gal-bda575b3.jpg",
+                "/media-deidea/projects/mazraa-village-hall-2-gal-3a1af369.jpg",
+                "/media-deidea/projects/mazraa-village-hall-2-gal-c6c8a1ec.jpg"
+            ]
         },
         {
             "slug": "mazraa-industrial-park",
@@ -113,9 +288,23 @@
             "city": "Haifa / London",
             "client": "De-iDEA Labs Client",
             "project_date": "2012–2026",
-            "image": "/media-deidea/projects/235d111c72.png",
+            "image": "/media-deidea/projects/mazraa-industrial-park-cover-32606f05.jpg",
             "description": "Mazr’Aa Industrial Park — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Mazr’Aa Industrial Park — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Mazr’Aa Industrial Park — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/mazraa-industrial-park-gal-8ceb66d3.png",
+                "/media-deidea/projects/mazraa-industrial-park-gal-c16f090d.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-454c831e.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-0df3527d.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-f35a6bf9.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-a2b7b0a4.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-c07187b8.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-b097f70c.jpg",
+                "/media-deidea/projects/mazraa-industrial-park-gal-ee5eb3fb.jpg"
+            ]
         },
         {
             "slug": "baqa-elgharbia-city-plan",
@@ -131,7 +320,14 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/b256bec0d1.jpg",
             "description": "Baqa-Elgharbia City Plan — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Baqa-Elgharbia City Plan — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Baqa-Elgharbia City Plan — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/baqa-elgharbia-city-plan-gal-8bccfb1d.jpg",
+                "/media-deidea/projects/baqa-elgharbia-city-plan-gal-2d8648a2.jpg"
+            ]
         },
         {
             "slug": "jatt-town-plan",
@@ -147,7 +343,15 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/0e9c7915c1.jpg",
             "description": "Jatt Town Plan — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Jatt Town Plan — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Jatt Town Plan — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/jatt-town-plan-gal-d88aa4d4.jpg",
+                "/media-deidea/projects/jatt-town-plan-gal-952dc5a4.jpg",
+                "/media-deidea/projects/jatt-town-plan-gal-37886435.jpg"
+            ]
         },
         {
             "slug": "rameh-urban-designconservation",
@@ -163,7 +367,22 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/e024c7f587.jpg",
             "description": "Rameh Urban Design/Conservation — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Rameh Urban Design/Conservation — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Rameh Urban Design/Conservation — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/rameh-urban-designconservation-gal-e4c58a2d.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-151a26df.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-df711d30.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-0da54b07.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-edf5906e.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-8f684998.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-6824c761.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-56d57a34.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-a0d5ebd7.jpg",
+                "/media-deidea/projects/rameh-urban-designconservation-gal-4f213b21.jpg"
+            ]
         },
         {
             "slug": "the-arab-cultural-centre",
@@ -179,7 +398,17 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/97d539c2c4.jpg",
             "description": "Design Team: Abed E. Badran,  Jawad Abu Hanna, Ameer Srouji, Maram Husien, Mahmoud Asale. Client: The Arab Culture Association.  Location: Haifa. Total area: 1700 sqm Design : 2012-2015 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace.\n\nأمّا عن التصميم الجديد للبناية التي قامت الجمعية لشرائها لتكون مركزاً للثقافة العربية في مدينة حيفا، فقال المصمّم عبد بدران، الذي عمل على تصميم المبنى لـ'عرب 48'، إن 'مدينة حيفا بحد ذاتها قصة درامية تحكي رواية لم تكتمل أحداثها، والمركز الثقافي العربي كان لا بد له أن يروي جزءاً من مشهدياتها الحياتية، الثقافية والعمرانية، ويكتب نصوصها العربية المعاصرة، التصميم الجديد يقرأ نصوص المدينة الأصلية ويتفاعل معها ويقدّم قرائته للواقع المعاصر في المدينة'.\n\nوأضاف بدران أن 'الواجهات الخرجية للمركز تبني سميولوجية تعتمد على التحليل البنيوي للمدينة العربية التي هدمت من قبل المشروع الإسرائيلي، من قراءة لأزّقتها، أبنيتها وما بينهم من الحركة، المعاني، الثقافة وألوان الحياة'.",
-            "note": "Design Team: Abed E. Badran,  Jawad Abu Hanna, Ameer Srouji, Maram Husien, Mahmoud Asale. Client: The Arab Culture Association.  Location: Haifa. Total area: 1700 sqm Design : 2012-2015 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace.\n\nأمّا عن التصميم الجديد للبناية التي قامت الجمعية لشرائها لتكون مركزاً للثقافة العربية في مدينة حيفا، فقال المصمّم عبد بدران، الذي عمل على تصميم المبنى لـ'عرب 48'، إن 'مدينة حيفا بحد ذاتها قصة درامية تحكي رواية لم تكتمل أحداثها، والمركز الثقافي العربي كان لا بد له أن يروي جزءاً من مشهدياتها الحياتية، الثقافية والعمرانية، ويكتب نصوصها العربية المعاصرة، التصميم الجديد يقرأ نصوص المدينة الأصلية ويتفاعل معها ويقدّم قرائته للواقع المعاصر في المدينة'.\n\nوأضاف بدران أن 'الواجهات الخرجية للمركز تبني سميولوجية تعتمد على التحليل البنيوي للمدينة العربية التي هدمت من قبل المشروع الإسرائيلي، من قراءة لأزّقتها، أبنيتها وما بينهم من الحركة، المعاني، الثقافة وألوان الحياة'."
+            "note": "Design Team: Abed E. Badran,  Jawad Abu Hanna, Ameer Srouji, Maram Husien, Mahmoud Asale. Client: The Arab Culture Association.  Location: Haifa. Total area: 1700 sqm Design : 2012-2015 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace.\n\nأمّا عن التصميم الجديد للبناية التي قامت الجمعية لشرائها لتكون مركزاً للثقافة العربية في مدينة حيفا، فقال المصمّم عبد بدران، الذي عمل على تصميم المبنى لـ'عرب 48'، إن 'مدينة حيفا بحد ذاتها قصة درامية تحكي رواية لم تكتمل أحداثها، والمركز الثقافي العربي كان لا بد له أن يروي جزءاً من مشهدياتها الحياتية، الثقافية والعمرانية، ويكتب نصوصها العربية المعاصرة، التصميم الجديد يقرأ نصوص المدينة الأصلية ويتفاعل معها ويقدّم قرائته للواقع المعاصر في المدينة'.\n\nوأضاف بدران أن 'الواجهات الخرجية للمركز تبني سميولوجية تعتمد على التحليل البنيوي للمدينة العربية التي هدمت من قبل المشروع الإسرائيلي، من قراءة لأزّقتها، أبنيتها وما بينهم من الحركة، المعاني، الثقافة وألوان الحياة'.",
+            "location": "",
+            "year": "",
+            "notes": "Design Team: Abed E. Badran,  Jawad Abu Hanna, Ameer Srouji, Maram Husien, Mahmoud Asale.\r\nClient: The Arab Culture Association. \r\nLocation: Haifa.\r\nTotal area: 1700 sqm\r\nDesign : 2012-2015\r\nProgram: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace.\r\n\r\n \r\n\r\nأمّا عن التصميم الجديد للبناية التي قامت الجمعية لشرائها لتكون مركزاً للثقافة العربية في مدينة حيفا، فقال المصمّم عبد بدران، الذي عمل على تصميم المبنى لـ'عرب 48'، إن 'مدينة حيفا بحد ذاتها قصة درامية تحكي رواية لم تكتمل أحداثها، والمركز الثقافي العربي كان لا بد له أن يروي جزءاً من مشهدياتها الحياتية، الثقافية والعمرانية، ويكتب نصوصها العربية المعاصرة، التصميم الجديد يقرأ نصوص المدينة الأصلية ويتفاعل معها ويقدّم قرائته للواقع المعاصر في المدينة'.\r\n\r\nوأضاف بدران أن 'الواجهات الخرجية للمركز تبني سميولوجية تعتمد على التحليل البنيوي للمدينة العربية التي هدمت من قبل المشروع الإسرائيلي، من قراءة لأزّقتها، أبنيتها وما بينهم من الحركة، المعاني، الثقافة وألوان الحياة'.\r\n\r\nوتابع أن 'هذه القراءة تمتد إلى الفراغات العامّة داخل المبنى، ويبقى الإنشاء قائماً، فيصبح الأصل والمحرّف والجديد. ثلاث مشهديات خالدة في ذاكرة وحاضر الرواية'\r\n\r\n...للمزيد [arab48.com]\r\n\r\n \r\n\r\nAs for the new design of the building, which is purchased by the Arab Cultural Association, to be the new home for contemporary Arab culture activities in the city of Haifa, the architect/ designer Abed Badran, who is working on the design of the building, said to 'arab48.com', \"the city of Haifa itself is an embodiment of a dramatic story, which tells endless events. It was necessary for the new design of the Arab Cultural Center to narrate part of the story scenes, scenes of history, life, culture, and architecture, and to initiate discussion on its contemporary Arab spatial syntax. The new design reads the original space of the city, interacts with it and afterwards it offers a contemporary reader of the city'.\r\nBadran added that 'The new exterior facades of the building construct a new semiology adopted from an analytical and structural reading of the Arab old city, the Casba, which was demolished by the Israeli project's mechanism and its apparatuses,  reading of the alleys, the buildings, and the meaning in-between, mutual motion, culture and colors of life'.\r\nHe said, 'This reading extends into the public spaces inside the building, where the old construction stays in place, then the origin, the deformed and the new, become the three immortal scenes in the novel's memory and existence.  [arab48.com]\r\n\r\n[Archilovers] [Facebook]",
+            "gallery": [
+                "/media-deidea/projects/the-arab-cultural-centre-gal-5ab3d986.png",
+                "/media-deidea/projects/the-arab-cultural-centre-gal-5264740f.png",
+                "/media-deidea/projects/the-arab-cultural-centre-gal-dd503c4f.png",
+                "/media-deidea/projects/the-arab-cultural-centre-gal-5d912bd6.png",
+                "/media-deidea/projects/the-arab-cultural-centre-gal-05055ebf.png"
+            ]
         },
         {
             "slug": "the-grand-egyptian-museum-cairo",
@@ -195,7 +424,14 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/cf649d8686.jpg",
             "description": "The Grand Egyptian Museum — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "The Grand Egyptian Museum — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "The Grand Egyptian Museum — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/the-grand-egyptian-museum-cairo-gal-ea4b8951.jpg",
+                "/media-deidea/projects/the-grand-egyptian-museum-cairo-gal-abc060f9.jpg"
+            ]
         },
         {
             "slug": "jericho-gate-competition",
@@ -209,9 +445,25 @@
             "city": "Haifa / London",
             "client": "De-iDEA Labs Client",
             "project_date": "2012–2026",
-            "image": "/media-deidea/projects/abeee05c6e.jpg",
+            "image": "/media-deidea/projects/jericho-gate-competition-cover-3d4b732b.jpg",
             "description": "Jericho Gate Competition — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Jericho Gate Competition — architectural and design project by De-iDEA Labs | [B.E.A.D]."
+            "note": "Jericho Gate Competition — architectural and design project by De-iDEA Labs | [B.E.A.D].",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/jericho-gate-competition-gal-fd2a0eba.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-e2e6e7f0.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-26ac1a67.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-9c8ff308.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-d3a7780c.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-1f0ba735.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-d6912e20.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-67cdfa5d.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-d6c2e5d9.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-c894677c.jpg",
+                "/media-deidea/projects/jericho-gate-competition-gal-ace5f609.jpg"
+            ]
         },
         {
             "slug": "ein-afia-wellspring",
@@ -225,9 +477,26 @@
             "city": "Haifa / London",
             "client": "De-iDEA Labs Client",
             "project_date": "2012–2026",
-            "image": "/media-deidea/projects/231e7d5423.jpg",
+            "image": "/media-deidea/projects/ein-afia-wellspring-cover-0fd14458.jpg",
             "description": "Conservation and Landscaping of Ancient Wellspring \n\nThe project is aiming at conservation and restoration of the timelessness.\n\n‘Ein-Afia’ is an ancient wellspring in Shafa-Amr, a town in the Galilee. Beside reconstructing of an antilia well, the project is aiming at upgrading the surrounding area and converting it from spatial negligence to sustainable green presence, and from historical loss to contemporary cultural-touristic anchor",
-            "note": "Conservation and Landscaping of Ancient Wellspring \n\nThe project is aiming at conservation and restoration of the timelessness.\n\n‘Ein-Afia’ is an ancient wellspring in Shafa-Amr, a town in the Galilee. Beside reconstructing of an antilia well, the project is aiming at upgrading the surrounding area and converting it from spatial negligence to sustainable green presence, and from historical loss to contemporary cultural-touristic anchor"
+            "note": "Conservation and Landscaping of Ancient Wellspring \n\nThe project is aiming at conservation and restoration of the timelessness.\n\n‘Ein-Afia’ is an ancient wellspring in Shafa-Amr, a town in the Galilee. Beside reconstructing of an antilia well, the project is aiming at upgrading the surrounding area and converting it from spatial negligence to sustainable green presence, and from historical loss to contemporary cultural-touristic anchor",
+            "location": "",
+            "year": "",
+            "notes": "Conservation and Landscaping of Ancient Wellspring \r\n\r\nThe project is aiming at conservation and restoration of the timelessness.\r\n\r\n‘Ein-Afia’ is an ancient wellspring in Shafa-Amr, a town in the Galilee. Beside reconstructing of an antilia well, the project is aiming at upgrading the surrounding area and converting it from spatial negligence to sustainable green presence, and from historical loss to contemporary cultural-touristic anchor",
+            "gallery": [
+                "/media-deidea/projects/ein-afia-wellspring-gal-913f06cf.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-7c851851.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-c0052627.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-31c5a753.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-757112aa.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-706b32ff.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-53aa7183.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-c6ec72e4.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-8d8dfd80.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-f1cb1f8d.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-2b4a6e19.jpg",
+                "/media-deidea/projects/ein-afia-wellspring-gal-0765ad2a.jpg"
+            ]
         },
         {
             "slug": "arab-theatre",
@@ -243,7 +512,22 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/42c2162147.jpg",
             "description": "Design Team: Abed E. Badran,  Ameer Srouji, Monder Shoufany, Laila Serhan, Israa' Hejazi. Client: The Arab Culture Association.  Location: Haifa. Total area: 3000 sqm Design : 2012-2014 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace,\n\n[Alaraby] [Facebook] [Vimeo1] [Vimeo2][Vimeo3]",
-            "note": "Design Team: Abed E. Badran,  Ameer Srouji, Monder Shoufany, Laila Serhan, Israa' Hejazi. Client: The Arab Culture Association.  Location: Haifa. Total area: 3000 sqm Design : 2012-2014 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace,\n\n[Alaraby] [Facebook] [Vimeo1] [Vimeo2][Vimeo3]"
+            "note": "Design Team: Abed E. Badran,  Ameer Srouji, Monder Shoufany, Laila Serhan, Israa' Hejazi. Client: The Arab Culture Association.  Location: Haifa. Total area: 3000 sqm Design : 2012-2014 Program: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace,\n\n[Alaraby] [Facebook] [Vimeo1] [Vimeo2][Vimeo3]",
+            "location": "",
+            "year": "2014",
+            "notes": "Design Team: Abed E. Badran,  Ameer Srouji, Monder Shoufany, Laila Serhan, Israa' Hejazi.\r\nClient: The Arab Culture Association. \r\nLocation: Haifa.\r\nTotal area: 3000 sqm\r\nDesign : 2012-2014\r\nProgram: Cultural Center, theatre/conference hall, retail space, library, workshops, workplace,",
+            "gallery": [
+                "/media-deidea/projects/arab-theatre-gal-e84fdb9e.jpg",
+                "/media-deidea/projects/arab-theatre-gal-204677f3.jpg",
+                "/media-deidea/projects/arab-theatre-gal-00a3b471.jpg",
+                "/media-deidea/projects/arab-theatre-gal-67c6f943.jpg",
+                "/media-deidea/projects/arab-theatre-gal-565b14b8.jpg",
+                "/media-deidea/projects/arab-theatre-gal-ae9f6eae.jpg",
+                "/media-deidea/projects/arab-theatre-gal-6afcf354.jpg",
+                "/media-deidea/projects/arab-theatre-gal-6022624c.jpg",
+                "/media-deidea/projects/arab-theatre-gal-a79c666c.jpg",
+                "/media-deidea/projects/arab-theatre-gal-c39efd8d.jpg"
+            ]
         },
         {
             "slug": "aqid-jabr-el-badran",

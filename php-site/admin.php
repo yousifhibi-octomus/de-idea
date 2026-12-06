@@ -6,12 +6,17 @@ session_set_cookie_params([
     'samesite' => 'Lax',
 ]);
 session_start();
+require_once __DIR__ . '/src/autoload.php';
 require_once __DIR__ . '/includes/overrides.php';
 require_once __DIR__ . '/config/database.php';
+
+use Deidea\Admin\AdminContentSyncer;
+use Deidea\Repository\JsonFallbackReader;
 
 $auth = require __DIR__ . '/data/auth.php';
 $contentFile = __DIR__ . '/data/content.json';
 $deideaFile = __DIR__ . '/data/deidea.json';
+$teamFile = __DIR__ . '/data/deidea_team.json';
 $mediaFile = __DIR__ . '/data/deidea_media.json';
 $defaults = get_site_defaults();
 
@@ -341,7 +346,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif ($action === 'save_person') {
         $deidea = load_json_array($deideaFile);
-        $team = is_array($deidea['team'] ?? null) ? $deidea['team'] : [];
+        $team = load_json_array($teamFile);
         $idx = (int)($_POST['person_index'] ?? -1);
         $name = trim((string)($_POST['name'] ?? ''));
         $photo = trim((string)($_POST['image'] ?? ''));
@@ -365,11 +370,10 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $team[] = $updated;
             $notice = 'Team member "' . $name . '" added.';
         }
-        $deidea['team'] = $team;
-        save_json_array($deideaFile, $deidea);
+        save_json_array($teamFile, $team);
     } elseif ($action === 'delete_person') {
         $deidea = load_json_array($deideaFile);
-        $team = is_array($deidea['team'] ?? null) ? $deidea['team'] : [];
+        $team = load_json_array($teamFile);
         $idx = (int)($_POST['person_index'] ?? -1);
         if ($idx >= 0 && isset($team[$idx])) {
             array_splice($team, $idx, 1);
@@ -430,9 +434,27 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
 $current = get_site_content();
 $deidea = load_json_array($deideaFile);
 $projects = is_array($deidea['projects'] ?? null) ? $deidea['projects'] : [];
-$team = is_array($deidea['team'] ?? null) ? $deidea['team'] : [];
+$team = load_json_array($teamFile);
 $mediaData = load_json_array($mediaFile);
 $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
+
+$projectCategories = ['Architecture'];
+foreach ($projects as $project) {
+    $category = trim((string)($project['category'] ?? ''));
+    if ($category !== '' && !in_array($category, $projectCategories, true)) {
+        $projectCategories[] = $category;
+    }
+}
+sort($projectCategories, SORT_NATURAL | SORT_FLAG_CASE);
+
+$mediaCategories = ['News & Events'];
+foreach ($mediaItems as $item) {
+    $category = trim((string)($item['categories'][0]['name'] ?? ''));
+    if ($category !== '' && !in_array($category, $mediaCategories, true)) {
+        $mediaCategories[] = $category;
+    }
+}
+sort($mediaCategories, SORT_NATURAL | SORT_FLAG_CASE);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -440,7 +462,7 @@ $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>De-iDEA Labs | Admin Panel</title>
-    <link rel="icon" href="/favicon-32x32.png" type="image/png">
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
     <link rel="stylesheet" href="/typekit/fbk4ivn.css">
     <style>
         :root {
@@ -766,7 +788,14 @@ $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 <div class="grid-3">
                     <div class="field"><label>Title</label><input type="text" name="title" required></div>
-                    <div class="field"><label>Category</label><input type="text" name="category" value="Architecture"></div>
+                    <div class="field">
+                        <label for="project_category_new">Category</label>
+                        <select id="project_category_new" name="category">
+                            <?php foreach ($projectCategories as $projectCategoryOption): ?>
+                                <option value="<?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectCategoryOption === 'Architecture' ? 'selected' : '' ?>><?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                     <div class="field"><label>Location</label><input type="text" name="location" placeholder="London / Haifa"></div>
                 </div>
                 <div class="grid-3">
@@ -796,7 +825,15 @@ $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
                         <div class="field"><label>Slug</label><input type="text" name="slug" value="<?= htmlspecialchars((string)($p['slug'] ?? '')) ?>"></div>
                     </div>
                     <div class="grid-3">
-                        <div class="field"><label>Category</label><input type="text" name="category" value="<?= htmlspecialchars((string)($p['category'] ?? '')) ?>"></div>
+                        <?php $selectedProjectCategory = trim((string)($p['category'] ?? '')); ?>
+                        <div class="field">
+                            <label for="project_category_<?= $idx ?>">Category</label>
+                            <select id="project_category_<?= $idx ?>" name="category">
+                                <?php foreach ($projectCategories as $projectCategoryOption): ?>
+                                    <option value="<?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectCategoryOption === $selectedProjectCategory ? 'selected' : '' ?>><?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                         <div class="field"><label>Location</label><input type="text" name="location" value="<?= htmlspecialchars((string)($p['location'] ?? '')) ?>"></div>
                         <div class="field"><label>Year</label><input type="text" name="year" value="<?= htmlspecialchars((string)($p['year'] ?? '')) ?>"></div>
                     </div>
@@ -895,7 +932,14 @@ $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 <div class="grid-3">
                     <div class="field"><label>Title</label><input type="text" name="title" required></div>
-                    <div class="field"><label>Category</label><input type="text" name="category" value="News & Events"></div>
+                    <div class="field">
+                        <label for="media_category_new">Category</label>
+                        <select id="media_category_new" name="category">
+                            <?php foreach ($mediaCategories as $mediaCategoryOption): ?>
+                                <option value="<?= htmlspecialchars($mediaCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $mediaCategoryOption === 'News & Events' ? 'selected' : '' ?>><?= htmlspecialchars($mediaCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                     <div class="field"><label>Date</label><input type="date" name="date" value="<?= date('Y-m-d') ?>"></div>
                 </div>
                 <div class="grid-2">
@@ -925,7 +969,15 @@ $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
                         <div class="field"><label>Slug</label><input type="text" name="slug" value="<?= htmlspecialchars((string)($it['slug'] ?? '')) ?>"></div>
                     </div>
                     <div class="grid-2">
-                        <div class="field"><label>Category</label><input type="text" name="category" value="<?= htmlspecialchars((string)($it['categories'][0]['name'] ?? 'News & Events')) ?>"></div>
+                        <?php $selectedMediaCategory = trim((string)($it['categories'][0]['name'] ?? 'News & Events')); ?>
+                        <div class="field">
+                            <label for="media_category_<?= $idx ?>">Category</label>
+                            <select id="media_category_<?= $idx ?>" name="category">
+                                <?php foreach ($mediaCategories as $mediaCategoryOption): ?>
+                                    <option value="<?= htmlspecialchars($mediaCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $mediaCategoryOption === $selectedMediaCategory ? 'selected' : '' ?>><?= htmlspecialchars($mediaCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                         <div class="field"><label>Date</label><input type="date" name="date" value="<?= htmlspecialchars((string)($it['date'] ?? '')) ?>"></div>
                     </div>
                     <div class="field">

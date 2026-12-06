@@ -1,7 +1,7 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/overrides.php';
 $hc = get_site_content();
-$hLogo = trim((string)($hc['logo_url'] ?? '/media-deidea/logo.svg'));
+$hLogo = trim((string)($hc['logo_url'] ?? '/media-deidea/logo1.png'));
 $pageTitle = $pageTitle ?? (string)($hc['site_title'] ?? 'De-iDEA Labs | [B.E.A.D]');
 $pageDescription = $pageDescription ?? (string)($hc['intro_description'] ?? 'De-iDEA Labs Ltd | [B.E.A.D] is an emergent architectural and design practice based between London and Haifa.');
 $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M17.045 9.25h-2.329l-3.64-4.096Q11.73 4.579 12.378 4zM4.663 10.768v1.738h12.586l-6.965 6.191q.578.65 1.152 1.303l7.291-6.482c.264-.236.447-.484.54-.756.096-.279.083-.54.026-.77a1.6 1.6 0 0 0-.48-.815c-.263-.236-.614-.383-1.043-.408H4.663" clip-rule="evenodd"/></svg>';
@@ -14,15 +14,17 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
     <title><?= htmlspecialchars($pageTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon-32x32.png" type="image/png">
-    <link rel="icon" href="/favicon-16x16.png" type="image/png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="apple-touch-icon" href="/media-deidea/logo1.png">
     <link rel="stylesheet" href="/typekit/fbk4ivn.css">
     <link rel="stylesheet" href="/typekit/xak8gpm.css">
+    <link rel="stylesheet" href="/fonts/fonts.css">
     <link rel="stylesheet" href="/css/style.css">
     <style>
-        body{margin:0;background:#09090B;color:#ffffff;font-family:'neue-haas-grotesk-display',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+        html,body,h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select{font-family:'HelveticaNeueLT-Light','HelveticaNeueLT-Roman','Helvetica Neue',Helvetica,Arial,sans-serif !important;}
+        body{margin:0;background:#09090B;color:#ffffff;}
         .site-header{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;background:#09090B;border-bottom:1px solid #27272A;padding:0 2.5rem;display:flex;align-items:center;box-sizing:border-box;}
         .site-header .header-content{width:100%;max-width:1920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
         .site-header .header-logo img{height:31px;width:auto;display:block;}

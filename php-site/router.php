@@ -1,5 +1,14 @@
 <?php
 ini_set('display_errors', '0');
+
+// Security headers — applied to every PHP-rendered response
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: no-referrer-when-downgrade');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+// Content-Security-Policy: restrictive but functional for this site
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: https:; connect-src 'self';");
+
 /**
  * PHP built-in server router for De-iDEA Labs site.
  */
@@ -58,7 +67,7 @@ $key = $cleanPath === '/' ? 'home' : str_replace('/', '__', ltrim($cleanPath, '/
 
 // 2. Serve Next.js RSC payloads for client-side navigation (?_rsc=...)
 if (isset($_GET['_rsc'])) {
-    if (str_starts_with($cleanPath, '/projects/') || $cleanPath === '/about-us' || $cleanPath === '/people' || $cleanPath === '/contact-us' || $cleanPath === '/news-events' || $cleanPath === '/awards' || $cleanPath === '/conferences' || $cleanPath === '/publications' || $cleanPath === '/privacy-policy' || $cleanPath === '/terms-of-use' || str_starts_with($cleanPath, '/media-hub/news/') || str_starts_with($cleanPath, '/media-hub/events/')) {
+    if (str_starts_with($cleanPath, '/projects/') || $cleanPath === '/about-us' || $cleanPath === '/people' || str_starts_with($cleanPath, '/people/') || $cleanPath === '/contact-us' || $cleanPath === '/news-events' || $cleanPath === '/awards' || $cleanPath === '/conferences' || $cleanPath === '/publications' || $cleanPath === '/privacy-policy' || $cleanPath === '/terms-of-use' || str_starts_with($cleanPath, '/media-hub/news/') || str_starts_with($cleanPath, '/media-hub/events/')) {
         http_response_code(404);
         return true;
     }
@@ -112,9 +121,21 @@ if ($cleanPath === '/people' && is_file(__DIR__ . '/pages/people.php')) {
     return true;
 }
 
+if (str_starts_with($cleanPath, '/people/') && is_file(__DIR__ . '/pages/person-detail.php')) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/person-detail.php';
+    return true;
+}
+
 if ($cleanPath === '/contact-us' && is_file(__DIR__ . '/pages/contact.php')) {
     header('Cache-Control: no-store, no-cache, must-revalidate');
     require __DIR__ . '/pages/contact.php';
+    return true;
+}
+
+if ($cleanPath === '/disciplines' && is_file(__DIR__ . '/pages/disciplines.php')) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    require __DIR__ . '/pages/disciplines.php';
     return true;
 }
 

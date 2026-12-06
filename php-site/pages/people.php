@@ -1,190 +1,87 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../includes/overrides.php';
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../src/autoload.php';
+
+use Deidea\Repository\TeamRepository;
+
 $c = get_site_content();
-$team = [];
-try {
-    $pdo = get_db();
-    $rows = $pdo->query('SELECT full_name AS name, role_title AS role, short_bio AS bio, headshot_url AS image, credentials FROM team_members WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
-    if (is_array($rows)) {
-        $team = $rows;
-    }
-} catch (Throwable $e) {
-    $team = json_decode((string)file_get_contents(__DIR__ . '/../data/deidea_team.json'), true);
-    if (!is_array($team)) {
-        $team = [];
-    }
-}
-$logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo.svg'));
-$heroImg = '/media-deidea/projects/3766910fd9.jpg';
+$teamRepo = new TeamRepository();
+$grouped = $teamRepo->groupByLeadership();
+$leadership = $grouped['leadership'];
+$members = $grouped['members'];
+
+// Merge all members for a flat list when needed
+$allMembers = array_merge($leadership, $members);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>People | <?= htmlspecialchars($c['site_title']) ?></title>
-    <link rel="icon" href="/media-deidea/logo.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon-32x32.png" type="image/png">
-    <link rel="icon" href="/favicon-16x16.png" type="image/png">
-    <link rel="stylesheet" href="/typekit/fbk4ivn.css">
-    <link rel="stylesheet" href="/typekit/xak8gpm.css">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { background: #09090B; color: #ffffff; margin: 0; font-family: 'neue-haas-grotesk-display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        main.page-main { display: block; position: relative; width: 100%; background: #09090B; }
-        header.show-nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 50; padding: 0 2.5rem; background: #09090B; border-bottom: 1px solid #27272A; display: flex; align-items: center; }
-        header.show-nav .header-content { width: 100%; max-width: 1920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        header.show-nav .header-logo { display: flex; align-items: center; text-decoration: none; }
-        header.show-nav .header-logo img { height: 34px; width: auto; max-width: none; object-fit: contain; }
-        header.show-nav .header-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
-        header.show-nav .header-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; }
-        header.show-nav .header-nav a:hover { color: #ffffff; }
-        header.show-nav .button-nav-search { color: #ffffff; display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem; }
-        .people-hero {
-            position: relative;
-            min-height: 58vh;
-            display: flex;
-            align-items: flex-end;
-            padding: 7rem 2.5rem 3.5rem;
-            background: #0a0a0a;
-            color: #ffffff;
-            overflow: hidden;
-        }
-        .people-hero-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.48;
-        }
-        .people-hero-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 1920px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        .people-section {
-            max-width: 1920px;
-            margin: 0 auto;
-            padding: 4rem 2.5rem 5rem;
-        }
-        .people-intro {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        }
-        .people-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2.5rem 1.5rem;
-        }
-        .person-card {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
-        .person-photo-wrap {
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            background: #f0f0ee;
-        }
-        .person-photo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .person-card:hover .person-photo-wrap img {
-            transform: scale(1.03);
-        }
-        .person-name {
-            font-size: 1.25rem;
-            line-height: 1.25;
-            letter-spacing: -0.02em;
-            color: #111;
-        }
-        .person-role {
-            font-size: 0.9rem;
-            color: #666;
-        }
-        .deidea-footer {
-            background: #0a0a0a;
-            color: #fff;
-            padding: 3.5rem 2.5rem 2rem;
-        }
-        .deidea-footer-inner {
-            max-width: 1920px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .deidea-footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.9rem;
-        }
-        .deidea-footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; }
-        .deidea-footer-links a:hover { color: #fff; }
-        .deidea-footer-copy {
-            max-width: 1920px;
-            margin: 2rem auto 0;
-            padding-top: 1.25rem;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.55);
-        }
-    </style>
+    <title>People | <?= htmlspecialchars((string)($c['site_title'] ?? 'De-iDEA Labs | [B.E.A.D]')) ?></title>
+    <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="dark-page">
 <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
-<main class="page-main" id="main-content">
-    <section class="people-hero">
-        <img src="<?= htmlspecialchars($heroImg) ?>" alt="De-iDEA Labs Team" class="people-hero-bg">
-        <div class="people-hero-inner">
-            <p class="text font-primary text-p-sm" style="opacity:0.75; margin-bottom:0.75rem;">People</p>
-            <h1 class="text font-primary text-display-lg">De-iDEA Labs Team</h1>
-        </div>
-    </section>
+<!-- Video Hero -->
+<section class="zha-people-hero" style="position:relative;width:100%;height:100vh;min-height:540px;overflow:hidden;background:#000;">
+    <video autoplay muted loop playsinline poster="/media-deidea/about-card.jpg"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <source src="/media-deidea/hero-video.mp4" type="video/mp4">
+    </video>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,#000 0%,rgba(0,0,0,0.35) 38%,rgba(0,0,0,0.1) 100%);pointer-events:none;z-index:1;"></div>
+    <h1 class="zha-people-hero-title" style="position:absolute;left:clamp(1.25rem,3vw,2.5rem);bottom:clamp(2rem,5vh,3.5rem);z-index:2;margin:0;font-size:clamp(3.25rem,6.2vw,5.5rem);font-weight:400;line-height:1;letter-spacing:-0.03em;color:#fff;">People</h1>
+</section>
 
-    <section class="people-section">
-        <div class="people-intro">
-            <div>
-                <h2 class="text font-primary text-h1">London &amp; Haifa Cloud-Based Practice</h2>
-                <p class="text font-primary text-p" style="margin-top:0.75rem; max-width:680px; color:#444;">
-                    Established by Dr. Abed E. Badran in 2012, our interdisciplinary team of architects, urban designers, structural engineers, industrial designers, and software engineers collaborates globally.
-                </p>
-            </div>
-            <span class="text font-primary text-p-sm" style="color:#666;"><?= count($team) ?> Team Members</span>
-        </div>
-
-        <div class="people-grid">
-            <?php foreach ($team as $member): ?>
-                <article class="person-card">
-                    <div class="person-photo-wrap">
-                        <img src="<?= htmlspecialchars((string)$member['image']) ?>" alt="<?= htmlspecialchars((string)$member['name']) ?>" loading="lazy">
+<main class="zha-people-main" id="main-content" style="padding:3.5rem clamp(1.25rem,3vw,2.5rem) 5rem;max-width:1920px;background:#000;">
+    <?php if (!empty($allMembers)): ?>
+    <section class="zha-people-section" style="margin-bottom:4.5rem;">
+        <h1 class="zha-people-heading" style="font-size:clamp(1.75rem,2.4vw,2.35rem);font-weight:400;letter-spacing:-0.02em;color:#fff;margin:0 0 1.5rem;">Team</h1>
+        <div class="zha-people-grid" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #27272a;border-left:1px solid #27272a;">
+            <?php foreach ($allMembers as $member):
+                $name = trim((string)($member['name'] ?? ''));
+                $role = trim((string)($member['role'] ?? ''));
+                $bio = trim((string)($member['full_bio'] ?? $member['bio'] ?? ''));
+                $img = trim((string)($member['image'] ?? '/media-deidea/people/51551fd23c.jpg'));
+                $slug = trim((string)($member['slug'] ?? preg_replace('/[^a-z0-9]+/', '-', strtolower($name))), '-');
+                if ($name === '') continue;
+            ?>
+                <a href="/people/<?= htmlspecialchars($slug) ?>" class="zha-person-card"
+                   data-name="<?= htmlspecialchars($name) ?>"
+                   data-role="<?= htmlspecialchars($role) ?>"
+                   data-bio="<?= htmlspecialchars($bio) ?>"
+                   data-img="<?= htmlspecialchars($img) ?>"
+                   style="background:#000;border:none;border-right:1px solid #27272a;border-bottom:1px solid #27272a;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;text-decoration:none;padding:0;color:inherit;transition:background var(--duration-fast);">
+                    <div class="zha-person-photo" style="padding:1.25rem 1.25rem 0;width:100%;">
+                        <div class="zha-person-photo-inner" style="width:100%;aspect-ratio:4/5;overflow:hidden;background:#141416;">
+                            <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($name) ?>" loading="lazy"
+                                 style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(100%) contrast(1.06);transition:transform var(--duration-med) ease;">
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="text font-primary person-name"><?= htmlspecialchars((string)$member['name']) ?></h3>
-                        <p class="text font-primary person-role"><?= htmlspecialchars((string)$member['role']) ?></p>
+                    <div class="zha-person-meta" style="display:flex;align-items:flex-end;justify-content:space-between;gap:0.75rem;padding:1.1rem 1rem 1.25rem;">
+                        <?php
+                            $parts = preg_split('/\s+/', $name);
+                            $last = count($parts) > 1 ? array_pop($parts) : '';
+                            $first = implode(' ', $parts);
+                        ?>
+                        <div>
+                            <p class="zha-person-name" style="margin:0;font-size:1rem;font-weight:400;line-height:1.25;color:#fff;"><?= htmlspecialchars($first) ?><?php if ($last !== ''): ?><br><?= htmlspecialchars($last) ?><?php endif; ?></p>
+                            <?php if ($role !== ''): ?>
+                                <p class="zha-person-role" style="margin:0.35rem 0 0;font-size:0.78rem;line-height:1.35;color:#a1a1aa;"><?php echo htmlspecialchars($role); ?></p>
+                            <?php endif; ?>
+                        </div>
+                        <svg class="zha-person-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"
+                             style="color:#fff;width:20px;height:20px;transition:transform var(--duration-fast);">
+                            <path fill="currentColor" fill-rule="evenodd" d="M17.045 9.25h-2.329l-3.64-4.096Q11.73 4.579 12.378 4zM4.663 10.768v1.738h12.586l-6.965 6.191q.578.65 1.152 1.303l7.291-6.482c.264-.236.447-.484.54-.756.096-.279.083-.54.026-.77a1.6 1.6 0 0 0-.48-.815c-.263-.236-.614-.383-1.043-.408H4.663" clip-rule="evenodd"/>
+                        </svg>
                     </div>
-                </article>
+                </a>
             <?php endforeach; ?>
         </div>
     </section>
+    <?php endif; ?>
 </main>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
