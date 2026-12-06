@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/../includes/overrides.php';
 $c = get_site_content();
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo1.png'));
@@ -24,7 +24,6 @@ if (!$article && !empty($items)) {
 }
 
 $title = trim((string)($article['title'] ?? 'De-iDEA Labs Dispatch'));
-$date = trim((string)($article['date'] ?? ''));
 $catName = trim((string)($article['categories'][0]['name'] ?? 'News & Events'));
 $content = trim((string)($article['content'] ?? $article['excerpt'] ?? ''));
 $content = preg_replace('/<[^>]*>?/u', ' ', $content);
@@ -51,16 +50,28 @@ $related = array_values(array_filter($items, static function ($it) use ($article
     <title><?= htmlspecialchars($title) ?> | <?= htmlspecialchars($c['site_title']) ?></title>
     <link rel="icon" href="/media-deidea/logo1.png" type="image/png">
     <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --fg-light: #ffffff;
+            --fg-muted: #A1A1AA;
+            --border-light: #27272A;
+            --border-medium: #3F3F46;
+        }
+        html, body, article, section {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        h1, h2, h3, .text-h1 { color: #ffffff !important; }
+    </style>
 </head>
 <body class="dark-page">
 <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
 <article>
     <header class="article-hero section-pad container" style="border-bottom:1px solid var(--border-light);padding-top:calc(var(--header-height) + 2rem);">
-        <a class="btn-link" href="/news-events" style="margin-bottom:1.75rem;color:var(--fg-muted);border-color:var(--border-medium);">&larr; Back to Media Hub</a>
+
         <div class="meta-row" style="display:flex;align-items:center;gap:1rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:1.1rem;">
             <span class="cat-tag" style="padding:0.22rem 0.55rem;border:1px solid var(--border-light);color:var(--fg-light);font-size:0.68rem;"><?= htmlspecialchars($catName) ?></span>
-            <?php if ($date !== ''): ?><span><?= htmlspecialchars($date) ?></span><?php endif; ?>
         </div>
         <h1 class="text-h1" style="font-size:clamp(2rem,4.4vw,3.6rem);font-weight:400;line-height:1.08;letter-spacing:-0.02em;max-width:960px;"><?= htmlspecialchars($title) ?></h1>
     </header>
@@ -89,7 +100,6 @@ $related = array_values(array_filter($items, static function ($it) use ($article
                 <div class="card-content">
                     <div class="meta-row" style="display:flex;align-items:center;gap:1rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:0.5rem;">
                         <span class="cat-tag" style="padding:0.2rem 0.5rem;border:1px solid var(--border-light);color:var(--fg-light);font-size:0.68rem;"><?= htmlspecialchars((string)($rel['categories'][0]['name'] ?? 'News')) ?></span>
-                        <?php if (!empty($rel['date'])): ?><span><?= htmlspecialchars((string)$rel['date']) ?></span><?php endif; ?>
                     </div>
                     <h3 class="text-p-sm" style="font-size:1.05rem;font-weight:400;line-height:1.3;color:var(--fg-light);margin:0;"><?= htmlspecialchars((string)$rel['title']) ?></h3>
                 </div>

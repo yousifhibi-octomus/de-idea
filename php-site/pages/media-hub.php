@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/../src/autoload.php';
 require_once __DIR__ . '/../includes/overrides.php';
 
@@ -6,14 +6,6 @@ use Deidea\Database\Connection;
 use Deidea\Repository\JsonFallbackReader;
 
 $c = get_site_content();
-
-$categories = [
-    ['slug' => 'all', 'name' => 'All', 'href' => '/media-hub'],
-    ['slug' => 'news-events', 'name' => 'News & Events', 'href' => '/news-events'],
-    ['slug' => 'conferences', 'name' => 'Conferences', 'href' => '/conferences'],
-    ['slug' => 'publications', 'name' => 'Publications', 'href' => '/publications'],
-    ['slug' => 'awards', 'name' => 'Awards', 'href' => '/awards'],
-];
 
 $currentCategory = strtolower(trim((string)($_GET['category'] ?? 'all')));
 if ($currentCategory === 'publication') {
@@ -28,6 +20,10 @@ $headingMap = [
     'awards' => 'Awards',
 ];
 $pageHeading = $headingMap[$currentCategory] ?? 'Media Hub';
+$mediaHubHeroImage = trim((string)($c['media_hub_hero_image'] ?? '/media-deidea/projects/a905fa9f64.jpg'));
+if ($mediaHubHeroImage === '') {
+    $mediaHubHeroImage = '/media-deidea/projects/a905fa9f64.jpg';
+}
 
 $items = [];
 try {
@@ -71,8 +67,8 @@ try {
 $fallbackImages = [
     '/media-deidea/projects/a905fa9f64.jpg',
     '/media-deidea/projects/943383347b.jpg',
-    '/media-deidea/projects/44ee74dd55.jpg',
-    '/media-deidea/projects/08088235ee.jpg',
+    '/media-deidea/news/IMG_2571.jpg',
+    '/media-deidea/news/IMG_4901.jpg',
 ];
 
 $filtered = [];
@@ -117,34 +113,32 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
             background: #000000;
             min-height: 80vh;
         }
-        .zha-media-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
-            border-top: 1px solid #27272A;
-            border-bottom: 1px solid #27272A;
-            background: #000000;
+        .article-hero.media-hub-hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: #09090B;
         }
-        .zha-media-filter-btn {
-            padding: 0.5rem 1.05rem;
-            border: 1px solid #27272A;
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: #A1A1AA;
-            background: transparent;
-            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        .media-hub-hero::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 58%, rgba(0,0,0,0.2) 100%);
+            content: "";
+            pointer-events: none;
         }
-        .zha-media-filter-btn:hover {
-            border-color: #71717A;
-            color: #FFFFFF;
+        .media-hub-hero-image {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
         }
-        .zha-media-filter-btn.is-active {
-            background: #FFFFFF;
-            color: #000000;
-            border-color: #FFFFFF;
+        .media-hub-hero .card-article-hero {
+            position: relative;
+            z-index: 2;
         }
         .zha-media-grid-wrap {
             padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
@@ -192,7 +186,8 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
 
 <div class="stack flex flex-col items-start text-left page-wrapper">
 <main class="page-main" id="main-content">
-    <section class="box module pt-0 pb-0 article-hero no-image" style="opacity: 1;">
+    <section class="box module pt-0 pb-0 article-hero media-hub-hero" style="opacity: 1;">
+        <img class="media-hub-hero-image" src="<?= htmlspecialchars($mediaHubHeroImage, ENT_QUOTES, 'UTF-8') ?>" alt="" aria-hidden="true">
         <div class="grid card card-article-hero">
             <div class="stack flex flex-col items-start text-left content-block content-block-articleHero card-content">
                 <div class="stack flex flex-row items-start pre-content">
@@ -205,15 +200,6 @@ $arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24
             </div>
         </div>
     </section>
-
-    <nav class="zha-media-filters" aria-label="Category filters">
-        <?php foreach ($categories as $cat): ?>
-            <a href="<?= htmlspecialchars($cat['href']) ?>"
-               class="zha-media-filter-btn <?= $cat['slug'] === $currentCategory ? 'is-active' : '' ?>">
-                <?= htmlspecialchars($cat['name']) ?>
-            </a>
-        <?php endforeach; ?>
-    </nav>
 
     <section class="zha-media-grid-wrap">
         <div class="box flex flex-initial shrink-0 listing-grid-content" style="opacity: 1;">

@@ -160,8 +160,37 @@ assertTrue(
     && strpos($awardsPageHtml, 'Awards') !== false
     && strpos($awardsPageHtml, 'No items are available in this category yet.') !== false
     && strpos($awardsPageHtml, 'Now Hiring!') === false
+    && strpos($awardsPageHtml, 'media-hub-hero-image') !== false
     && strpos($awardsPageHtml, 'zha-media-filters') === false,
-    'Awards route renders without unrelated media or category filters'
+    'Media page uses a background hero image without unrelated media or category filters'
+);
+$mediaDetailSource = (string)file_get_contents(__DIR__ . '/../pages/media-detail.php');
+assertTrue(
+    strpos($mediaDetailSource, '<a class="btn-link" href="/news-events"') === false
+    && strpos($mediaDetailSource, 'Back to Media Hub') === false,
+    'Media detail pages omit the Back to Media Hub link'
+);
+$originalMediaDetailRequestUri = $_SERVER['REQUEST_URI'] ?? null;
+$_SERVER['REQUEST_URI'] = '/media-hub/news/now-hiring';
+$mediaDetailHtml = '';
+$mediaDetailError = null;
+ob_start();
+try {
+    require __DIR__ . '/../pages/media-detail.php';
+    $mediaDetailHtml = (string)ob_get_contents();
+} catch (Throwable $e) {
+    $mediaDetailError = $e;
+} finally {
+    ob_end_clean();
+    if ($originalMediaDetailRequestUri === null) {
+        unset($_SERVER['REQUEST_URI']);
+    } else {
+        $_SERVER['REQUEST_URI'] = $originalMediaDetailRequestUri;
+    }
+}
+assertTrue(
+    $mediaDetailError === null && preg_match('/\b20\d{2}-\d{2}-\d{2}\b/', $mediaDetailHtml) !== 1,
+    'Media detail pages hide publication dates'
 );
 
 $filteredArch = (new ProjectRepository($sqliteFallbackPdo))->findAllByFilters(['expertise' => 'Architecture']);
