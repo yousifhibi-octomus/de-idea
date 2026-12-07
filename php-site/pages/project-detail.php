@@ -140,6 +140,10 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
                     </div>
                 <?php endforeach; ?>
             </div>
+            <button type="button" class="carousel-prev-circle" id="prevSlideBtn" aria-label="Previous slide"
+                style="position:absolute;left:clamp(1.25rem,4vw,3.5rem);top:50%;transform:translateY(-50%);z-index:10;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,0.65);background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;line-height:1;font-size:1.25rem;color:#fff;transition:background var(--duration-fast),color var(--duration-fast);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 5 12 12 19"></polyline></svg>
+            </button>
             <button type="button" class="carousel-next-circle" id="nextSlideBtn" aria-label="Next slide"
                 style="position:absolute;right:clamp(1.25rem,4vw,3.5rem);top:50%;transform:translateY(-50%);z-index:10;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,0.65);background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;line-height:1;font-size:1.25rem;color:#fff;transition:background var(--duration-fast),color var(--duration-fast);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -149,8 +153,8 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
             <div class="slide-numbers" id="slideNumbers" style="display:flex;flex-wrap:wrap;gap:1.35rem;font-size:0.82rem;letter-spacing:0.04em;">
                 <?php foreach ($gallery as $idx => $_): ?>
                     <button type="button" class="slide-num-btn <?= $idx === 0 ? 'active' : '' ?>" data-slide="<?= $idx ?>"
-                        style="color:<?= $idx === 0 ? '#fff' : 'rgba(255,255,255,0.38)' ?>;cursor:pointer;background:none;border:none;font:inherit;font-size:0.82rem;letter-spacing:0.04em;transition:color var(--duration-fast);"
-                        onmouseover="this.style.color='#fff'" onmouseout="this.style.color=<?= $idx === 0 ? "'#fff'" : "'rgba(255,255,255,0.38)'" ?>">
+                        aria-current="<?= $idx === 0 ? 'true' : 'false' ?>"
+                        style="color:<?= $idx === 0 ? '#fff' : 'rgba(255,255,255,0.38)' ?>;cursor:pointer;background:none;border:none;font:inherit;font-size:0.82rem;letter-spacing:0.04em;transition:color var(--duration-fast);">
                         <?= str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) ?>
                     </button>
                 <?php endforeach; ?>
@@ -198,30 +202,13 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
     </section>
 </main>
 
-<!-- Floating Bottom Pill Bar -->
-<div class="pill-drawer" id="pillDrawer" aria-hidden="true"
-     style="position:fixed;bottom:5.2rem;left:50%;transform:translateX(-50%);width:min(92vw,680px);background:rgba(14,14,14,0.96);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.16);border-radius:6px;padding:1.75rem;z-index:95;display:none;">
-    <div class="pill-drawer-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.65rem;border-bottom:1px solid rgba(255,255,255,0.12);">
-        <span class="pill-drawer-title" id="pillDrawerTitle" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.65);">Key Facts</span>
-        <button type="button" onclick="document.getElementById('pillDrawer').classList.remove('open')" aria-label="Close drawer"
-            style="font-size:1.25rem;line-height:1;color:var(--fg-muted);cursor:pointer;background:none;border:none;">&times;</button>
-    </div>
-    <div class="pill-drawer-body" id="pillDrawerBody" style="font-size:0.96rem;line-height:1.6;color:rgba(255,255,255,0.88);"></div>
-</div>
-
-<div class="floating-pills" style="position:fixed;bottom:1.35rem;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 2rem;padding:0.85rem 2rem;background:rgba(18,18,18,0.86);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.14);border-radius:6px;">
-    <button type="button" class="pill-btn" data-tab="facts" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">KEY FACTS +</button>
-    <button type="button" class="pill-btn" data-tab="awards" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">AWARDS +</button>
-    <button type="button" class="pill-btn" data-tab="people" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">PEOPLE +</button>
-    <button type="button" class="pill-btn" data-tab="credits" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;background:none;border:none;cursor:pointer;font:inherit;">CREDITS +</button>
-</div>
-
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 
 <script>
 (() => {
     const track = document.getElementById('morpheusTrack');
     const btns = Array.from(document.querySelectorAll('.slide-num-btn'));
+    const prevBtn = document.getElementById('prevSlideBtn');
     const nextBtn = document.getElementById('nextSlideBtn');
     const total = btns.length;
     let current = 0;
@@ -230,13 +217,21 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
         if (!track || total === 0) return;
         current = (idx + total) % total;
         const slide = track.children[current];
-        if (slide) {
-            track.style.transform = `translateX(-${slide.offsetLeft}px)`;
+        const firstSlide = track.children[0];
+        if (slide && firstSlide) {
+            const slideOffset = slide.offsetLeft - firstSlide.offsetLeft;
+            track.style.transform = `translateX(-${slideOffset}px)`;
         }
-        btns.forEach((b, i) => b.classList.toggle('active', i === current));
+        btns.forEach((button, index) => {
+            const isActive = index === current;
+            button.classList.toggle('active', isActive);
+            button.style.color = isActive ? "#fff" : "rgba(255,255,255,0.38)";
+            button.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
     }
 
     btns.forEach(b => b.addEventListener('click', () => goTo(Number(b.dataset.slide || 0))));
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
     nextBtn?.addEventListener('click', () => goTo(current + 1));
 
     // Keyboard nav for carousel
@@ -245,28 +240,6 @@ $otherProjects = array_values(array_filter($projects, fn($p) => (string)$p['titl
         if (e.key === 'ArrowLeft') goTo(current - 1);
     });
 
-    const drawer = document.getElementById('pillDrawer');
-    const drawerTitle = document.getElementById('pillDrawerTitle');
-    const drawerBody = document.getElementById('pillDrawerBody');
-    const contentMap = {
-        facts: <?= json_encode("Discipline: {$meta[0]} · Location: {$meta[1]} · Year: {$meta[2]} · Practice: De-iDEA Labs Ltd | [B.E.A.D]") ?>,
-        awards: <?= json_encode("De-iDEA Labs Ltd | [B.E.A.D] — recognised internationally for architectural, urban, structural, and computational design excellence.") ?>,
-        people: <?= json_encode($teamText) ?>,
-        credits: <?= json_encode("Architecture & Design: De-iDEA Labs Ltd | [B.E.A.D] · Principal: Dr. Abed E. Badran · Offices: London & Haifa") ?>
-    };
-
-    document.querySelectorAll('.pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (!drawer || !drawerTitle || !drawerBody) return;
-            const key = btn.dataset.tab;
-            const isSame = drawer.classList.contains('open') && drawer.dataset.active === key;
-            if (isSame) { drawer.classList.remove('open'); return; }
-            drawer.dataset.active = key;
-            drawerTitle.textContent = btn.textContent.replace('+', '').trim();
-            drawerBody.textContent = contentMap[key] || '';
-            drawer.classList.add('open');
-        });
-    });
 })();
 </script>
 </body>

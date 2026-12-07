@@ -22,9 +22,31 @@
     },
     "projects": [
         {
+            "title": "Ibillin Theatre",
+            "slug": "ibillin-theatre",
+            "category": "Culture",
+            "construction_status": "Planning",
+            "location": "Ibillin",
+            "year": "2016",
+            "notes": "",
+            "image": "/media-deidea/projects/ibillin-theatre-cover-09517d60.jpg",
+            "gallery": [
+                "/media-deidea/projects/ibillin-theatre-gal-0dc19ce6.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-b44ebcac.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-eefa2dc5.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-73a502a2.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-bdbf69cb.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-cde3b9f1.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-bc48e426.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-e011dab2.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-7bf67cd6.jpg",
+                "/media-deidea/projects/ibillin-theatre-gal-7fdb6b91.jpg"
+            ]
+        },
+        {
             "title": "Tamra Mini-Mall",
             "slug": "tamra-mini-mall",
-            "category": "Retail",
+            "category": "Retail/ Restaurants",
             "location": "Tamra",
             "year": "2024",
             "notes": "Guided by the philosophy that \"spaces of commerce are spaces of social interaction,\" Tamra Mini-Mall reimagines the neighborhood retail center as a vibrant civic gathering hub. Wrapped in a sculptural, faceted white structural exoskeleton over expansive glass curtain walls, the building creates dynamic, multi-level terraces, shaded walkways, and open courtyards that invite community life throughout the day and into the evening.",
@@ -37,12 +59,13 @@
                 "/media-deidea/projects/tamra-mini-mall-gal-0ec04bac.jpg",
                 "/media-deidea/projects/tamra-mini-mall-gal-905441c2.jpg",
                 "/media-deidea/projects/tamra-mini-mall-gal-30daaf98.jpg"
-            ]
+            ],
+            "construction_status": "Complete"
         },
         {
             "title": "The Pedagogical Centre of Tamra",
             "slug": "the-pedagogical-centre-of-tamra",
-            "category": "Civic",
+            "category": "Education",
             "location": "Tamra",
             "year": "2024",
             "notes": "Conceived as an architectural manifesto of \"presencing,\" The Tectonic Drift serves as the Pedagogical Centre of Tamra—a civic and educational landmark designed to counter cultural erasure, negligence, and \"absencing.\" Rather than sitting passively on the site, the building emerges like a geological shift from the terrain of the Galilee, anchoring collective memory, learning, and public life in bold, enduring form. Through expressive massing, grounded materiality, and civic openness, the project celebrates architecture as an active cultural force—a raised monument to presence, knowledge, and continuity.",
@@ -62,12 +85,13 @@
                 "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-1f4510a6.jpg",
                 "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-0977352e.jpg",
                 "/media-deidea/projects/the-pedagogical-centre-of-tamra-gal-fe14f9e9.jpg"
-            ]
+            ],
+            "construction_status": "Complete"
         },
         {
             "title": "zero-energy mixed-use housing",
             "slug": "zero-energy-mixed-use-housing",
-            "category": "Urban",
+            "category": "Residential",
             "location": "",
             "year": "2026",
             "notes": "",
@@ -80,12 +104,13 @@
                 "/media-deidea/projects/zero-energy-mixed-use-housing-gal-e61121ac.jpg",
                 "/media-deidea/projects/zero-energy-mixed-use-housing-gal-155fa638.jpg",
                 "/media-deidea/projects/zero-energy-mixed-use-housing-gal-d940a587.jpg"
-            ]
+            ],
+            "construction_status": "Complete"
         },
         {
             "title": "Sakhnen Urban Renewal",
             "slug": "sakhnen-urban-renewal",
-            "category": "Urban",
+            "category": "Urban Design/ Master Planning",
             "location": "Sakhnen",
             "year": "2026",
             "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
@@ -94,35 +119,8 @@
                 "/media-deidea/projects/sakhnen-urban-renewal-gal-2f73d1bf.jpg",
                 "/media-deidea/projects/sakhnen-urban-renewal-gal-8ead43da.jpg",
                 "/media-deidea/projects/sakhnen-urban-renewal-gal-d75b7e28.jpg"
-            ]
-        },
-        {
-            "title": "Sakhnen Urban Renewal",
-            "slug": "sakhnen-urban-renewal",
-            "category": "Urban",
-            "location": "Sakhnen",
-            "year": "2026",
-            "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
-            "image": "/media-deidea/projects/sakhnen-urban-renewal-cover-4a08ff86.jpg",
-            "gallery": [
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-453acb74.jpg",
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-7a03d3e9.jpg",
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-4bbb84d4.jpg"
-            ]
-        },
-        {
-            "title": "Sakhnen Urban Renewal",
-            "slug": "sakhnen-urban-renewal",
-            "category": "Urban",
-            "location": "Sakhnen",
-            "year": "2026",
-            "notes": "A multi-story mixed-use architectural visualization combining stone and textured masonry cladding with dark structural framing, expansive glazing, and recessed balconies/terraces. The ground level features active retail and café frontages (\"Espresso / Le Café\") alongside pedestrian walkways, street greenery, and reflective wet paving, presented across shifting daylight, dusk, rainy evening, and monochrome moods.",
-            "image": "/media-deidea/projects/sakhnen-urban-renewal-cover-0f25d414.jpg",
-            "gallery": [
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-7119beda.jpg",
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-8674818f.jpg",
-                "/media-deidea/projects/sakhnen-urban-renewal-gal-e8d334a6.jpg"
-            ]
+            ],
+            "construction_status": "Complete"
         },
         {
             "title": "R. Housing",
@@ -141,7 +139,7 @@
         {
             "title": "MazrAa library",
             "slug": "mazraa-library",
-            "category": "Cultural",
+            "category": "Education",
             "location": "Mazra'a Village",
             "year": "2017",
             "notes": "Civic & Cultural Work in Mazra'a: Public listings for De-iDEA Labs document civic and institutional projects in Mazra'a—including Mazra'a Village Hall (a ~1,500 m² civic-cultural village hall concept designed around 2016 for the Mazra'a Council, envisioned with multi-purpose community spaces alongside an elderly club, youth club, gallery, and roof cafeteria) as well as references to a Mazra'a Civic Complex and educational projects such as Mazra'a Intermediate School and Mazra'a Eastern Kindergartens.\r\n\r\nSpecific Library Details: Publicly indexed architectural listings and search results do not provide detailed specifications, floor plans, square footage, or completion status for a standalone \"MazrAa library\" component matching the exact caption you pasted—those details appear to come from a recent social media post or internal project presentation rather than a published case study.\r\n\r\nDesign Practice & Leadership: De-iDEA Labs ([B.E.A.D]) is an architectural and design practice founded by Dr. Abed E. Badran (working across architecture, structural engineering, urban/industrial design, and computational/software tools).",
@@ -161,12 +159,13 @@
                 "/media-deidea/projects/mazraa-library-gal-927e2a91.jpg",
                 "/media-deidea/projects/mazraa-library-gal-8dc9c6a4.jpg",
                 "/media-deidea/projects/mazraa-library-gal-3ff9cb99.jpg"
-            ]
+            ],
+            "construction_status": "Complete"
         },
         {
             "slug": "kufr-manda-intermediate-school",
             "title": "Kufr-Manda Intermediate School",
-            "category": "Architecture",
+            "category": "Education",
             "expertise": "Architecture",
             "typology": "Architecture",
             "construction_status": "Complete",
@@ -198,7 +197,7 @@
         {
             "slug": "mazraa-intermediate-school",
             "title": "Mazr’Aa Intermediate School",
-            "category": "Architecture",
+            "category": "Education",
             "expertise": "Architecture",
             "typology": "Architecture",
             "construction_status": "Complete",
@@ -225,7 +224,7 @@
         {
             "slug": "the-centre-for-pedagogical-development",
             "title": "The Centre for Pedagogy",
-            "category": "Architecture",
+            "category": "Education",
             "expertise": "Architecture",
             "typology": "Architecture",
             "construction_status": "Complete",
@@ -252,7 +251,7 @@
         {
             "slug": "mazraa-village-hall-2",
             "title": "Mazra’a Village Hall",
-            "category": "Architecture",
+            "category": "Governance",
             "expertise": "Architecture",
             "typology": "Architecture",
             "construction_status": "Complete",
@@ -279,7 +278,7 @@
         {
             "slug": "mazraa-industrial-park",
             "title": "Mazr’Aa Industrial Park",
-            "category": "Urban Design",
+            "category": "Landscape",
             "expertise": "Urban Design",
             "typology": "Urban Design",
             "construction_status": "Complete",
@@ -309,7 +308,7 @@
         {
             "slug": "baqa-elgharbia-city-plan",
             "title": "Baqa-Elgharbia City Plan",
-            "category": "Urban Design",
+            "category": "Urban Design/ Master Planning",
             "expertise": "Urban Design",
             "typology": "Urban Design",
             "construction_status": "Complete",
@@ -332,7 +331,7 @@
         {
             "slug": "jatt-town-plan",
             "title": "Jatt Town Plan",
-            "category": "Urban Design",
+            "category": "Landscape",
             "expertise": "Urban Design",
             "typology": "Urban Design",
             "construction_status": "Complete",
@@ -356,7 +355,7 @@
         {
             "slug": "rameh-urban-designconservation",
             "title": "Rameh Urban Design/Conservation",
-            "category": "Urban Design",
+            "category": "Urban Design/ Master Planning",
             "expertise": "Urban Design",
             "typology": "Urban Design",
             "construction_status": "Complete",
@@ -580,7 +579,7 @@
         {
             "slug": "expo-of-galilee",
             "title": "Expo of Galilee",
-            "category": "Retail",
+            "category": "Exhibitions",
             "expertise": "Interior",
             "typology": "Retail",
             "construction_status": "Complete",
@@ -591,7 +590,11 @@
             "project_date": "2012–2026",
             "image": "/media-deidea/projects/e7310fa755.jpg",
             "description": "Design Team: Abed E. Badran, Jawad Abu Hanna, Ameer Srouji, Maram Husien, Fadi Waked, Obayda Abu Asbeh. Location: Galilee towns- Tamra, Kabul, Shaab, Shafa-Amr, Ibyleen. Total area: 17000 sqm Design : 2015-2016. Program: Green Houses and Exhibition Land to accommodate Eco-Tourism Fairs, Agri-Tourism Fairs, Trade Fairs, Service Fairs, and Happening Fairs, Agri-Tech Fairs . Client: Injaz Centre.\n\nIn collaboration with: Orwa Switatt (Urban Planner) and Faris Jahshan (GIS).",
-            "note": "Design Team: Abed E. Badran, Jawad Abu Hanna, Ameer Srouji, Maram Husien, Fadi Waked, Obayda Abu Asbeh. Location: Galilee towns- Tamra, Kabul, Shaab, Shafa-Amr, Ibyleen. Total area: 17000 sqm Design : 2015-2016. Program: Green Houses and Exhibition Land to accommodate Eco-Tourism Fairs, Agri-Tourism Fairs, Trade Fairs, Service Fairs, and Happening Fairs, Agri-Tech Fairs . Client: Injaz Centre.\n\nIn collaboration with: Orwa Switatt (Urban Planner) and Faris Jahshan (GIS)."
+            "note": "Design Team: Abed E. Badran, Jawad Abu Hanna, Ameer Srouji, Maram Husien, Fadi Waked, Obayda Abu Asbeh. Location: Galilee towns- Tamra, Kabul, Shaab, Shafa-Amr, Ibyleen. Total area: 17000 sqm Design : 2015-2016. Program: Green Houses and Exhibition Land to accommodate Eco-Tourism Fairs, Agri-Tourism Fairs, Trade Fairs, Service Fairs, and Happening Fairs, Agri-Tech Fairs . Client: Injaz Centre.\n\nIn collaboration with: Orwa Switatt (Urban Planner) and Faris Jahshan (GIS).",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": []
         },
         {
             "slug": "zuqaq-restaurant",
@@ -653,9 +656,19 @@
             "city": "Haifa / London",
             "client": "De-iDEA Labs Client",
             "project_date": "2012–2026",
-            "image": "/media-deidea/projects/ff7d21064d.jpg",
+            "image": "/media-deidea/projects/a-a-house-cover-95ba6ffd.jpg",
             "description": "Two-Unit House.  Design: De-iDEA Labs.  Location: KabulVillage.  Total area: 600 sqm  Design : 2016.  Construction: 2017",
-            "note": "Two-Unit House.  Design: De-iDEA Labs.  Location: KabulVillage.  Total area: 600 sqm  Design : 2016.  Construction: 2017"
+            "note": "Two-Unit House.  Design: De-iDEA Labs.  Location: KabulVillage.  Total area: 600 sqm  Design : 2016.  Construction: 2017",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/a-a-house-gal-99cabe04.jpg",
+                "/media-deidea/projects/a-a-house-gal-d4e1d14d.jpg",
+                "/media-deidea/projects/a-a-house-gal-766b949f.jpg",
+                "/media-deidea/projects/a-a-house-gal-ebe6c191.jpg",
+                "/media-deidea/projects/a-a-house-gal-2d3d8972.jpg"
+            ]
         },
         {
             "slug": "bshara-house",
@@ -754,25 +767,9 @@
             "note": "The basic hypothesis of the study was that space is associated with particular sonic characteristics, which can be identified and grouped according to different emergences and designations of the architectural space. The study objective is to present and consolidate the knowledge on criteria related to Soundscape design in architecture.\n\nCritical review of current literature reveals that the field of Soundscape design is far from being consolidated; a lack of interdisciplinary approach that proposes a comprehensive practical methodology of design and a neglect of characterizing Soundscape design criteria, particularly in the Spatio-Temporal design context. \n\nAt the first stage, the study defines and identifies the sound-space characteristics which have been addressed in the theoretical architectural discourse. The method was used is based on analysis and synthesis of the main theoretical tendencies which discuss the 'sound/space' relationship. As a result, 15 characteristics and features of sound-space were identified; Auditory Perception, the Diagram,  Structure of Time, Experience, Sonic Happening, Interaction, Immateriality vs. Materiality, Echolocation, Aesthetics\\Synesthesia, Semiotics, Sense of Place, Association and Memory, Neutrality, Mood, and sonic identity/branding.  The findings show that the more the relationship between space, sound and listeners is complicated in a certain space, the more the space dense and consist of diverse characteristics."
         },
         {
-            "slug": "dahir-el-omar-castle",
-            "title": "Dahir El Omar Castle",
-            "category": "Building Conservation",
-            "expertise": "Architecture",
-            "typology": "Building Conservation",
-            "construction_status": "Complete",
-            "country": "United Kingdom",
-            "region": "Europe",
-            "city": "Haifa / London",
-            "client": "De-iDEA Labs Client",
-            "project_date": "2012–2026",
-            "image": "/media-deidea/projects/141332591f.jpg",
-            "description": "Dahir El Omar Castle — architectural and design project by De-iDEA Labs | [B.E.A.D].",
-            "note": "Dahir El Omar Castle — architectural and design project by De-iDEA Labs | [B.E.A.D]."
-        },
-        {
             "slug": "shafa-amr-castle-phase-2",
-            "title": "Shafa-Amr Castle Renovation (Phase 2)",
-            "category": "Building Conservation",
+            "title": "Shafa-Amr Castle Renovation",
+            "category": "Conservation",
             "expertise": "Conservation",
             "typology": "Building Conservation",
             "construction_status": "Under Construction",
@@ -781,62 +778,30 @@
             "city": "Shafa-Amr",
             "client": "De-iDEA Labs | [B.E.A.D]",
             "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_94bf179f24.jpg",
+            "image": "/media-deidea/projects/shafa-amr-castle-phase-2-cover-8648ed2c.jpg",
             "description": "Second phase of the historical restoration and adaptive renovation of Shafa-Amr Castle, blending heritage masonry with contemporary architectural intervention.",
-            "note": "Second phase of the historical restoration and adaptive renovation of Shafa-Amr Castle, blending heritage masonry with contemporary architectural intervention."
-        },
-        {
-            "slug": "tamra-mini-mall",
-            "title": "Tamra Mini-Mall",
-            "category": "Retail",
-            "expertise": "Architecture",
-            "typology": "Retail",
-            "construction_status": "Design",
-            "country": "Israel",
-            "region": "Middle East",
-            "city": "Tamra",
-            "client": "De-iDEA Labs | [B.E.A.D]",
-            "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_bc9764b442.jpg",
-            "description": "Tamra Mini-Mall — spaces of commerce designed as spaces of social interaction and contemporary urban gathering.",
-            "note": "Tamra Mini-Mall — spaces of commerce designed as spaces of social interaction and contemporary urban gathering."
-        },
-        {
-            "slug": "mazraa-library",
-            "title": "Mazr'Aa Library",
-            "category": "Education",
-            "expertise": "Interior",
-            "typology": "Education",
-            "construction_status": "Complete",
-            "country": "Israel",
-            "region": "Middle East",
-            "city": "Mazra'a",
-            "client": "De-iDEA Labs | [B.E.A.D]",
-            "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_23107fcc2e.jpg",
-            "description": "Mazr'Aa Library — an architectural sanctuary for the mind, where every corner invites exploration and community learning.",
-            "note": "Mazr'Aa Library — an architectural sanctuary for the mind, where every corner invites exploration and community learning."
-        },
-        {
-            "slug": "r-housing-six-unit-residential",
-            "title": "R. Housing (Six-Unit Residential)",
-            "category": "Residential",
-            "expertise": "Architecture",
-            "typology": "Residential",
-            "construction_status": "Design",
-            "country": "Israel",
-            "region": "Middle East",
-            "city": "Haifa / Galilee",
-            "client": "De-iDEA Labs | [B.E.A.D]",
-            "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_6e355d41a9.jpg",
-            "description": "R. Housing — a six-unit residential design redefining contemporary multi-family living spaces with responsive geometry.",
-            "note": "R. Housing — a six-unit residential design redefining contemporary multi-family living spaces with responsive geometry."
+            "note": "Second phase of the historical restoration and adaptive renovation of Shafa-Amr Castle, blending heritage masonry with contemporary architectural intervention.",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": [
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-70d8ee90.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-13568a80.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-d4cfb14c.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-f645602a.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-e28496a5.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-b35e1286.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-ef25046d.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-0ac1442f.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-68f1463c.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-a7b7ec7a.jpg",
+                "/media-deidea/projects/shafa-amr-castle-phase-2-gal-2238efb2.png"
+            ]
         },
         {
             "slug": "mazraa-civic-centre",
             "title": "Mazra'a Civic Centre",
-            "category": "Civic",
+            "category": "Culture",
             "expertise": "Architecture",
             "typology": "Civic",
             "construction_status": "Complete",
@@ -847,39 +812,11 @@
             "project_date": "2016–2025",
             "image": "/media-deidea/projects/fb_0ce54b1035.jpg",
             "description": "The Civic Centre in Mazra'a Village — designed by De-iDEA Labs | [B.E.A.D], head architect and structural engineer Dr. Abed E. Badran.",
-            "note": "The Civic Centre in Mazra'a Village — designed by De-iDEA Labs | [B.E.A.D], head architect and structural engineer Dr. Abed E. Badran."
-        },
-        {
-            "slug": "the-internet-museum-london",
-            "title": "The Internet Museum @ London",
-            "category": "Competitions",
-            "expertise": "Parametric Design",
-            "typology": "Competitions",
-            "construction_status": "Concept",
-            "country": "United Kingdom",
-            "region": "Europe",
-            "city": "London",
-            "client": "De-iDEA Labs | [B.E.A.D]",
-            "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_afcfbb5232.jpg",
-            "description": "International competition entry (London, 2016) for The Internet Museum — exploring digital spatiality and futuristic exhibition tectonics.",
-            "note": "International competition entry (London, 2016) for The Internet Museum — exploring digital spatiality and futuristic exhibition tectonics."
-        },
-        {
-            "slug": "zero-energy-mixed-use-housing",
-            "title": "Zero Energy Mixed-Use Housing",
-            "category": "Residential",
-            "expertise": "Parametric Design",
-            "typology": "Residential",
-            "construction_status": "Concept",
-            "country": "United Kingdom",
-            "region": "Europe",
-            "city": "London / Haifa",
-            "client": "De-iDEA Labs | [B.E.A.D]",
-            "project_date": "2016–2025",
-            "image": "/media-deidea/projects/fb_1a7af8cc07.jpg",
-            "description": "Zero-energy mixed-use housing concept developed with Evolvectonic Lab & De-iDEA Labs, integrating environmental performance and morphogenesis.",
-            "note": "Zero-energy mixed-use housing concept developed with Evolvectonic Lab & De-iDEA Labs, integrating environmental performance and morphogenesis."
+            "note": "The Civic Centre in Mazra'a Village — designed by De-iDEA Labs | [B.E.A.D], head architect and structural engineer Dr. Abed E. Badran.",
+            "location": "",
+            "year": "",
+            "notes": "",
+            "gallery": []
         }
     ],
     "news": [

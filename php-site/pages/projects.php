@@ -3,10 +3,11 @@ require_once __DIR__ . '/../includes/overrides.php';
 require_once __DIR__ . '/../config/database.php';
 $c = get_site_content();
 $logoUrl = trim((string)($c['logo_url'] ?? '/media-deidea/logo1.png'));
+$projectCategories = require __DIR__ . '/../config/project_categories.php';
 
 // Build filter options from DB or JSON
 $filterMap = [
-    'expertise' => trim((string)($_GET['expertise'] ?? '')),
+    'category' => trim((string)($_GET['category'] ?? '')),
     'typology' => trim((string)($_GET['typology'] ?? '')),
     'construction_status' => trim((string)($_GET['status'] ?? '')),
     'country' => trim((string)($_GET['country'] ?? '')),
@@ -23,7 +24,7 @@ foreach ($filterMap as $col => $val) {
 }
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-$distinctOptions = ['expertise' => [], 'typology' => [], 'construction_status' => [], 'country' => [], 'region' => []];
+$distinctOptions = ['category' => $projectCategories, 'typology' => [], 'construction_status' => [], 'country' => [], 'region' => []];
 $perPage = 9;
 
 try {
@@ -43,6 +44,7 @@ try {
     $projects = $listStmt->fetchAll();
 
     foreach (array_keys($distinctOptions) as $col) {
+        if ($col === 'category') continue;
         $distinctOptions[$col] = $pdo->query("SELECT DISTINCT {$col} FROM projects WHERE {$col} IS NOT NULL AND {$col} != '' ORDER BY {$col} ASC")->fetchAll(PDO::FETCH_COLUMN);
     }
 } catch (Throwable $e) {
@@ -60,6 +62,7 @@ try {
     $projects = array_slice($filtered, ($currentPage - 1) * $perPage, $perPage);
     foreach ($all as $p) {
         foreach (array_keys($distinctOptions) as $col) {
+            if ($col === 'category') continue;
             $val = trim((string)($p[$col] ?? ''));
             if ($val !== '' && !in_array($val, $distinctOptions[$col], true)) {
                 $distinctOptions[$col][] = $val;
@@ -123,8 +126,7 @@ $heroImg = $projects[0]['image'] ?? '/media-deidea/projects/943383347b.jpg';
         <form method="get" action="/projects" id="projectFilters" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.25rem;padding:1rem;background:var(--bg-elevated);border:1px solid var(--divider-zinc);">
             <?php
             $filterGroups = [
-                ['expertise', 'Expertise', $filterMap['expertise'], $distinctOptions['expertise']],
-                ['typology', 'Typologies', $filterMap['typology'], $distinctOptions['typology']],
+                ['category', 'Category', $filterMap['category'], $distinctOptions['category']],
                 ['status', 'Construction Status', $filterMap['construction_status'], $distinctOptions['construction_status']],
                 ['country', 'Country', $filterMap['country'], $distinctOptions['country']],
                 ['region', 'Region', $filterMap['region'], $distinctOptions['region']],

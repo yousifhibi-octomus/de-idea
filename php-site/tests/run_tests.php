@@ -76,6 +76,10 @@ assertTrue(
     'Homepage header uses a compact stacked De-iDEA Labs logo'
 );
 assertTrue(
+    strpos($homepage, 'header .header-logo .deidea-logo-text:hover{color:#000!important;}') !== false,
+    'De-iDEA Labs logo text turns black when hovered'
+);
+assertTrue(
     strpos($homepage, '.nav-button.md.nav-item.main-nav') !== false
     && strpos($homepage, 'padding:0.5rem 0.75rem!important;margin:0.15rem 0.25rem!important;') !== false,
     'Homepage navigation links have additional padding and margin'
@@ -99,6 +103,63 @@ assertTrue(
     'Homepage WATCH NOW banner uses the supplied poster image'
 );
 assertTrue(
+    preg_match('/"\/media-deidea\/arab-culture-centre-video\.mp4",\s*"deidea-banner-vid",\s*"\/media-deidea\/banner-poster\.jpg"/', $homepage) === 1,
+    'Homepage banner uses the supplied Arab Culture Centre video'
+);
+assertTrue(
+    strpos($homepage, 'heroImage.src = "/media-deidea/banner-poster.jpg";') !== false
+    && preg_match('/"\/media-deidea\/site-hero-video\.mp4",\s*"deidea-hero-vid",\s*"\/media-deidea\/banner-poster\.jpg"/', $homepage) === 1,
+    'Homepage hero uses the supplied site video and banner poster'
+);
+assertTrue(
+    strpos($homepage, 'if (existingVideo.paused && document.visibilityState === "visible")') !== false
+    && strpos($homepage, 'existingVideo.play().catch(function (error)') !== false,
+    'Homepage background videos resume after an unexpected pause'
+);
+assertTrue(
+    strpos($homepage, 'cat==="Structural Design"?"/media-deidea/structural-design-card.png"') !== false,
+    'Structural Design expertise card uses its supplied image'
+);
+assertTrue(
+    strpos($homepage, 'cat==="Interior"?"/media-deidea/interior-card.jpg"') !== false,
+    'Interior expertise card uses its supplied image'
+);
+assertTrue(
+    strpos($homepage, 'cat==="Product Design"?"/media-deidea/product-design-card.jpg"') !== false,
+    'Product Design expertise card uses its supplied image'
+);
+assertTrue(
+    strpos($homepage, 'cat==="Landscape"?"/media-deidea/landscape-card.png"') !== false,
+    'Landscape expertise card uses its supplied image'
+);
+assertTrue(
+    strpos($homepage, 'cat==="Parametric Design"?"/media-deidea/parametric-design-card.png"') !== false,
+    'Parametric Design expertise card uses its supplied image'
+);
+$homepageSource = (string)file_get_contents(__DIR__ . '/../includes/exact_page.html');
+assertTrue(
+    strpos($homepageSource, 'still_home_reel.jpg') === false
+    && strpos($homepageSource, 'src="/media-deidea/banner-poster.jpg"') !== false,
+    'Homepage source markup points directly to the replacement hero image'
+);
+$expertiseRscSource = (string)file_get_contents(__DIR__ . '/../includes/rsc/expertise.rsc');
+assertTrue(
+    strpos($expertiseRscSource, 'still_home_reel.jpg') === false
+    && strpos($expertiseRscSource, '/media-deidea/banner-poster.jpg') !== false,
+    'Research module data uses the replacement image'
+);
+assertTrue(
+    strpos($homepageSource, 'zha_demo_video_1-2160p-00_00_00_00still003.jpg') === false
+    && strpos($homepageSource, 'src="/media-deidea/sustainability-bridge.jpg"') !== false,
+    'Homepage Sustainability card uses the supplied bridge image in its source markup'
+);
+assertTrue(
+    strpos($expertiseRscSource, 'zha_demo_video_1-2160p-00_00_00_00still003.jpg') === false
+    && strpos($expertiseRscSource, '/media-deidea/sustainability-bridge.jpg') !== false
+    && strpos($homepage, 'sustainabilityVideoImage') !== false,
+    'Sustainability card replacement survives page hydration'
+);
+assertTrue(
     strpos($homepage, 'img[src*="1_striatus_video_full-version00_04_03_07still003.jpg"]') !== false
     && strpos($homepage, 'sustainability-top-view.jpg') !== false,
     'Homepage Sustainability image uses the supplied top-view image'
@@ -119,12 +180,147 @@ assertTrue(
     'People card photos switch from grayscale to color on hover and keyboard focus'
 );
 $adminSource = (string)file_get_contents(__DIR__ . '/../admin.php');
+$expectedProjectCategories = [
+    'Smart City.systems',
+    'Residential',
+    'Urban Design/ Master Planning',
+    'Culture',
+    'Education',
+    'Fair',
+    'Retail/ Restaurants',
+    'Office',
+    'Governance',
+    'Leisure and Sport',
+    'Conservation',
+    'Green',
+    'Parametric Design',
+    'Interior',
+    'Urban Conservation',
+    'Product Design',
+    'Religon',
+    'Structural Design',
+    'Landscape',
+    'Exhibitions',
+    'Competitions',
+    'Conferences',
+    'Publication',
+    'Research',
+];
+$projectCategories = require __DIR__ . '/../config/project_categories.php';
+assertTrue(
+    $projectCategories === $expectedProjectCategories
+    && strpos($adminSource, "require __DIR__ . '/config/project_categories.php'") !== false
+    && strpos($adminSource, 'Existing category:') === false
+    && strpos($adminSource, "'Category required'") !== false,
+    'Project category dropdown shares the approved list and flags unassigned records'
+);
 assertTrue(
     substr_count($adminSource, '<select id="project_category_') === 2
     && substr_count($adminSource, '<select id="media_category_') === 2
     && strpos($adminSource, '$projectCategories') !== false
     && strpos($adminSource, '$mediaCategories') !== false,
     'Project and media category fields use dropdowns from existing categories'
+);
+assertTrue(
+    strpos($adminSource, "\$projectConstructionStatuses = ['Complete', 'Under Construction', 'Planning', 'Concept', 'Design'];") !== false
+    && substr_count($adminSource, '<select id="project_construction_status_') === 2
+    && substr_count($adminSource, 'foreach ($projectConstructionStatuses as $projectConstructionStatusOption)') === 2
+    && strpos($adminSource, "'construction_status' => trim((string)(\$_POST['construction_status'] ?? 'Complete'))") !== false,
+    'Project forms use a Construction Status dropdown and save the selected value'
+);
+$projectsMarkup = (string)file_get_contents(__DIR__ . '/../includes/pages_html/projects.html');
+$projectsRscSource = (string)file_get_contents(__DIR__ . '/../includes/rsc/projects.rsc');
+$projectFilterStyles = (string)file_get_contents(__DIR__ . '/../css/style.css');
+$projectCategoryFilter = '';
+$filterWrapperMarker = 'popover-wrapper popover-wrapper-popover';
+$categoryFilterStart = strpos($projectsMarkup, $filterWrapperMarker);
+$nextFilterStart = strpos(
+    $projectsMarkup,
+    $filterWrapperMarker,
+    $categoryFilterStart === false ? 0 : $categoryFilterStart + strlen($filterWrapperMarker)
+);
+if ($categoryFilterStart !== false && $nextFilterStart !== false) {
+    $projectCategoryFilter = substr($projectsMarkup, $categoryFilterStart, $nextFilterStart - $categoryFilterStart);
+}
+$rscCategoryNames = [];
+if (preg_match('/"filterName":"Category","filterValue":"category","singleSelect":false,"filters":(\[.*?\])\}/s', $projectsRscSource, $rscFilterMatch) === 1) {
+    $rscOptions = json_decode($rscFilterMatch[1], true);
+    if (is_array($rscOptions)) {
+        $rscCategoryNames = array_column($rscOptions, 'name');
+    }
+}
+$missingPublicCategories = array_filter(
+    $expectedProjectCategories,
+    static fn (string $category): bool => strpos($projectCategoryFilter, '>' . $category . '</p>') === false
+);
+$originalProjectsRequestUri = $_SERVER['REQUEST_URI'] ?? null;
+$_SERVER['REQUEST_URI'] = '/projects';
+$renderedProjects = apply_site_overrides($projectsMarkup);
+if ($originalProjectsRequestUri === null) {
+    unset($_SERVER['REQUEST_URI']);
+} else {
+    $_SERVER['REQUEST_URI'] = $originalProjectsRequestUri;
+}
+$publicCategoriesJson = json_encode(
+    $expectedProjectCategories,
+    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+);
+assertTrue(
+    strpos($renderedProjects, 'function mountProjectsHeroVideo()') !== false
+    && strpos($renderedProjects, 'deidea-projects-hero-vid') !== false
+    && strpos($renderedProjects, '"/media-deidea/hero-video.mp4"') !== false,
+    'Projects hero mounts a local background video'
+);
+assertTrue(
+    strpos($projectFilterStyles, '.listing-grid.project .filter-wrapper .popover-wrapper') !== false
+    && strpos($projectFilterStyles, 'min-width: 0;') !== false
+    && strpos($projectFilterStyles, 'max-width: max-content;') !== false
+    && strpos($projectFilterStyles, 'display: flex !important;') !== false
+    && strpos($projectFilterStyles, 'justify-content: flex-start;') !== false
+    && strpos($projectFilterStyles, '.listing-grid.project .filter-wrapper .popover-wrapper .popover-content') !== false
+    && strpos($projectFilterStyles, 'width: max-content !important;') !== false
+    && strpos($projectFilterStyles, 'min-width: 100% !important;') !== false
+    && strpos($projectFilterStyles, 'max-width: calc(100vw - 24px) !important;') !== false
+    && strpos($renderedProjects, 'justify-content:flex-start;gap:.65rem;') !== false
+    && strpos($renderedProjects, '.listing-grid.project .filter-wrapper .popover-wrapper{min-width:0;max-width:max-content;}') !== false
+    && strpos($renderedProjects, '.popover-wrapper .popover-content{width:max-content!important;min-width:100%!important;max-width:calc(100vw - 24px)!important;}') !== false
+    && strpos($renderedProjects, 'Math.min(Math.max(220,rect.width),maxWidth)') !== false
+    && strpos($renderedProjects, 'var menuHeight=menu.getBoundingClientRect().height;') !== false,
+    'Native project filter menu aligns with its trigger and fits within the viewport'
+);
+assertTrue(
+    strpos($projectCategoryFilter, '>Category</p>') !== false
+    && strpos($projectCategoryFilter, '>expertise</p>') === false
+    && $missingPublicCategories === []
+    && strpos($projectsMarkup, '\\"filterName\\":\\"Category\\"') !== false
+    && strpos($projectsMarkup, '\\"filterName\\":\\"expertise\\"') === false
+    && strpos($projectsMarkup, '>Typologies</p>') === false
+    && strpos($projectsMarkup, '\\"filterName\\":\\"Typologies\\"') === false
+    && $rscCategoryNames === $expectedProjectCategories
+    && strpos($projectsRscSource, '"filterName":"expertise"') === false
+    && strpos($projectsRscSource, '"filterName":"Typologies"') === false
+    && strpos($projectCategoryFilter, '>Interior Architecture</p>') === false,
+    'Public Projects filter presents the approved categories instead of Expertise options'
+);
+assertTrue(
+    is_string($publicCategoriesJson)
+    && strpos($renderedProjects, '"category":' . $publicCategoriesJson) !== false
+    && strpos($renderedProjects, 'selectedCategoryMap') !== false
+    && strpos($renderedProjects, '"typologies":') === false
+    && strpos($renderedProjects, 'document.querySelectorAll(".result-count-wrapper button")') !== false
+    && strpos($renderedProjects, 'clearAllButton.disabled=selected.length===0&&selectedCategories.length===0') !== false
+    && strpos($renderedProjects, 'String(p.category||"").trim().toLowerCase()') !== false
+    && strpos($renderedProjects, 'window.addEventListener("scroll",positionMenu') !== false
+    && strpos($renderedProjects, 'activeButton.getBoundingClientRect()') !== false
+    && strpos($renderedProjects, 'menu.style.width="max-content"') !== false,
+    'Public Category filter applies selections and remains anchored while scrolling'
+);
+$projectsFallbackSource = (string)file_get_contents(__DIR__ . '/../pages/projects.php');
+assertTrue(
+    strpos($projectsFallbackSource, "'category' => trim((string)(\$_GET['category'] ?? ''))") !== false
+    && strpos($projectsFallbackSource, "['category', 'Category',") !== false
+    && strpos($projectsFallbackSource, "['typology', 'Typologies',") === false,
+    'Fallback Projects page exposes Category without the Typologies filter'
 );
 assertTrue(strpos($homepage, 'projects-carousel-count') !== false && strpos($homepage, 'aria-live') !== false, 'Homepage slide count appears within project cards');
 
@@ -163,8 +359,24 @@ try {
     }
 }
 assertTrue(
-    $projectDetailError === null && strpos($projectDetailHtml, 'MazrAa library') !== false,
-    'Mazraa library project detail renders from the project data'
+    $projectDetailError === null
+    && strpos($projectDetailHtml, 'MazrAa library') !== false
+    && strpos($projectDetailHtml, 'floating-pills') === false
+    && strpos($projectDetailHtml, 'pillDrawer') === false
+    && strpos($projectDetailHtml, 'pill-btn') === false,
+    'Mazraa library project detail renders without the floating pill navigation'
+);
+assertTrue(
+    strpos($projectDetailHtml, 'slide.offsetLeft - firstSlide.offsetLeft') !== false
+    && strpos($projectDetailHtml, 'button.style.color = isActive ? "#fff" : "rgba(255,255,255,0.38)"') !== false
+    && strpos($projectDetailHtml, 'aria-current') !== false,
+    'Project carousel aligns the selected image and highlights its number'
+);
+assertTrue(
+    strpos($projectDetailHtml, 'id="prevSlideBtn"') !== false
+    && strpos($projectDetailHtml, 'aria-label="Previous slide"') !== false
+    && strpos($projectDetailHtml, 'prevBtn?.addEventListener(\'click\', () => goTo(current - 1))') !== false,
+    'Project carousel provides a previous-slide control'
 );
 
 $originalCategoryRequest = $_GET['category'] ?? null;

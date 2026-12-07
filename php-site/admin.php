@@ -19,6 +19,7 @@ $deideaFile = __DIR__ . '/data/deidea.json';
 $teamFile = __DIR__ . '/data/deidea_team.json';
 $mediaFile = __DIR__ . '/data/deidea_media.json';
 $defaults = get_site_defaults();
+$projectConstructionStatuses = ['Complete', 'Under Construction', 'Planning', 'Concept', 'Design'];
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -318,6 +319,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'title' => $title,
             'slug' => $slug,
             'category' => trim((string)($_POST['category'] ?? 'Architecture')),
+            'construction_status' => trim((string)($_POST['construction_status'] ?? 'Complete')),
             'location' => trim((string)($_POST['location'] ?? '')),
             'year' => trim((string)($_POST['year'] ?? '')),
             'notes' => trim((string)($_POST['notes'] ?? '')),
@@ -438,14 +440,7 @@ $team = load_json_array($teamFile);
 $mediaData = load_json_array($mediaFile);
 $mediaItems = is_array($mediaData['items'] ?? null) ? $mediaData['items'] : [];
 
-$projectCategories = ['Architecture'];
-foreach ($projects as $project) {
-    $category = trim((string)($project['category'] ?? ''));
-    if ($category !== '' && !in_array($category, $projectCategories, true)) {
-        $projectCategories[] = $category;
-    }
-}
-sort($projectCategories, SORT_NATURAL | SORT_FLAG_CASE);
+$projectCategories = require __DIR__ . '/config/project_categories.php';
 
 $mediaCategories = ['News & Events'];
 foreach ($mediaItems as $item) {
@@ -790,16 +785,27 @@ sort($mediaCategories, SORT_NATURAL | SORT_FLAG_CASE);
                     <div class="field"><label>Title</label><input type="text" name="title" required></div>
                     <div class="field">
                         <label for="project_category_new">Category</label>
-                        <select id="project_category_new" name="category">
+                        <select id="project_category_new" name="category" required>
+                            <option value="" selected disabled>Choose a category</option>
                             <?php foreach ($projectCategories as $projectCategoryOption): ?>
-                                <option value="<?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectCategoryOption === 'Architecture' ? 'selected' : '' ?>><?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
+                                <option value="<?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="field"><label>Location</label><input type="text" name="location" placeholder="London / Haifa"></div>
                 </div>
-                <div class="grid-3">
+                <div class="grid-2">
                     <div class="field"><label>Year</label><input type="text" name="year" placeholder="2026"></div>
+                    <div class="field">
+                        <label for="project_construction_status_new">Construction Status</label>
+                        <select id="project_construction_status_new" name="construction_status" required>
+                            <?php foreach ($projectConstructionStatuses as $projectConstructionStatusOption): ?>
+                                <option value="<?= htmlspecialchars($projectConstructionStatusOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectConstructionStatusOption === 'Complete' ? 'selected' : '' ?>><?= htmlspecialchars($projectConstructionStatusOption, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
                     <div class="field"><label>Cover Image Path</label><input type="text" name="image" placeholder="/media-deidea/projects/..."></div>
                     <div class="field"><label>Upload Cover Image</label><input type="file" name="image_upload" accept=".png,.jpg,.jpeg,.webp"></div>
                 </div>
@@ -809,11 +815,17 @@ sort($mediaCategories, SORT_NATURAL | SORT_FLAG_CASE);
             </form>
         </div>
 
-        <?php foreach ($projects as $idx => $p): ?>
+        <?php foreach ($projects as $idx => $p):
+            $selectedProjectCategory = trim((string)($p['category'] ?? ''));
+            $selectedProjectConstructionStatus = trim((string)($p['construction_status'] ?? 'Complete'));
+            $projectCategorySummary = in_array($selectedProjectCategory, $projectCategories, true)
+                ? $selectedProjectCategory
+                : 'Category required';
+        ?>
         <details class="item-box">
             <summary>
                 <span><?= htmlspecialchars((string)($p['title'] ?? 'Untitled')) ?></span>
-                <span class="summary-meta"><?= htmlspecialchars((string)($p['category'] ?? '')) ?> · /projects/<?= htmlspecialchars((string)($p['slug'] ?? '')) ?></span>
+                <span class="summary-meta"><?= htmlspecialchars($projectCategorySummary) ?> · /projects/<?= htmlspecialchars((string)($p['slug'] ?? '')) ?></span>
             </summary>
             <div class="item-body">
                 <form method="post" action="/admin.php?tab=projects" enctype="multipart/form-data">
@@ -824,16 +836,31 @@ sort($mediaCategories, SORT_NATURAL | SORT_FLAG_CASE);
                         <div class="field"><label>Title</label><input type="text" name="title" value="<?= htmlspecialchars((string)($p['title'] ?? '')) ?>" required></div>
                         <div class="field"><label>Slug</label><input type="text" name="slug" value="<?= htmlspecialchars((string)($p['slug'] ?? '')) ?>"></div>
                     </div>
-                    <div class="grid-3">
-                        <?php $selectedProjectCategory = trim((string)($p['category'] ?? '')); ?>
+                    <div class="grid-2">
                         <div class="field">
                             <label for="project_category_<?= $idx ?>">Category</label>
-                            <select id="project_category_<?= $idx ?>" name="category">
+                            <select id="project_category_<?= $idx ?>" name="category" required>
+                                <?php if (!in_array($selectedProjectCategory, $projectCategories, true)): ?>
+                                    <option value="" selected disabled>Choose a category</option>
+                                <?php endif; ?>
                                 <?php foreach ($projectCategories as $projectCategoryOption): ?>
                                     <option value="<?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectCategoryOption === $selectedProjectCategory ? 'selected' : '' ?>><?= htmlspecialchars($projectCategoryOption, ENT_QUOTES, 'UTF-8') ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
+                        <div class="field">
+                            <label for="project_construction_status_<?= $idx ?>">Construction Status</label>
+                            <select id="project_construction_status_<?= $idx ?>" name="construction_status" required>
+                                <?php if (!in_array($selectedProjectConstructionStatus, $projectConstructionStatuses, true)): ?>
+                                    <option value="<?= htmlspecialchars($selectedProjectConstructionStatus, ENT_QUOTES, 'UTF-8') ?>" selected><?= htmlspecialchars($selectedProjectConstructionStatus, ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php endif; ?>
+                                <?php foreach ($projectConstructionStatuses as $projectConstructionStatusOption): ?>
+                                    <option value="<?= htmlspecialchars($projectConstructionStatusOption, ENT_QUOTES, 'UTF-8') ?>" <?= $projectConstructionStatusOption === $selectedProjectConstructionStatus ? 'selected' : '' ?>><?= htmlspecialchars($projectConstructionStatusOption, ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
                         <div class="field"><label>Location</label><input type="text" name="location" value="<?= htmlspecialchars((string)($p['location'] ?? '')) ?>"></div>
                         <div class="field"><label>Year</label><input type="text" name="year" value="<?= htmlspecialchars((string)($p['year'] ?? '')) ?>"></div>
                     </div>
